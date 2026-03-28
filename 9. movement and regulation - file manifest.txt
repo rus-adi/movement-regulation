@@ -1,0 +1,102 @@
+9. movement and regulation
+
+Package summary
+----------------
+Source/review files included: 71
+HTML: 56
+CSS: 5
+JS: 5
+JSON: 5
+
+Recommended entry points
+------------------------
+- 9. movement and regulation - start here.html
+- movement-regulation-mini-track-linked.html
+- movement-regulation-build-now-hub-linked.html
+- movement-regulation-next-wave-hub-linked.html
+- movement-regulation-support-layer-hub-linked.html
+- movement-regulation-rhythm-starter-hub-linked.html
+
+Included files by group
+-----------------------
+
+Foundation (6)
+  - movement-regulation-mini-track-content.json
+  - movement-regulation-mini-track-fragment.html
+  - movement-regulation-mini-track-linked.html
+  - movement-regulation-mini-track.css
+  - movement-regulation-mini-track.html
+  - movement-regulation-mini-track.js
+
+Build-now units (14)
+  - movement-regulation-body-signals-linked.html
+  - movement-regulation-build-now-content.json
+  - movement-regulation-build-now-hub-linked.html
+  - movement-regulation-build-now-hub.html
+  - movement-regulation-build-now-unit-linked.html
+  - movement-regulation-build-now-unit.html
+  - movement-regulation-build-now.css
+  - movement-regulation-build-now.js
+  - movement-regulation-evening-ease-linked.html
+  - movement-regulation-nature-reset-linked.html
+  - movement-regulation-ready-to-learn-breaks-linked.html
+  - movement-regulation-slow-settle-linked.html
+  - movement-regulation-smooth-transitions-linked.html
+  - movement-regulation-wake-reset-linked.html
+
+Next-wave units (12)
+  - movement-regulation-big-feelings-safe-movement-linked.html
+  - movement-regulation-bounce-back-linked.html
+  - movement-regulation-choose-your-tool-linked.html
+  - movement-regulation-move-together-linked.html
+  - movement-regulation-next-wave-content.json
+  - movement-regulation-next-wave-hub-linked.html
+  - movement-regulation-next-wave-hub.html
+  - movement-regulation-next-wave-unit-linked.html
+  - movement-regulation-next-wave-unit.html
+  - movement-regulation-next-wave.css
+  - movement-regulation-next-wave.js
+  - movement-regulation-strong-and-steady-linked.html
+
+Support layer (17)
+  - movement-regulation-body-weather-tool-linked.html
+  - movement-regulation-choose-reset-tool-linked.html
+  - movement-regulation-coop-classroom-guide-linked.html
+  - movement-regulation-home-use-linked.html
+  - movement-regulation-landing-linked.html
+  - movement-regulation-mixed-age-guide-linked.html
+  - movement-regulation-safety-boundaries-linked.html
+  - movement-regulation-scope-sequence-linked.html
+  - movement-regulation-support-layer-content.json
+  - movement-regulation-support-layer-hub-linked.html
+  - movement-regulation-support-layer-hub.html
+  - movement-regulation-support-layer-page-linked.html
+  - movement-regulation-support-layer-page.html
+  - movement-regulation-support-layer-tool-linked.html
+  - movement-regulation-support-layer-tool.html
+  - movement-regulation-support-layer.css
+  - movement-regulation-support-layer.js
+
+Daily rhythm + starter packs (22)
+  - movement-regulation-0-2-starter-pack-linked.html
+  - movement-regulation-11-13-starter-pack-linked.html
+  - movement-regulation-14-18-starter-pack-linked.html
+  - movement-regulation-2-4-starter-pack-linked.html
+  - movement-regulation-5-7-starter-pack-linked.html
+  - movement-regulation-8-10-starter-pack-linked.html
+  - movement-regulation-before-learning-pack-linked.html
+  - movement-regulation-five-minute-reset-cards-linked.html
+  - movement-regulation-hard-day-fallbacks-linked.html
+  - movement-regulation-high-energy-day-pack-linked.html
+  - movement-regulation-morning-wake-pack-linked.html
+  - movement-regulation-nature-reset-cards-linked.html
+  - movement-regulation-rhythm-pack-linked.html
+  - movement-regulation-rhythm-pack.html
+  - movement-regulation-rhythm-starter-content.json
+  - movement-regulation-rhythm-starter-hub-linked.html
+  - movement-regulation-rhythm-starter-hub.html
+  - movement-regulation-rhythm-starter.css
+  - movement-regulation-rhythm-starter.js
+  - movement-regulation-starter-pack-linked.html
+  - movement-regulation-starter-pack.html
+  - movement-regulation-transition-scripts-pack-linked.html

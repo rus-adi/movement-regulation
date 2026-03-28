@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>9. movement and regulation — Start Here</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --panel: rgba(255,255,255,0.82);
+      --ink: #29322b;
+      --muted: #5c6b60;
+      --line: #d8ddd3;
+      --accent: #7e9c73;
+      --accent2: #cfdcc7;
+      --shadow: 0 14px 40px rgba(35, 45, 33, 0.08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(207,220,199,0.6), transparent 30%),
+        linear-gradient(180deg, #faf8f3 0%, var(--bg) 100%);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(247,245,239,0.9));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 40px 34px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent2);
+      color: #3f5440;
+      font-size: 13px;
+      letter-spacing: .02em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 1.05;
+      font-weight: 700;
+    }
+    .lead {
+      max-width: 850px;
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 20px 20px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+    h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    a {
+      color: #355c3a;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 2px;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #eef3ea;
+      border: 1px solid var(--line);
+      color: #355c3a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .meta {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .meta-item {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .small {
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Empathy Kids / Empathy School</div>
+      <h1>9. movement and regulation</h1>
+      <p class="lead">
+        This package contains the interactive HTML build for the Movement & Regulation mini-track:
+        first-wave units, support-layer guides, quick tools, daily-rhythm packs, starter packs,
+        and the linked + standalone files needed for website integration and review.
+      </p>
+      <div class="buttons">
+        <a class="button" href="9. movement and regulation - overview.docx">Open project overview (.docx)</a>
+        <a class="button" href="9. movement and regulation - file manifest.txt">Open file manifest</a>
+      </div>
+      <div class="meta">
+        <div class="meta-item"><strong>56</strong><br><span class="small">HTML pages included</span></div>
+        <div class="meta-item"><strong>5</strong><br><span class="small">CSS files included</span></div>
+        <div class="meta-item"><strong>5</strong><br><span class="small">JavaScript files included</span></div>
+        <div class="meta-item"><strong>5</strong><br><span class="small">JSON content files included</span></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Foundation</h3>
+        <p>High-level mini-track concept page, core positioning, and initial content model.</p>
+        <div class="buttons">
+          <a class="button" href="movement-regulation-mini-track-linked.html">Linked page</a>
+          <a class="button" href="movement-regulation-mini-track.html">Standalone page</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Build-now unit hub</h3>
+        <p>Seven first-wave units: Body Signals, Slow &amp; Settle, Wake &amp; Reset, Smooth Transitions, Ready-to-Learn Breaks, Nature Reset, and Evening Ease.</p>
+        <div class="buttons">
+          <a class="button" href="movement-regulation-build-now-hub-linked.html">Linked hub</a>
+          <a class="button" href="movement-regulation-build-now-hub.html">Standalone hub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Next-wave unit hub</h3>
+        <p>The remaining first-wave units: Move Together, Big Feelings / Safe Movement, Choose Your Tool, Strong &amp; Steady, and Bounce Back.</p>
+        <div class="buttons">
+          <a class="button" href="movement-regulation-next-wave-hub-linked.html">Linked hub</a>
+          <a class="button" href="movement-regulation-next-wave-hub.html">Standalone hub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Support-layer hub</h3>
+        <p>Start Here, home use, safety and boundaries, scope and sequence, mixed-age guide, co-op guide, and the Body Weather / Choose a Reset tools.</p>
+        <div class="buttons">
+          <a class="button" href="movement-regulation-support-layer-hub-linked.html">Linked hub</a>
+          <a class="button" href="movement-regulation-support-layer-hub.html">Standalone hub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Daily rhythm + starter hub</h3>
+        <p>Morning routines, pre-learning resets, transition scripts, quick card sets, hard-day fallbacks, and age-based starter packs.</p>
+        <div class="buttons">
+          <a class="button" href="movement-regulation-rhythm-starter-hub-linked.html">Linked hub</a>
+          <a class="button" href="movement-regulation-rhythm-starter-hub.html">Standalone hub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Integration note</h3>
+        <p>For the linked pages to work correctly, keep the HTML, CSS, JS, and JSON files together in the same extracted folder.</p>
+        <ul>
+          <li>Use linked pages for integration review.</li>
+          <li>Use standalone pages for quick isolated review.</li>
+          <li>Use JSON files for structured content extraction.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

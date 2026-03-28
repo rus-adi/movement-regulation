@@ -1,0 +1,2187 @@
+{
+  "meta": {
+    "title": "Movement & Regulation Mini-Track",
+    "subtitle": "Build-Now Unit Library · interactive HTML batch",
+    "batchName": "Next Batch — Build-Now Units",
+    "description": "Interactive HTML hub and detailed unit pages for the first-wave build-now units in the Movement & Regulation Mini-Track."
+  },
+  "ageBands": [
+    {
+      "id": "0-2",
+      "label": "Ages 0–2 | Nest",
+      "short": "0–2"
+    },
+    {
+      "id": "2-4",
+      "label": "Ages 2–4 | Sprout",
+      "short": "2–4"
+    },
+    {
+      "id": "5-7",
+      "label": "Ages 5–7 | Meadow",
+      "short": "5–7"
+    },
+    {
+      "id": "8-10",
+      "label": "Ages 8–10 | Grove",
+      "short": "8–10"
+    },
+    {
+      "id": "11-13",
+      "label": "Ages 11–13 | Trail",
+      "short": "11–13"
+    },
+    {
+      "id": "14-18",
+      "label": "Ages 14–18 | Horizon",
+      "short": "14–18"
+    }
+  ],
+  "filters": [
+    "All",
+    "Start here",
+    "Notice",
+    "Settle",
+    "Wake",
+    "Transition",
+    "Learning",
+    "Outdoors",
+    "Evening"
+  ],
+  "launchPlan": [
+    {
+      "step": "1",
+      "title": "Start with the everyday backbone",
+      "text": "Body Signals, Slow & Settle, Wake & Reset, Smooth Transitions, Ready-to-Learn Breaks, Nature Reset, and Evening Ease are the first pages families will actually use."
+    },
+    {
+      "step": "2",
+      "title": "Build repeatable routines before bigger libraries",
+      "text": "Version-1 should favor familiar daily patterns and quick access over a huge catalog."
+    },
+    {
+      "step": "3",
+      "title": "Keep every unit mixed-age and hard-day friendly",
+      "text": "The most useful pages let families scale up or down without re-planning the whole day."
+    }
+  ],
+  "dayRhythm": [
+    {
+      "label": "Morning start",
+      "units": [
+        "body-signals",
+        "wake-reset",
+        "nature-reset"
+      ],
+      "text": "Notice the body, wake it if needed, or head outside for a short reset before learning starts."
+    },
+    {
+      "label": "Before learning",
+      "units": [
+        "body-signals",
+        "ready-to-learn-breaks",
+        "smooth-transitions"
+      ],
+      "text": "Use a short check-in, a body bridge, and a clear transition into table work or read-aloud."
+    },
+    {
+      "label": "Midday recovery",
+      "units": [
+        "nature-reset",
+        "wake-reset",
+        "slow-settle"
+      ],
+      "text": "Use outdoor movement, purposeful big movement, or a calmer downshift depending on the kind of energy present."
+    },
+    {
+      "label": "Evening close",
+      "units": [
+        "smooth-transitions",
+        "slow-settle",
+        "evening-ease"
+      ],
+      "text": "Make the shift into evening visible, then lower the pace and repeat a familiar soft routine."
+    }
+  ],
+  "units": [
+    {
+      "slug": "body-signals",
+      "title": "Body Signals",
+      "tagline": "Notice what the body feels like and what it may need.",
+      "category": "Notice",
+      "filters": [
+        "Start here",
+        "Notice"
+      ],
+      "summary": "A foundational unit that teaches children and teens to read body clues before a hard moment grows or learning stalls.",
+      "bestMoments": [
+        "Morning check-in",
+        "Before lessons",
+        "After conflict",
+        "Before co-op arrival"
+      ],
+      "outcomes": [
+        "Notice energy and tension",
+        "Match a body clue to a simple move",
+        "Return to learning with less friction"
+      ],
+      "buildNotes": [
+        "Body Weather visual",
+        "Check-in slider or chart",
+        "One-page prompt strip",
+        "Mini reset choice menu"
+      ],
+      "homeUse": "Use this unit as a familiar daily check-in, not a big discussion. The power comes from repetition and low pressure.",
+      "coopUse": "Best as an arrival ritual or quiet station with picture supports, silent options, and no pressure to share aloud.",
+      "boundary": "Keep the language observational and educational. The goal is body awareness and readiness, not analyzing symptoms.",
+      "related": [
+        "slow-settle",
+        "wake-reset",
+        "smooth-transitions"
+      ],
+      "ages": {
+        "0-2": {
+          "focus": "Caregivers notice cues for the child and pair those cues with steady rhythm, gentle pressure, and simple naming.",
+          "five": {
+            "title": "Rock and Point Check-In",
+            "steps": [
+              "Pause and notice: droopy, busy, clingy, or alert.",
+              "Rock or sway while gently pointing to hands, feet, tummy, and shoulders.",
+              "Finish with one settling or waking move based on the cue you saw."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "My Body Has Messages",
+            "steps": [
+              "Use lap play, floor rolling, or supported crawling to change body position.",
+              "Name what you notice in simple language: 'Your feet are kicking fast' or 'Your shoulders look soft now.'",
+              "Repeat one favorite pattern so the body learns a familiar way back to steady."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Blanket, Crawl, Rest Movement Circuit",
+            "steps": [
+              "Create a tiny floor circuit with a blanket roll, a soft crawling lane, and a pause spot.",
+              "Move through the circuit slowly, watching for signs of more wake-up or more settling.",
+              "Close with a cuddle, feed, walk, or quiet outdoor pause."
+            ],
+            "materials": "Blanket, floor space, optional soft cushion",
+            "purpose": null
+          },
+          "outdoor": "Take the check-in to a porch, tree shade, or stroller walk. Name the breeze, light, and body changes as you go.",
+          "mixedAge": "Older siblings can name the body parts or sing the rhythm while the baby copies the feeling of the routine.",
+          "hardDay": "Skip extra language. Stay close, use one familiar movement pattern, and choose comfort over variety.",
+          "homeNote": "Keep it inside existing rhythms like diapering, getting dressed, or moving from floor play to nap.",
+          "coopNote": "Use as a caregiver-and-child arrival ritual, not a group expectation.",
+          "sampleTitles": [
+            "Rock and Point Check-In",
+            "Tiny Body Messages"
+          ],
+          "script": "I’m noticing your body. Let’s help it feel a little more steady."
+        },
+        "2-4": {
+          "focus": "Children begin matching simple body words with simple movement choices: fast, slow, floppy, strong, ready.",
+          "five": {
+            "title": "Fast Feet, Slow Feet",
+            "steps": [
+              "Ask: 'Do your feet feel fast or slow?'",
+              "Try one fast move and one slow move.",
+              "Choose the one that makes the body feel more ready."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Body Weather Game",
+            "steps": [
+              "Show picture cues like sunny, windy, sleepy, or stormy.",
+              "Let the child act out each body weather with movement.",
+              "End by choosing the weather that fits right now and one move to help."
+            ],
+            "materials": "Picture cards or hand-drawn icons",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Mirror, Move, and Match",
+            "steps": [
+              "Rotate through mirror play, gentle pushes against the wall, and lying-down stretch shapes.",
+              "After each station, ask what changed: 'More wake? More calm? More ready?'",
+              "Close with a familiar return cue such as a sip of water or a story rug."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use chalk circles or leaf markers for body weather spots: jump to windy, tiptoe to sleepy, stretch in sunny.",
+          "mixedAge": "Younger children can point while older children model the words and moves.",
+          "hardDay": "Offer two choices only. Avoid asking for explanations when the child is already overloaded.",
+          "homeNote": "Place the visual cues near the school table, snack area, or cleanup zone.",
+          "coopNote": "Use big picture icons so children can respond without having to talk in front of a group.",
+          "sampleTitles": [
+            "Fast Feet, Slow Feet",
+            "What Is My Body Saying?"
+          ],
+          "script": "Let’s see what your body is telling us, then we can pick a move."
+        },
+        "5-7": {
+          "focus": "Children learn to name one body clue and match it to a movement tool without turning the moment into a lecture.",
+          "five": {
+            "title": "Body Detective Check-In",
+            "steps": [
+              "Point to a body weather icon: sleepy, buzzy, tight, or ready.",
+              "Do one stretch-and-reach pattern.",
+              "Choose one next move: push, shake, or soften."
+            ],
+            "materials": "Simple check-in chart",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Map It and Move It",
+            "steps": [
+              "Trace head, shoulders, hands, and feet in the air.",
+              "Name where the body feels busy, droopy, or tight.",
+              "Practice two reset tools and decide which fits each feeling best."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Ready Body Circuit",
+            "steps": [
+              "Rotate through balance spots, wall pushes, crossing-midline taps, and a quiet floor stretch.",
+              "Pause between stations to notice what changed in the body.",
+              "End with a choose-your-tool return to reading, writing, or chores."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Draw a chalk body outline or use stick figures. Walk to the matching reset station after naming the clue.",
+          "mixedAge": "Older siblings can read the chart aloud; younger siblings can point or copy.",
+          "hardDay": "Skip naming and use the picture chart to choose one move together.",
+          "homeNote": "Best used before reading, after sibling friction, or when a child keeps circling the room instead of starting.",
+          "coopNote": "Set up it as an arrival center with visuals so children can enter quietly and independently.",
+          "sampleTitles": [
+            "Body Detective Check-In",
+            "What Does My Body Need?"
+          ],
+          "script": "Notice first. Then choose one move that helps."
+        },
+        "8-10": {
+          "focus": "Learners can identify energy level, tension, and readiness, then select a short movement strategy with growing independence.",
+          "five": {
+            "title": "Energy Meter Reset",
+            "steps": [
+              "Rate the body from 1 to 5: low, steady, buzzy, tight, or overloaded.",
+              "Choose one matching tool from a three-option menu.",
+              "Re-rate the body after the tool."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Signal to Strategy",
+            "steps": [
+              "Make a simple chart with common body cues and matching moves.",
+              "Practice reading a cue and choosing a strategy quickly.",
+              "Reflect on which tools actually work for focus, frustration, or fatigue."
+            ],
+            "materials": "Paper and pencil or dry-erase board",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Build Your Reset Menu",
+            "steps": [
+              "Test a series of short resets: carry, balance, wall push, floor stretch, brisk walk.",
+              "Track which tools wake, steady, or calm the body.",
+              "Create a personal three-tool menu for school blocks and hard moments."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a yard or path to rate energy before and after a brisk loop, balance walk, or carrying task.",
+          "mixedAge": "Invite older children to lead stations while younger children simply try the moves.",
+          "hardDay": "Use a pre-made menu instead of asking the child to generate ideas on the spot.",
+          "homeNote": "This age does well with a visible menu clipped near the school area.",
+          "coopNote": "Use silent hand signals or a color chart so group use does not feel performative.",
+          "sampleTitles": [
+            "Energy Meter Reset",
+            "Signal to Strategy"
+          ],
+          "script": "What’s your body level right now, and what would help it move toward steady?"
+        },
+        "11-13": {
+          "focus": "The goal is self-knowledge with dignity: notice body patterns, release tension, and choose tools without babyish framing.",
+          "five": {
+            "title": "Tension Map Pause",
+            "steps": [
+              "Scan jaw, shoulders, hands, back, and legs.",
+              "Name one place that feels tight, flat, or restless.",
+              "Use one matched reset such as shoulder rolls, a brisk hall walk, or wall pressure."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Read the Pattern",
+            "steps": [
+              "List common school-day body patterns: slumped, keyed up, distracted, heavy.",
+              "Try a few matched movement tools and compare how quickly they work.",
+              "Build a short sentence stem: 'When I feel __, I do __ first.'"
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Self-Knowledge Lab",
+            "steps": [
+              "Test short loops for wake-up, focus, and calm.",
+              "Record which tools help before math, after conflict, or during a long co-op day.",
+              "Turn the results into a small personal reset plan."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Pair body mapping with a short outdoor walk, stair loop, or garden task and notice what shifts after moving.",
+          "mixedAge": "Older children can mentor without taking over; younger siblings can join the first half and peel off.",
+          "hardDay": "Use the shortest known tool and protect privacy. This age often needs less talking, not more.",
+          "homeNote": "Leave room for the learner to choose independently and not narrate every feeling out loud.",
+          "coopNote": "Offer private options like a hall pass loop or quiet station rather than public participation.",
+          "sampleTitles": [
+            "Tension Map Pause",
+            "Read the Pattern"
+          ],
+          "script": "You do not have to explain everything. Just notice one clue and pick one tool."
+        },
+        "14-18": {
+          "focus": "Teens use body scanning as an executive-function support: a fast way to notice overload, slump, or stress before choosing a practical reset.",
+          "five": {
+            "title": "Pre-Task Body Scan",
+            "steps": [
+              "Scan posture, jaw, eyes, hands, and breathing pace.",
+              "Name the state: underpowered, tense, scattered, or steady.",
+              "Choose one action that changes the state before starting work."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "What State Am I Working From?",
+            "steps": [
+              "Compare how different states affect studying, conversation, and evening routines.",
+              "Practice matching state to reset: mobility, brisk walk, carry, stretch, or floor unwind.",
+              "Write a personal checklist for before-study and after-study use."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Build a Personal Regulation Menu",
+            "steps": [
+              "Trial several short movement tools across different times of day.",
+              "Track which tools improve focus, mood, and recovery without overcomplicating the process.",
+              "Create a realistic three-part menu: before work, between blocks, and shutdown."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a walk, stair route, porch stretch, or garden carry task as a real-world body scan reset.",
+          "mixedAge": "Teens can lead briefly, then return to their own plan; they do not need to perform the whole routine for younger children.",
+          "hardDay": "Keep it private and practical: one known move, low language, no forced reflection.",
+          "homeNote": "This unit works well when paired with planners, study blocks, or pre-driving calm-down routines.",
+          "coopNote": "Offer self-led station cards and opt-in participation to protect dignity.",
+          "sampleTitles": [
+            "Pre-Task Body Scan",
+            "Build a Personal Regulation Menu"
+          ],
+          "script": "Notice the state you’re working from, then change it on purpose."
+        }
+      }
+    },
+    {
+      "slug": "slow-settle",
+      "title": "Slow & Settle",
+      "tagline": "Practice downshifting through gentle movement, rhythm, and soft strength.",
+      "category": "Settle",
+      "filters": [
+        "Start here",
+        "Settle",
+        "Evening-ready"
+      ],
+      "summary": "A core calming unit built around slowing pace, softening muscle tone, and creating a repeatable route back to steady.",
+      "bestMoments": [
+        "After overstimulation",
+        "Before quiet work",
+        "Before bedtime",
+        "After sibling conflict"
+      ],
+      "outcomes": [
+        "Downshift without force",
+        "Use the body before asking for stillness",
+        "Build a familiar calming routine"
+      ],
+      "buildNotes": [
+        "Settle poster",
+        "Quiet corner card set",
+        "Soft sequence visual",
+        "Evening wind-down script"
+      ],
+      "homeUse": "Keep the routine calm and predictable. Repetition matters more than novelty.",
+      "coopUse": "Frame it as a normal reset option that any child may use, not as a punishment corner.",
+      "boundary": "This unit supports calming and recovery through everyday movement. It is not treatment or crisis care.",
+      "related": [
+        "body-signals",
+        "evening-ease",
+        "nature-reset"
+      ],
+      "ages": {
+        "0-2": {
+          "focus": "Adults help the child downshift through rhythm, closeness, gentle pressure, and predictable repeated movement.",
+          "five": {
+            "title": "Sway and Soften",
+            "steps": [
+              "Hold or sit close and sway side to side.",
+              "Gently lengthen the movement from faster to slower.",
+              "End with a pause, hum, or quiet shoulder rest."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Slow Path to Calm",
+            "steps": [
+              "Move through three soft patterns: sway, floor roll, and quiet cuddle pause.",
+              "Use the same words each time so the sequence becomes familiar.",
+              "Notice when the body’s hands, shoulders, or eyes begin to soften."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Bath-to-Bedroom Unwind",
+            "steps": [
+              "Build a very small evening sequence: warm wash, soft carry, floor stretch, book, cuddle.",
+              "Keep lights and language gentle.",
+              "Repeat the same pattern across several days so the body learns the path."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Try a stroller walk, shady porch sway, or blanket rest under a tree when indoors feels too full.",
+          "mixedAge": "Older siblings can lower the noise of the room or help gather the blanket and book.",
+          "hardDay": "Do less, not more. Stay close and repeat one trusted motion.",
+          "homeNote": "This unit belongs in nap, post-overstimulation, and bedtime rhythms.",
+          "coopNote": "For babies and toddlers in group settings, keep the focus on caregiver-child co-regulation instead of group participation.",
+          "sampleTitles": [
+            "Sway and Soften",
+            "Slow Path to Calm"
+          ],
+          "script": "We’re helping your body get softer and slower."
+        },
+        "2-4": {
+          "focus": "Young children learn that slowing down starts in the body. They practice soft, heavy, and slow movements before being asked to be still.",
+          "five": {
+            "title": "Turtle Slow",
+            "steps": [
+              "Crouch low like a turtle and move slowly across the room.",
+              "Pause under an imaginary shell.",
+              "Stretch arms out long and soften to standing."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Freeze, Melt, and Float",
+            "steps": [
+              "Practice freezing, then melting to the floor, then floating back up slowly.",
+              "Add one quiet wall lean or floor stretch.",
+              "End with a soft carry task like moving a pillow or folded towel."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Quiet Body Path",
+            "steps": [
+              "Create a slow path with stepping stones, a cushion squeeze, and a quiet book basket.",
+              "Move through it at an unhurried pace.",
+              "Finish with a sit-together or story circle."
+            ],
+            "materials": "Cushions, pillows, books, tape or markers",
+            "purpose": null
+          },
+          "outdoor": "Walk slowly to a garden corner, touch bark or leaves gently, and listen for one quiet outdoor sound.",
+          "mixedAge": "Older children can model slow movement without making it feel like correction.",
+          "hardDay": "Reduce all choices. Use one familiar 'turtle slow' cue and stay nearby.",
+          "homeNote": "Use before quiet play, meals, or whenever the room is getting too loud and fast.",
+          "coopNote": "Use a visual cue like a turtle or moon card rather than repeated verbal correction.",
+          "sampleTitles": [
+            "Turtle Slow",
+            "Freeze, Melt, and Float"
+          ],
+          "script": "First we slow our bodies. Then the rest gets easier."
+        },
+        "5-7": {
+          "focus": "Children learn that calming starts with changing muscle tone and pace, not with being told to 'just relax.'",
+          "five": {
+            "title": "Wall Lean and Reach",
+            "steps": [
+              "Press both hands into the wall for a few slow counts.",
+              "Step back and reach up long.",
+              "Finish with one quiet floor or chair stretch."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Soften the Busy Body",
+            "steps": [
+              "Move through wall pressure, slow marching, and long reaches.",
+              "Talk about what feels less buzzy, less tight, or more ready.",
+              "Choose a favorite calming move for later use."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Slow Stretch Studio",
+            "steps": [
+              "Rotate through a calming circuit: wall push, balance hold, seated fold, and quiet object carry.",
+              "Use pauses between stations to notice body changes.",
+              "Close with a gentle return to books or table work."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a fence, tree, or porch wall for pushes, then walk slowly around the yard and finish with a long sky reach.",
+          "mixedAge": "Keep the sequence shared but let younger children do shorter holds and simpler language.",
+          "hardDay": "Skip reflection and do the wall push plus long reach two times in a row.",
+          "homeNote": "This is especially useful before read-aloud, handwriting, or after an overstimulating outing.",
+          "coopNote": "Create a calm corner with visuals so children can use it without feeling singled out.",
+          "sampleTitles": [
+            "Wall Lean and Reach",
+            "Soften the Busy Body"
+          ],
+          "script": "Let’s make the body a little softer and steadier."
+        },
+        "8-10": {
+          "focus": "Learners practice using gentle strength and slower pacing to move from over-busy or frustrated into steady and ready.",
+          "five": {
+            "title": "Settle Loop",
+            "steps": [
+              "Do a slow wall push, shoulder roll, and reach pattern.",
+              "Walk one calm loop around the room.",
+              "Check if the body feels more steady."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "From Tight to Steady",
+            "steps": [
+              "Compare fast movement to slower, heavier movement.",
+              "Notice which changes feel most calming.",
+              "Build a 3-step settle routine for home or co-op."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Calm Strength Circuit",
+            "steps": [
+              "Use wall pushes, balance holds, floor mobility, and a quiet carry station.",
+              "Track which stations feel settling rather than activating.",
+              "End with a reset menu card the child can keep."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Try slow uphill walking, carrying a small basket, or leaf collecting with a quiet return walk.",
+          "mixedAge": "Older children can track timing while younger ones just imitate the pace.",
+          "hardDay": "Use one simple settle loop and a no-talking option.",
+          "homeNote": "Excellent for post-meltdown recovery and between noisy/free movement and quiet work.",
+          "coopNote": "Offer it as a normal station everyone uses at some point, not only as behavior support.",
+          "sampleTitles": [
+            "Settle Loop",
+            "From Tight to Steady"
+          ],
+          "script": "We’re not forcing stillness. We’re helping the body land."
+        },
+        "11-13": {
+          "focus": "The learner practices a dignified cool-down routine for stress, frustration, or sensory overload without childish framing.",
+          "five": {
+            "title": "Reset and Land",
+            "steps": [
+              "Use wall pressure or chair pressure for a short hold.",
+              "Add shoulder rolls and a slower walk.",
+              "Return with one sentence or none at all."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Cool-Down Sequence",
+            "steps": [
+              "Test different downshifting tools: mobility, slower pacing, gentle strength, floor stretch.",
+              "Notice which ones actually reduce tension.",
+              "Create a short sequence that can be used independently."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Make Your Calm-Down Flow",
+            "steps": [
+              "Build and practice a 4-step flow for after conflict, long work, or overstimulation.",
+              "Repeat it enough times that it becomes familiar.",
+              "Choose where it fits in the week: after co-op, before dinner, or before homework."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a quiet outdoor lap, slower hill walk, or garden tending interval as part of the cool-down flow.",
+          "mixedAge": "Let older learners choose whether to lead or simply join without explanation.",
+          "hardDay": "Offer privacy and a known sequence; avoid discussion-heavy reflection.",
+          "homeNote": "Great after co-op, social intensity, sibling conflict, or long screen use.",
+          "coopNote": "Keep one no-talk version available for students who need dignity and space.",
+          "sampleTitles": [
+            "Reset and Land",
+            "Cool-Down Sequence"
+          ],
+          "script": "Bring the body down a notch so the next thing is easier."
+        },
+        "14-18": {
+          "focus": "Teens develop a realistic unwind routine for stress, tension, and end-of-day recovery that respects autonomy and privacy.",
+          "five": {
+            "title": "Desk-to-Steady Reset",
+            "steps": [
+              "Stand, lengthen, do one wall or chair pressure set, then one long reach.",
+              "Take a short slow walk or pacing loop.",
+              "Return once posture and pace feel less compressed."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Unwind Without Overthinking",
+            "steps": [
+              "Compare light mobility, slower walking, and quiet strength holds.",
+              "Notice which methods actually lower intensity.",
+              "Keep the routine brief enough to use on real school or work days."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Evening Downshift Flow",
+            "steps": [
+              "Build a sequence for after studying, commuting, or social stress.",
+              "Include low-sensory movement, dimmer light, and a clear stopping point.",
+              "Refine the flow until it feels sustainable rather than aspirational."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "A twilight walk, porch mobility, or simple garden task can make the downshift more natural and less forced.",
+          "mixedAge": "Teens may prefer to lead only one section or keep their own version separate.",
+          "hardDay": "Use one proven movement tool and reduce decisions.",
+          "homeNote": "Works well as a study-to-evening bridge or pre-bed wind-down.",
+          "coopNote": "Offer private, self-led use rather than group performance.",
+          "sampleTitles": [
+            "Desk-to-Steady Reset",
+            "Evening Downshift Flow"
+          ],
+          "script": "Make the body less clenched before you ask the mind to settle."
+        }
+      }
+    },
+    {
+      "slug": "wake-reset",
+      "title": "Wake & Reset",
+      "tagline": "Safely release extra energy or wake up sluggish bodies with purposeful movement.",
+      "category": "Wake",
+      "filters": [
+        "Wake",
+        "Learning-ready",
+        "Morning"
+      ],
+      "summary": "A practical activation unit for sleepy starts, cabin fever, and pre-learning energy resets that do not feel like school PE.",
+      "bestMoments": [
+        "Sleepy mornings",
+        "Before math or projects",
+        "After long sitting",
+        "On high-energy rainy days"
+      ],
+      "outcomes": [
+        "Use big movement on purpose",
+        "Differentiate wild energy from ready energy",
+        "Return to task cleanly"
+      ],
+      "buildNotes": [
+        "Wake-up mini menu",
+        "Big movement cards",
+        "Rainy day reset page",
+        "Before-work routine strip"
+      ],
+      "homeUse": "Use it as a brief launch or reset, then move directly into the next real task.",
+      "coopUse": "Best as an opener with a crisp start and finish so energy rises and lands well.",
+      "boundary": "The goal is healthy activation and regulation, not exhausting children into compliance.",
+      "related": [
+        "body-signals",
+        "ready-to-learn-breaks",
+        "nature-reset"
+      ],
+      "ages": {
+        "0-2": {
+          "focus": "Babies and toddlers often need a gentle wake-up or a safe way to use big body movement before they can settle again.",
+          "five": {
+            "title": "Bounce, Clap, Ready",
+            "steps": [
+              "Do a playful lap bounce or standing bounce with support.",
+              "Add claps, knee taps, or marching feet.",
+              "Pause for a smile, cuddle, or simple next cue."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Wake-Up Movement Play",
+            "steps": [
+              "Use crawling, pulling to stand, rolling, or supported marching.",
+              "Alternate active movement with tiny pauses.",
+              "End with water, snack, or a move into the next activity."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Big Body Indoor Loop",
+            "steps": [
+              "Create a simple circuit: crawl lane, cushion climb, basket carry, and floor rest spot.",
+              "Repeat the loop while watching for signs of enough movement.",
+              "Finish before the child tips into overwhelm."
+            ],
+            "materials": "Cushions, basket, floor space",
+            "purpose": null
+          },
+          "outdoor": "Use a stroller stop-and-go walk, grassy crawl time, or a short toddler yard loop.",
+          "mixedAge": "Older siblings can lead claps, marching, or carry a basket beside the younger child.",
+          "hardDay": "Keep the rhythm playful and short. Stop while it still feels good.",
+          "homeNote": "Useful on sleepy mornings, rainy days, or before a calmer activity.",
+          "coopNote": "Use stations and playful imitation instead of a big structured group routine.",
+          "sampleTitles": [
+            "Bounce, Clap, Ready",
+            "Wake-Up Movement Play"
+          ],
+          "script": "Let’s wake the body up and use some of that energy."
+        },
+        "2-4": {
+          "focus": "Young children practice using big movement safely to wake sluggish bodies or clear extra energy before the next task.",
+          "five": {
+            "title": "Stomp, Jump, Freeze",
+            "steps": [
+              "Stomp in place, jump a few times, then freeze like a statue.",
+              "Repeat two or three short rounds.",
+              "Finish with one calm breath-like reach without focusing on breath counts."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Animal Wake-Up Parade",
+            "steps": [
+              "Move like a bear, bunny, frog, and tall giraffe.",
+              "Change speed and direction with simple cues.",
+              "End by walking slowly back to the story rug or table."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Big Energy Path",
+            "steps": [
+              "Set up jump spots, crawl under a table or scarf, carry a beanbag, and finish at a freeze mark.",
+              "Repeat enough times to satisfy the need for big movement.",
+              "Close with water and a transition cue."
+            ],
+            "materials": "Tape marks, scarf or sheet, beanbag or soft object",
+            "purpose": null
+          },
+          "outdoor": "Make a loop with garden paths, stepping stones, or leaf piles for jumping, carrying, and freezing.",
+          "mixedAge": "Give older children helper roles like calling the next animal or placing the markers.",
+          "hardDay": "Use one big move only, such as stomps or bunny hops, rather than a full circuit.",
+          "homeNote": "Use before circle time, before table work, or when the room is getting too wild.",
+          "coopNote": "Great as an arrival burst before asking for group attention.",
+          "sampleTitles": [
+            "Stomp, Jump, Freeze",
+            "Animal Wake-Up Parade"
+          ],
+          "script": "First we move big. Then we can move on."
+        },
+        "5-7": {
+          "focus": "Children learn to discharge energy or wake up a tired body through short purposeful movement rather than random chaos.",
+          "five": {
+            "title": "Power Reset",
+            "steps": [
+              "Do stomps, star reaches, and a freeze.",
+              "Repeat in a short predictable pattern.",
+              "Walk back slowly to the next task."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Move Big, Come Back",
+            "steps": [
+              "Practice a wake-up circuit with jumps, cross-body taps, and wall pushes.",
+              "Talk about the difference between silly energy and ready energy.",
+              "End with one chosen return cue."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Ready-to-Go Challenge",
+            "steps": [
+              "Run a simple circuit with jump marks, carry tasks, balance steps, and slow returns.",
+              "Use short rounds with calm transitions in between.",
+              "Finish by moving directly into learning or chores."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a yard sprint-to-tree, bucket carry, and log or chalk-line balance return.",
+          "mixedAge": "Younger children can do fewer repetitions while older children count or set stations.",
+          "hardDay": "Pick the strongest single tool and keep the pattern familiar.",
+          "homeNote": "Especially helpful before math, on cabin-fever afternoons, or after too much sitting.",
+          "coopNote": "Good as a whole-group opener when framed as getting ready, not getting tired out.",
+          "sampleTitles": [
+            "Power Reset",
+            "Move Big, Come Back"
+          ],
+          "script": "Use your energy on purpose, then bring it back in."
+        },
+        "8-10": {
+          "focus": "Learners use short activation patterns to wake low energy or clear restless energy without losing the thread of the day.",
+          "five": {
+            "title": "Quick Activation Loop",
+            "steps": [
+              "Choose three moves: jump, push, cross, or carry.",
+              "Do one short round.",
+              "Rate whether the body feels more awake, less restless, or more ready."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Wake the Brain Through Movement",
+            "steps": [
+              "Compare different activation tools and their effects on focus.",
+              "Practice matching low energy and restless energy to slightly different routines.",
+              "Create a personal 3-move wake-up sequence."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Strong Start Circuit",
+            "steps": [
+              "Use stations for brisk movement, gentle strength, cross-body patterns, and a structured slow return.",
+              "Track which stations help most before work.",
+              "Build a repeatable school-day activation routine."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a brisk outdoor loop, stair challenge, or watering-can carry followed by a steady return walk.",
+          "mixedAge": "Let older children help younger children keep the order of the circuit.",
+          "hardDay": "Use a no-decision default loop with only three moves.",
+          "homeNote": "This works best when used before demanding academic blocks or after long car rides.",
+          "coopNote": "Keep the structure tight so the energy rises and lands cleanly.",
+          "sampleTitles": [
+            "Quick Activation Loop",
+            "Strong Start Circuit"
+          ],
+          "script": "Wake the body enough to get the brain online."
+        },
+        "11-13": {
+          "focus": "Middle years learners use a short activation sequence to lift heavy energy, clear agitation, and move into purposeful focus.",
+          "five": {
+            "title": "Get Moving, Get Oriented",
+            "steps": [
+              "Do a brisk movement burst with one strength hold and one cross-body pattern.",
+              "Pause and notice if the mind feels more present.",
+              "Move straight into the next task."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Activation Without Chaos",
+            "steps": [
+              "Test a few short wake-up tools and compare how they affect focus.",
+              "Discuss the difference between activated and dysregulated.",
+              "Build a short sequence that feels dignified and useful."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Before-Work Power Flow",
+            "steps": [
+              "Create a routine for before homework, project work, or co-op arrival.",
+              "Use big movement first, then one grounding move.",
+              "Refine the flow until it feels realistic."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "A brisk walk, stairs, or a garden carrying task can work better than indoor movement for this age.",
+          "mixedAge": "Older learners can start the sequence for the group, then peel into their own version.",
+          "hardDay": "Use the shortest strong move and skip reflection.",
+          "homeNote": "Useful before homework, chores, music practice, or after a sluggish morning.",
+          "coopNote": "Keep the language neutral: activation, readiness, reset.",
+          "sampleTitles": [
+            "Get Moving, Get Oriented",
+            "Before-Work Power Flow"
+          ],
+          "script": "Wake up enough to use the next hour well."
+        },
+        "14-18": {
+          "focus": "Teens build a brief activation menu for study, work, driving, training, or resetting after screen-heavy fatigue.",
+          "five": {
+            "title": "Study Wake-Up",
+            "steps": [
+              "Stand up, move quickly but briefly, then anchor with one strength move.",
+              "Check posture and attention.",
+              "Start work immediately before momentum fades."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Activation Menu Builder",
+            "steps": [
+              "Compare several movement snacks for low-energy and restless-energy states.",
+              "Note which tools increase clarity instead of just intensity.",
+              "Keep only the routines that fit real life."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Before-Shift Energy Routine",
+            "steps": [
+              "Build a routine for before study, work, rehearsal, or driving.",
+              "Use brisk movement, cross-body patterning, and a clean return to task.",
+              "Save the sequence as a practical default, not an idealized plan."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "A short walk, stair loop, or outdoor carry often makes the activation feel more natural and less forced.",
+          "mixedAge": "Teens can lead one round or quietly use their own menu alongside younger siblings.",
+          "hardDay": "Use the simplest known activation routine and avoid overdesigning the moment.",
+          "homeNote": "Excellent for long study blocks or afternoon slumps.",
+          "coopNote": "Offer opt-in self-led use and a clear return cue.",
+          "sampleTitles": [
+            "Study Wake-Up",
+            "Activation Menu Builder"
+          ],
+          "script": "Wake the system just enough, then go."
+        }
+      }
+    },
+    {
+      "slug": "smooth-transitions",
+      "title": "Smooth Transitions",
+      "tagline": "Move between tasks, places, and people with less friction and more rhythm.",
+      "category": "Transition",
+      "filters": [
+        "Start here",
+        "Transition",
+        "Everyday rhythm"
+      ],
+      "summary": "A highly practical unit for the constant shifts of home life: starting, stopping, arriving, cleaning up, re-entering, and winding down.",
+      "bestMoments": [
+        "Subject changes",
+        "Outside-to-inside",
+        "Co-op arrival",
+        "Cleanup and bedtime"
+      ],
+      "outcomes": [
+        "Reduce transition drag",
+        "Build predictable rituals",
+        "Support smoother starts and finishes"
+      ],
+      "buildNotes": [
+        "Transition scripts",
+        "Arrival routine cards",
+        "Doorway poster",
+        "Cleanup flow visual"
+      ],
+      "homeUse": "Attach each routine to a real recurring hard spot in the day so the body learns the cue.",
+      "coopUse": "Works best as an arrival and station-switching system with clear visuals and repeated language.",
+      "boundary": "This unit is about rhythm, predictability, and body cues. It should never be used as forced compliance training.",
+      "related": [
+        "body-signals",
+        "ready-to-learn-breaks",
+        "evening-ease"
+      ],
+      "ages": {
+        "0-2": {
+          "focus": "Caregivers help the child move from one place or state to another through ritual, song, and repeated movement patterns.",
+          "five": {
+            "title": "Carry, Pause, Begin",
+            "steps": [
+              "Use the same short song or phrase for the transition.",
+              "Carry or guide the child to the next space with gentle rhythm.",
+              "Pause on arrival before beginning the new activity."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Tiny Transition Rituals",
+            "steps": [
+              "Practice one ritual for two common shifts such as floor-to-meal and play-to-nap.",
+              "Add the same body cue each time, like a sway or pat-pat pause.",
+              "Keep the sequence short and predictable."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Home Rhythm Walkthrough",
+            "steps": [
+              "Map two or three tricky daily transitions.",
+              "Create a simple movement cue for each one.",
+              "Practice them across the day so the child recognizes the pattern."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a tiny porch pause or doorway breeze stop before going inside or getting into the car.",
+          "mixedAge": "Older siblings can sing the transition cue or help carry the basket for the next activity.",
+          "hardDay": "Shorten everything. One phrase, one move, one arrival pause.",
+          "homeNote": "The point is predictability, not performance.",
+          "coopNote": "Keep transitions caregiver-led and low-pressure.",
+          "sampleTitles": [
+            "Carry, Pause, Begin",
+            "Tiny Transition Rituals"
+          ],
+          "script": "We’re moving to the next thing together."
+        },
+        "2-4": {
+          "focus": "Young children learn that transitions feel easier when the body has a clear beginning, middle, and end.",
+          "five": {
+            "title": "Tiptoe to Circle",
+            "steps": [
+              "Choose a playful movement to get to the next place.",
+              "Add one arrival action such as sitting on a spot or touching the rug.",
+              "Begin quickly before the transition loses shape."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Cleanup to Circle Path",
+            "steps": [
+              "Turn a hard transition into a movement path: pick up, carry, walk, sit.",
+              "Practice the same path a few times.",
+              "Use the same words each round so the routine sticks."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Transition Trail",
+            "steps": [
+              "Create mini-stations for ending one activity and starting the next.",
+              "Use big visuals and simple repeated motions.",
+              "Close with a familiar settling cue once the group arrives."
+            ],
+            "materials": "Picture cues, baskets, tape spots",
+            "purpose": null
+          },
+          "outdoor": "Use stepping stones, leaf markers, or a little walk-to-the-door path for outdoor-to-indoor shifts.",
+          "mixedAge": "Older children can demonstrate the path while younger ones imitate.",
+          "hardDay": "Keep it visual and concrete. Too many words makes transitions harder.",
+          "homeNote": "Perfect for snack, cleanup, outside-inside, and play-to-story shifts.",
+          "coopNote": "Use movement roles rather than repeated verbal reminders.",
+          "sampleTitles": [
+            "Tiptoe to Circle",
+            "Cleanup to Circle Path"
+          ],
+          "script": "Here’s how our bodies get from this thing to the next thing."
+        },
+        "5-7": {
+          "focus": "Children build simple transition rituals that help them end, move, and start without so much drag or resistance.",
+          "five": {
+            "title": "Doorway Reset",
+            "steps": [
+              "Pause at the doorway.",
+              "Do one movement cue like wall touch, cross tap, or sky reach.",
+              "Step in and start."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "End, Move, Begin",
+            "steps": [
+              "Teach a 3-step transition routine for changing subjects or spaces.",
+              "Practice it several times in low-stress moments.",
+              "Use it again in real transitions later in the day."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Transition Toolbox",
+            "steps": [
+              "Try a few different rituals: carry-and-place, doorway reset, walk-and-start, cleanup flow.",
+              "Notice which ones reduce friction most.",
+              "Choose one school-day transition tool and one home-life transition tool."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a porch pause, chalk footprint path, or garden gate reset between outdoor and indoor blocks.",
+          "mixedAge": "Use the same 3-step structure for all ages but scale the complexity of the tasks.",
+          "hardDay": "Use the default doorway reset and skip the experimentation.",
+          "homeNote": "This pays off when linked to recurring trouble spots, not used randomly.",
+          "coopNote": "Great for entering the room, moving between stations, or returning from recess.",
+          "sampleTitles": [
+            "Doorway Reset",
+            "End, Move, Begin"
+          ],
+          "script": "Finish this, move your body, then start the next thing."
+        },
+        "8-10": {
+          "focus": "Learners use short rituals to switch attention, place, and body state with more independence and less argument.",
+          "five": {
+            "title": "Three-Step Shift",
+            "steps": [
+              "Close the old task physically.",
+              "Do one movement reset.",
+              "Open the new task right away."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Transition by Design",
+            "steps": [
+              "Identify where transitions are hardest in the week.",
+              "Match each one to a movement cue or micro-ritual.",
+              "Practice until the routine becomes automatic."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Map the Hard Spots",
+            "steps": [
+              "Chart the toughest transitions: outside-to-inside, math-to-writing, co-op arrival, bedtime.",
+              "Build a movement tool for each category.",
+              "Test the plan across a real day."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a walk-to-start routine or a short outdoor loop before re-entry for difficult transitions.",
+          "mixedAge": "Let older siblings own the opening and closing cues while younger children follow the pattern.",
+          "hardDay": "Reduce the sequence to close, move, start.",
+          "homeNote": "This is especially useful for homeschool rhythms because transitions happen all day long.",
+          "coopNote": "Use neutral language like arrival routine or station switch, not behavior language.",
+          "sampleTitles": [
+            "Three-Step Shift",
+            "Transition by Design"
+          ],
+          "script": "Close one thing fully so your body can move into the next."
+        },
+        "11-13": {
+          "focus": "Middle years learners need transition tools that protect dignity, reduce friction, and support executive load rather than adding more instructions.",
+          "five": {
+            "title": "Arrival Loop",
+            "steps": [
+              "Walk in, put things down, do one reset, begin.",
+              "Keep the sequence identical each time.",
+              "Use it for co-op, homework, or chores."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Context-Switch Routine",
+            "steps": [
+              "Name the common contexts that require a different body state.",
+              "Build a short ritual for switching into each one.",
+              "Practice with real examples from the week."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Transition Design Studio",
+            "steps": [
+              "Create repeatable routines for schoolwork, co-op, sports, and evening.",
+              "Strip away anything too elaborate.",
+              "Keep only the pieces that actually lower friction."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Try a short arrival walk before entering co-op or returning home if that transition is usually rough.",
+          "mixedAge": "Older learners can model the structure without having to explain every step.",
+          "hardDay": "Use the simplest arrival loop and keep talking minimal.",
+          "homeNote": "This age often benefits from visual cues placed where the transition actually happens.",
+          "coopNote": "Arrival stations and predictable opening routines work especially well here.",
+          "sampleTitles": [
+            "Arrival Loop",
+            "Context-Switch Routine"
+          ],
+          "script": "Make the switch obvious so your brain and body are not dragging behind."
+        },
+        "14-18": {
+          "focus": "Teens benefit from context-switch routines that reduce startup friction and help them leave one mode before entering another.",
+          "five": {
+            "title": "Close and Re-enter",
+            "steps": [
+              "Physically close the old context: notebook shut, shoes off, bag down.",
+              "Add one quick body reset.",
+              "Start the next context before the brain starts bargaining."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Switching States on Purpose",
+            "steps": [
+              "Identify when transition friction shows up most.",
+              "Build short entry and exit cues for work, study, rest, and social time.",
+              "Test which cues are worth keeping."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Real-Life Transition System",
+            "steps": [
+              "Create a small system for arrivals, shutdowns, and mid-day pivots.",
+              "Link body movement to environment cues like doors, desks, porches, or bags.",
+              "Keep the routine realistic enough to survive busy weeks."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "A one-song walk, short driveway loop, or porch stretch can create a clean break between contexts.",
+          "mixedAge": "Teens can quietly use their own routine while younger siblings use a simpler one beside them.",
+          "hardDay": "Use the most automatic cue and start small.",
+          "homeNote": "This unit is strong for homework, work shifts, social decompression, and bedtime.",
+          "coopNote": "Respect privacy and self-direction.",
+          "sampleTitles": [
+            "Close and Re-enter",
+            "Real-Life Transition System"
+          ],
+          "script": "End one mode clearly before you ask yourself to begin another."
+        }
+      }
+    },
+    {
+      "slug": "ready-to-learn-breaks",
+      "title": "Ready-to-Learn Breaks",
+      "tagline": "Use short movement breaks around learning so focus has somewhere to land.",
+      "category": "Learning",
+      "filters": [
+        "Learning",
+        "Start here",
+        "School day"
+      ],
+      "summary": "A homeschool-first unit for placing the right kind of movement before, between, and after learning blocks.",
+      "bestMoments": [
+        "Before reading",
+        "Before math",
+        "Between subjects",
+        "After frustration"
+      ],
+      "outcomes": [
+        "Use shorter smarter breaks",
+        "Match a break to the task",
+        "Make school rhythms feel less stuck"
+      ],
+      "buildNotes": [
+        "By-subject break menu",
+        "Desk-side break cards",
+        "Focus timer page",
+        "Subject-switch visual"
+      ],
+      "homeUse": "Keep the tools close to the school area and tied to real academic rhythms.",
+      "coopUse": "Use it before seated work, after transitions, and as a quiet independent reset option.",
+      "boundary": "These breaks support readiness and focus through movement. They are not a promise of behavior control.",
+      "related": [
+        "wake-reset",
+        "smooth-transitions",
+        "body-signals"
+      ],
+      "ages": {
+        "0-2": {
+          "focus": "For the youngest children, readiness means a short movement bridge into stories, meals, quiet play, or sitting together.",
+          "five": {
+            "title": "Ready for Story Wiggle",
+            "steps": [
+              "Do a tiny wiggle, clap, and cuddle sequence.",
+              "Sit together right away for the next activity.",
+              "Keep the bridge consistent."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Move Then Listen",
+            "steps": [
+              "Alternate short movement bursts with moments of sitting together.",
+              "Pair the transition with a book, song, or snack.",
+              "Notice how the body settles faster when movement comes first."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Play, Pause, Gather",
+            "steps": [
+              "Create a pattern of active floor play, gentle carry work, then a gather-on-the-rug moment.",
+              "Repeat the rhythm two or three times.",
+              "Use the same song or phrase to begin the quiet part."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Read outside after a small movement loop on grass or a porch.",
+          "mixedAge": "Older siblings can demonstrate the gather cue and help make the quiet landing feel welcoming.",
+          "hardDay": "Use the shortest familiar bridge into the next thing.",
+          "homeNote": "Think of this as a body bridge, not a formal lesson break.",
+          "coopNote": "Use songs and simple motion to gather the youngest group.",
+          "sampleTitles": [
+            "Ready for Story Wiggle",
+            "Move Then Listen"
+          ],
+          "script": "First a little movement, then we gather."
+        },
+        "2-4": {
+          "focus": "Young children learn that a short movement bridge can make circle time, table work, and listening easier.",
+          "five": {
+            "title": "Ready Body Circle",
+            "steps": [
+              "March, stretch, and sit.",
+              "Repeat the same three steps each time.",
+              "Start the learning activity right away."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Before We Sit",
+            "steps": [
+              "Try a few short pre-learning movement patterns.",
+              "Notice which ones help the child come to the table more easily.",
+              "Choose one default pattern for the week."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Move Into Learning Path",
+            "steps": [
+              "Create a mini path with marching, carrying one object, and sitting on a spot.",
+              "Use it before art, stories, or table play.",
+              "Keep it playful rather than performance-based."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Do the learning bridge on a porch, patio, or patch of grass before coming inside to work.",
+          "mixedAge": "Older siblings can read or call the steps while younger children copy them.",
+          "hardDay": "Use one very short bridge and begin the learning activity sooner.",
+          "homeNote": "Especially helpful before read-aloud and simple table work.",
+          "coopNote": "A strong circle-time bridge reduces repeated prompting later.",
+          "sampleTitles": [
+            "Ready Body Circle",
+            "Before We Sit"
+          ],
+          "script": "Let’s help the body get ready to listen."
+        },
+        "5-7": {
+          "focus": "Children practice simple movement breaks that support focus and smoother academic starts without turning into a distraction.",
+          "five": {
+            "title": "Before Reading Reset",
+            "steps": [
+              "Do one cross-body move, one wall push, and one seat-ready stretch.",
+              "Sit and begin immediately.",
+              "Keep the pattern brief and familiar."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Best Break for This Subject",
+            "steps": [
+              "Compare a few different movement breaks before reading, writing, and math.",
+              "Notice which subjects need wake-up and which need settle-down.",
+              "Make a small break menu by subject."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Learning Break Lab",
+            "steps": [
+              "Test several movement snacks around real work blocks.",
+              "Track how each one affects focus and frustration.",
+              "Save the most useful breaks on a visual menu."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a quick porch lap, chalk hop pattern, or bucket carry before starting schoolwork.",
+          "mixedAge": "Older children can choose from a menu while younger ones follow a default pattern.",
+          "hardDay": "Use the shortest default break and remove decision fatigue.",
+          "homeNote": "This unit helps homeschool days feel less stuck and less like sitting school.",
+          "coopNote": "Use the same break cue before independent work or group listening.",
+          "sampleTitles": [
+            "Before Reading Reset",
+            "Best Break for This Subject"
+          ],
+          "script": "Give the body a small reset so the learning part goes better."
+        },
+        "8-10": {
+          "focus": "Learners begin to match the kind of break to the kind of work: wake before math, soften before writing, reset after frustration.",
+          "five": {
+            "title": "Subject Switch Break",
+            "steps": [
+              "Pick a movement break that matches the next subject.",
+              "Do it for one short round.",
+              "Start the work while the body still feels ready."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Match the Break to the Work",
+            "steps": [
+              "Explore which breaks help with different academic tasks.",
+              "Build a menu for focus, frustration, and low energy.",
+              "Practice choosing quickly rather than overthinking."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Focus Break Toolkit",
+            "steps": [
+              "Use real school blocks and insert timed movement breaks.",
+              "Notice which intervals and moves actually help.",
+              "Build a realistic routine for the week."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Turn a subject break into a short outside loop, nature carry task, or balancing challenge.",
+          "mixedAge": "One child can choose from a menu while another uses a picture version of the same menu.",
+          "hardDay": "Use a pre-chosen break and skip discussion.",
+          "homeNote": "Keep the tools near the learning area so breaks do not become elaborate detours.",
+          "coopNote": "A quiet visible menu helps children choose independently.",
+          "sampleTitles": [
+            "Subject Switch Break",
+            "Focus Break Toolkit"
+          ],
+          "script": "Pick the break that helps the next block, not just the most exciting one."
+        },
+        "11-13": {
+          "focus": "This age benefits from movement breaks that support stamina, frustration recovery, and longer work blocks without feeling childish.",
+          "five": {
+            "title": "Study Block Reset",
+            "steps": [
+              "Stand up, move briefly with purpose, then sit back down with a clear next step.",
+              "Keep the break short enough to preserve momentum.",
+              "Use the same type of break for the same type of work when possible."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Breaks That Actually Help",
+            "steps": [
+              "Compare energizing, settling, and frustration-recovery breaks.",
+              "Track which ones work during real assignments.",
+              "Build a simple study-break menu."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Work Rhythm Builder",
+            "steps": [
+              "Plan a work block with movement built in from the start.",
+              "Use short predictable breaks instead of waiting until everything falls apart.",
+              "Adjust the rhythm after testing it."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a short outside loop or stair round between work intervals.",
+          "mixedAge": "Older learners can keep their own timer and routine while younger siblings use a visible shared cue.",
+          "hardDay": "Use one trusted break and reduce all extra planning.",
+          "homeNote": "Strong for homework, project work, online classes, and writing-heavy days.",
+          "coopNote": "Offer quiet self-led break cards for older students.",
+          "sampleTitles": [
+            "Study Block Reset",
+            "Work Rhythm Builder"
+          ],
+          "script": "Use the break to support the work, not to escape it."
+        },
+        "14-18": {
+          "focus": "Teens build practical movement snacks around real demands such as studying, creative work, online learning, and part-time jobs.",
+          "five": {
+            "title": "Focus Sprint Reset",
+            "steps": [
+              "Leave the desk, do one short purposeful movement sequence, and return with the next step already named.",
+              "Keep the break brief and repeatable.",
+              "Avoid scrolling or adding extra decisions."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Design Your Study Break Menu",
+            "steps": [
+              "Test different movement snacks for tired, tense, and scattered states.",
+              "Track what improves attention and what just feels distracting.",
+              "Keep only the tools that are realistic on busy days."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Work-Block Flow Builder",
+            "steps": [
+              "Plan a full work block with two or three movement breaks in advance.",
+              "Test the sequence in real conditions.",
+              "Refine the rhythm until it supports actual productivity and steadiness."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Short walks, driveway loops, or outdoor mobility make the break feel cleaner and less screen-tangled.",
+          "mixedAge": "Teens can quietly use their own timer-based routine while younger children use a shared family cue.",
+          "hardDay": "Use one simple preselected movement snack and return.",
+          "homeNote": "This unit fits especially well with planners, timers, and independent study.",
+          "coopNote": "Make the breaks optional but visible.",
+          "sampleTitles": [
+            "Focus Sprint Reset",
+            "Design Your Study Break Menu"
+          ],
+          "script": "Take the kind of break that helps the next thirty minutes."
+        }
+      }
+    },
+    {
+      "slug": "nature-reset",
+      "title": "Nature Reset",
+      "tagline": "Use outdoor movement, practical tasks, and natural noticing to recover and re-center.",
+      "category": "Outdoors",
+      "filters": [
+        "Outdoors",
+        "Start here",
+        "Settle",
+        "Wake"
+      ],
+      "summary": "A nature-rich unit that turns porches, yards, sidewalks, and gardens into everyday regulation spaces.",
+      "bestMoments": [
+        "After screens",
+        "Midday reset",
+        "After co-op",
+        "Before re-entering the house or school block"
+      ],
+      "outcomes": [
+        "Use the outdoors as a regulation tool",
+        "Combine movement with noticing",
+        "Recover through real-world activity"
+      ],
+      "buildNotes": [
+        "Nature reset cards",
+        "Outdoor loop guide",
+        "Garden job list",
+        "Re-entry routine strip"
+      ],
+      "homeUse": "Keep the threshold low: shoes by the door, one basket, one short route, one repeatable cue.",
+      "coopUse": "Use outdoor reset loops and quiet stations alongside active play.",
+      "boundary": "Nature can support regulation, but this track should not romanticize it or imply that outdoors solves everything.",
+      "related": [
+        "wake-reset",
+        "slow-settle",
+        "evening-ease"
+      ],
+      "ages": {
+        "0-2": {
+          "focus": "The outdoors becomes a simple co-regulation space: light, breeze, texture, and gentle movement help the body reset.",
+          "five": {
+            "title": "Porch Pause",
+            "steps": [
+              "Step outside or to a window/door with fresh air.",
+              "Hold, sway, or sit together while noticing one outdoor element.",
+              "Return or continue the routine from a softer place."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Blanket and Breeze",
+            "steps": [
+              "Use a blanket outdoors for reaching, rolling, and looking upward.",
+              "Let the body have a little space and fresh sensory input.",
+              "Close with cuddle, snack, or stroller movement."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Tiny Nature Rhythm",
+            "steps": [
+              "Move through a small outdoor pattern: walk, stop, touch, carry, rest.",
+              "Keep the rhythm gentle and predictable.",
+              "Use it as a midday reset or pre-nap bridge."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "This whole unit is the outdoor variation; the emphasis is on calm movement and environmental softness.",
+          "mixedAge": "Older siblings can gather leaves, point out birds, or sit nearby without crowding the little one.",
+          "hardDay": "Even a two-minute door-open pause can help when a full outing is not realistic.",
+          "homeNote": "Think porch, yard, stroller, garden edge, or open window light.",
+          "coopNote": "Use caregiver-child outdoor pockets rather than large group expectations.",
+          "sampleTitles": [
+            "Porch Pause",
+            "Blanket and Breeze"
+          ],
+          "script": "Let’s let the outside help a little."
+        },
+        "2-4": {
+          "focus": "Young children use nature as a setting for safer big movement, quieter noticing, and easier emotional resets.",
+          "five": {
+            "title": "Leaf Walk Reset",
+            "steps": [
+              "Walk to find one leaf, stick, or flower.",
+              "Carry it back slowly.",
+              "Use the carry as the bridge into the next activity."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Touch, Walk, Pause",
+            "steps": [
+              "Walk to a tree, touch bark or leaves, then pause.",
+              "Repeat the sequence a few times.",
+              "Notice if the body becomes calmer or more ready."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Garden Helper Reset",
+            "steps": [
+              "Give the child a simple outdoor job: carry a scoop, water one plant, gather three leaves.",
+              "Build movement and purpose together.",
+              "Close with a sit, snack, or story outside."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "This unit thrives outdoors; even a sidewalk, patio, or balcony can work.",
+          "mixedAge": "Older children can turn it into a treasure hunt while younger ones focus on the carry-and-return rhythm.",
+          "hardDay": "Skip the hunt and use one small outdoor job or a short hand-in-hand walk.",
+          "homeNote": "Use when indoor energy is climbing or after screen time.",
+          "coopNote": "Nature-based resets work especially well before circle or after free play.",
+          "sampleTitles": [
+            "Leaf Walk Reset",
+            "Garden Helper Reset"
+          ],
+          "script": "Let’s use the outside to help your body reset."
+        },
+        "5-7": {
+          "focus": "Children learn that outdoor movement can wake, steady, or calm them in a way that feels natural rather than forced.",
+          "five": {
+            "title": "Trail Balance Break",
+            "steps": [
+              "Walk a line, edge, or chalk path.",
+              "Reach up to the sky at the end.",
+              "Return to the next activity with the calmer body."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Move and Notice",
+            "steps": [
+              "Alternate a movement challenge with a quiet noticing pause.",
+              "Use nature clues like leaves, clouds, bark, or bird sounds.",
+              "Talk about which parts woke the body and which parts settled it."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Nature Reset Circuit",
+            "steps": [
+              "Create stations outdoors: carry water, balance on a line, reach to branches, sit and listen.",
+              "Move through the stations at a steady pace.",
+              "Finish with a direct transition into learning or home routines."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "A yard, park path, porch, or garden all work; this does not require wilderness.",
+          "mixedAge": "Use stations so different ages can do the same theme with different challenge levels.",
+          "hardDay": "Use one outdoor loop only, such as balance, carry, and return.",
+          "homeNote": "This is one of the most homeschool-friendly units because it fits real days so well.",
+          "coopNote": "Outdoor stations reduce pressure and widen the definition of participation.",
+          "sampleTitles": [
+            "Trail Balance Break",
+            "Move and Notice"
+          ],
+          "script": "Let the outside help your body find steady."
+        },
+        "8-10": {
+          "focus": "Learners begin to recognize which outdoor actions help with low energy, frustration, or overstimulation, and they use them on purpose.",
+          "five": {
+            "title": "Outside Loop Reset",
+            "steps": [
+              "Take one brisk or steady loop outside.",
+              "Add one carry or balance challenge.",
+              "Notice what changed before re-entering."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Nature Tool Match",
+            "steps": [
+              "Test different outdoor tools: walk, carry, balance, look up, listen.",
+              "Match each one to a body need.",
+              "Create a small nature reset menu."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Yard or Trail Reset Lab",
+            "steps": [
+              "Use an outdoor route or mini station circuit.",
+              "Track which stations wake, settle, or steady the body.",
+              "Build a favorite three-step outdoor reset."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "This unit is already outdoor-first; a paved driveway or apartment courtyard can still work.",
+          "mixedAge": "Older children can set the stations and younger children can collect or carry objects through them.",
+          "hardDay": "Use a known outside loop with very few decisions.",
+          "homeNote": "Keep shoes, baskets, or chalk ready so nature reset is easy to start.",
+          "coopNote": "A short outdoor reset before seated group work is powerful at this age.",
+          "sampleTitles": [
+            "Outside Loop Reset",
+            "Nature Tool Match"
+          ],
+          "script": "Pick the outside move that helps the body you have today."
+        },
+        "11-13": {
+          "focus": "This age can use outdoor movement for decompression, emotional recovery, and re-entry into work or family life.",
+          "five": {
+            "title": "Walk It Out, Come Back",
+            "steps": [
+              "Take a short purposeful outdoor walk.",
+              "Use one noticing cue such as horizon, breeze, or sound.",
+              "Return when the body feels less loaded."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Outdoor Recovery Tools",
+            "steps": [
+              "Compare outdoor walking, carrying, balancing, and quiet noticing.",
+              "Discuss where each one fits in real life.",
+              "Build a short nature reset routine."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Decompression Route",
+            "steps": [
+              "Create an outdoor route for after co-op, after conflict, or after long work.",
+              "Include movement, one practical task, and a quieter closing moment.",
+              "Repeat enough that the route becomes familiar."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "Use a neighborhood loop, school grounds edge, porch, or garden path—whatever is real and available.",
+          "mixedAge": "Older learners can prefer their own route while younger siblings use a shorter version nearby.",
+          "hardDay": "Choose the shortest known route and reduce talk.",
+          "homeNote": "This is especially strong after social intensity and before dinner or homework.",
+          "coopNote": "Offer quiet outdoor reset stations, not only loud play spaces.",
+          "sampleTitles": [
+            "Walk It Out, Come Back",
+            "Decompression Route"
+          ],
+          "script": "Take the body outside so it has more room to recover."
+        },
+        "14-18": {
+          "focus": "Teens develop outdoor reset habits that support regulation, study recovery, mood steadiness, and healthy movement without making it a big production.",
+          "five": {
+            "title": "Outdoor Recovery Walk",
+            "steps": [
+              "Step outside for one short intentional loop.",
+              "Let posture open and the eyes lift from screens.",
+              "Come back with a clearer state and next step."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Nature as a Reset Tool",
+            "steps": [
+              "Explore different outdoor resets: walk, mobility on the porch, carrying, gardening, sitting in light.",
+              "Notice which ones feel most usable.",
+              "Build a realistic outdoor menu."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "After-Work Decompression Plan",
+            "steps": [
+              "Design an outdoor routine for after studying, shifts, workouts, or social overload.",
+              "Keep the plan simple enough to survive real life.",
+              "Use it repeatedly so it becomes a default, not an occasional idea."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "This whole unit is outdoor-first; even a balcony, sidewalk, or driveway can work.",
+          "mixedAge": "Teens can join the family for a short outdoor reset without being required to narrate it.",
+          "hardDay": "A two-minute outdoor reset is still a real reset.",
+          "homeNote": "Excellent for screen-heavy days and late-afternoon recovery.",
+          "coopNote": "Useful as an optional re-entry tool after classes or clubs.",
+          "sampleTitles": [
+            "Outdoor Recovery Walk",
+            "After-Work Decompression Plan"
+          ],
+          "script": "Give the body light, space, and movement—then see what shifts."
+        }
+      }
+    },
+    {
+      "slug": "evening-ease",
+      "title": "Evening Ease",
+      "tagline": "Create gentle end-of-day movement rituals that help the body soften and close the day.",
+      "category": "Evening",
+      "filters": [
+        "Evening",
+        "Settle",
+        "Build now"
+      ],
+      "summary": "A peaceful evening unit for helping children and teens unwind through simple repeated movement that fits real family life.",
+      "bestMoments": [
+        "Before bedtime",
+        "After screens",
+        "After a long co-op day",
+        "When evenings feel loud or rushed"
+      ],
+      "outcomes": [
+        "Create a sustainable evening rhythm",
+        "Release leftover energy gently",
+        "Build a calmer handoff into sleep routines"
+      ],
+      "buildNotes": [
+        "Evening routine cards",
+        "Bedtime visual strip",
+        "Teen shutdown guide",
+        "Screen-off soft landing page"
+      ],
+      "homeUse": "Keep it calm, repetitive, and easy to repeat on ordinary days—not just ideal nights.",
+      "coopUse": "Primarily a family/home page, with light use in childcare or retreat settings.",
+      "boundary": "This unit supports evening regulation through healthy routines. It is not a treatment for sleep disorders.",
+      "related": [
+        "slow-settle",
+        "smooth-transitions",
+        "nature-reset"
+      ],
+      "ages": {
+        "0-2": {
+          "focus": "Caregivers create a body-based bridge into evening through warmth, rhythm, dimmer movement, and predictable repetition.",
+          "five": {
+            "title": "Moon Sway",
+            "steps": [
+              "Hold or sit close and sway slowly.",
+              "Dim the room or turn toward softer light.",
+              "Move directly into the next bedtime step."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Bath to Book to Bed",
+            "steps": [
+              "Pair a simple evening movement pattern with a few existing bedtime steps.",
+              "Keep the pace unhurried and the language quiet.",
+              "Repeat nightly so the body starts to expect the sequence."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Evening Nest Routine",
+            "steps": [
+              "Build a small evening arc: wash, carry, floor stretch, book, cuddle, bed.",
+              "Use the same order most nights.",
+              "Let the body learn the route rather than constantly changing it."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "A brief porch cuddle or twilight look at the sky can soften the shift into bed.",
+          "mixedAge": "Older siblings can help keep the room quieter and the sequence calmer.",
+          "hardDay": "Cut back to the shortest trusted version of the routine.",
+          "homeNote": "Evening ease is about rhythm and repetition more than adding many new activities.",
+          "coopNote": "Less relevant in group settings, except for late co-op wind-down or nursery care.",
+          "sampleTitles": [
+            "Moon Sway",
+            "Evening Nest Routine"
+          ],
+          "script": "We’re helping your body know that the day is slowing down."
+        },
+        "2-4": {
+          "focus": "Young children use playful but gentle movement to release the last of the day’s energy and settle into bedtime more smoothly.",
+          "five": {
+            "title": "Star Stretch, Sleepy Toes",
+            "steps": [
+              "Reach wide like a star, then wiggle sleepy toes.",
+              "Repeat slowly two or three times.",
+              "Move into pajamas, books, or bed."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Sunset Slow Path",
+            "steps": [
+              "Walk a very small slow path with stretches and carry work.",
+              "Use the same order each evening.",
+              "Close with books or cuddle time."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Goodnight Movement Ritual",
+            "steps": [
+              "Use a tiny evening circuit: soft march, pillow carry, star stretch, tuck-in spot.",
+              "Repeat enough that it becomes familiar.",
+              "Keep the tone cozy, not silly."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "A quick twilight look outside or soft porch step can mark the start of evening.",
+          "mixedAge": "Use the same ritual with simpler roles for younger children and quieter roles for older ones.",
+          "hardDay": "Keep the routine extra short and familiar.",
+          "homeNote": "This is strongest when attached to pajamas, brushing teeth, and books.",
+          "coopNote": "Useful mainly for family handouts or childcare wind-down.",
+          "sampleTitles": [
+            "Star Stretch, Sleepy Toes",
+            "Goodnight Movement Ritual"
+          ],
+          "script": "Let’s help your body get ready for nighttime."
+        },
+        "5-7": {
+          "focus": "Children learn a calming evening sequence that releases leftover energy and helps the body land before sleep.",
+          "five": {
+            "title": "Sunset Unwind",
+            "steps": [
+              "Do one wall push, one long reach, and one floor stretch.",
+              "Keep the pace slow and quiet.",
+              "Move into books or bed right away."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Book-Body Settle",
+            "steps": [
+              "Try a short evening movement pattern before reading.",
+              "Notice whether the body is less squirrely once in bed or on the couch.",
+              "Choose a default version for the week."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Evening Ease Circuit",
+            "steps": [
+              "Create a small circuit with pillow carry, wall lean, floor stretch, and quiet story time.",
+              "Use soft lighting and fewer words.",
+              "Finish with a clear bedtime handoff."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "A short dusk walk to the mailbox or around the yard can start the unwind.",
+          "mixedAge": "Older children can help lead the order while younger ones just follow the pattern.",
+          "hardDay": "Use only the floor stretch and story step if that is all the family has capacity for.",
+          "homeNote": "This is ideal for families who want a peaceful end-of-day without making bedtime into a performance.",
+          "coopNote": "Mostly home-based, though it can support overnight retreats or camps.",
+          "sampleTitles": [
+            "Sunset Unwind",
+            "Book-Body Settle"
+          ],
+          "script": "Let’s help the body settle before the lights go out."
+        },
+        "8-10": {
+          "focus": "Learners use an evening sequence to close the day physically and mentally, especially after busy schedules or screen-heavy afternoons.",
+          "five": {
+            "title": "Night Reset",
+            "steps": [
+              "Do one slow stretch, one wall or chair pressure move, and one soft fold or floor stretch.",
+              "Put screens fully away before or during the reset.",
+              "Move into the bedtime routine."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Close the Day on Purpose",
+            "steps": [
+              "Compare a few evening movement tools and notice which ones settle best.",
+              "Design a short sequence that feels calm but not fussy.",
+              "Repeat it nightly for a few days."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Evening Flow Builder",
+            "steps": [
+              "Map the last half hour before bed.",
+              "Insert a realistic movement sequence that fits the family schedule.",
+              "Simplify until it is easy to repeat."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "A porch step, sky look, or short dusk walk can make the shift into evening feel cleaner.",
+          "mixedAge": "Use one family flow with different levels of challenge and different degrees of independence.",
+          "hardDay": "Use the smallest version of the routine and protect the quiet.",
+          "homeNote": "This can be a strong screen-to-bed bridge.",
+          "coopNote": "Best shared as a family resource rather than a group lesson.",
+          "sampleTitles": [
+            "Night Reset",
+            "Close the Day on Purpose"
+          ],
+          "script": "Close the day with your body, not just with the clock."
+        },
+        "11-13": {
+          "focus": "Middle years learners create a non-babyish evening downshift for recovery, screen transition, and sleep-ready pacing.",
+          "five": {
+            "title": "Screen-Off Soft Landing",
+            "steps": [
+              "Put the phone or tablet away.",
+              "Do a short quiet movement flow.",
+              "Move directly into the next bedtime step."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Evening Reset Routine",
+            "steps": [
+              "Compare which movements calm versus wake at night.",
+              "Build a short flow for after screens, homework, or social intensity.",
+              "Keep it brief enough to be used consistently."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Night Rhythm Plan",
+            "steps": [
+              "Map the evening and find where dysregulation spikes.",
+              "Insert a body-based transition before bed.",
+              "Refine the plan so it actually fits family life."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "A brief evening walk, porch sit, or garden close-up task can help mark the end of the active day.",
+          "mixedAge": "Older learners may prefer a quieter version of the family routine.",
+          "hardDay": "Use the most familiar two moves and skip reflection.",
+          "homeNote": "This unit is especially valuable where evenings tend to feel loud, rushed, or screen-heavy.",
+          "coopNote": "Mainly a home support unit.",
+          "sampleTitles": [
+            "Screen-Off Soft Landing",
+            "Evening Reset Routine"
+          ],
+          "script": "Help the body come down before asking sleep to do all the work."
+        },
+        "14-18": {
+          "focus": "Teens build an evening shutdown routine that supports decompression, screen transition, and a more grounded close to the day.",
+          "five": {
+            "title": "Shutdown Stretch",
+            "steps": [
+              "Step away from the desk or screen.",
+              "Use one short low-light movement flow.",
+              "Move into washing up, reading, journaling, or sleep."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "fifteen": {
+            "title": "Build a Real Night Routine",
+            "steps": [
+              "Compare what actually helps the body settle at night.",
+              "Cut anything too idealized or time-consuming.",
+              "Keep only the movement tools that are simple enough to repeat."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "thirty": {
+            "title": "Night Shutdown System",
+            "steps": [
+              "Design a sustainable shutdown sequence for late study, work shifts, or social evenings.",
+              "Include a screen-off boundary and one body-based reset.",
+              "Use the plan for several nights and simplify again."
+            ],
+            "materials": "None or everyday home items",
+            "purpose": null
+          },
+          "outdoor": "A short dark-sky walk, porch stretch, or outdoor breath of cool air can mark the shift into night.",
+          "mixedAge": "Teens can quietly opt into the family rhythm or run their own version nearby.",
+          "hardDay": "Use the smallest known version and lower expectations.",
+          "homeNote": "This is a strong support unit for teens who stay mentally 'on' at night.",
+          "coopNote": "Mostly for home use, retreats, and teen self-guides.",
+          "sampleTitles": [
+            "Shutdown Stretch",
+            "Night Shutdown System"
+          ],
+          "script": "Give the body a clear shutdown cue before bed."
+        }
+      }
+    }
+  ]
+}

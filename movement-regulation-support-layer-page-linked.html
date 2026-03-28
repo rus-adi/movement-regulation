@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guide Page — Movement &amp; Regulation Mini-Track</title>
+  <meta name="description" content="Interactive HTML guide page for the Movement &amp; Regulation Mini-Track support layer." />
+  <link rel="stylesheet" href="movement-regulation-support-layer.css" />
+</head>
+<body data-view="page" data-page-key="landing" data-hub-page="movement-regulation-support-layer-hub-linked.html" data-page-template="movement-regulation-support-layer-page-linked.html" data-tool-template="movement-regulation-support-layer-tool-linked.html">
+  <div class="page">
+    <header class="hero">
+      <div class="breadcrumbs">
+        <a id="crumb-hub" href="movement-regulation-support-layer-hub-linked.html">Support Layer Hub</a>
+        <span>→</span>
+        <span>Guide page</span>
+      </div>
+
+      <div class="hero-select">
+        <div class="field" style="min-width:280px; flex:1 1 340px;">
+          <label id="content-select-label" for="content-select">Jump to another guide</label>
+          <select id="content-select"></select>
+        </div>
+        <div class="hero-actions" style="margin-top:0;">
+          <button type="button" class="secondary-btn" id="copy-link-btn">Copy link</button>
+          <button type="button" class="ghost-btn" id="print-btn">Print page</button>
+        </div>
+      </div>
+
+      <div class="hero-grid" style="margin-top:10px;">
+        <div class="hero-meta">
+          <div class="eyebrow">Guide page · support layer · website-ready</div>
+          <div>
+            <h1 id="content-title">Guide title</h1>
+            <p class="lede" id="content-tagline" style="margin-top:12px;">Guide tagline</p>
+          </div>
+          <p class="lede" id="content-summary">Guide summary</p>
+          <div id="content-highlights" class="chip-row"></div>
+        </div>
+
+        <div class="info-grid" style="grid-template-columns:1fr;">
+          <div class="info-card">
+            <div class="section-label" style="font-size:.78rem;">Page use</div>
+            <div id="page-badges" class="chip-row"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout" style="margin-top:28px;">
+      <aside class="aside">
+        <div class="control-card">
+          <div class="section-label" style="font-size:.78rem;">Related guides</div>
+          <div id="related-page-links" class="link-stack"></div>
+        </div>
+        <div class="control-card">
+          <div class="section-label" style="font-size:.78rem;">Quick tools</div>
+          <div id="related-tool-links" class="link-stack"></div>
+        </div>
+        <div class="control-card">
+          <div class="section-label" style="font-size:.78rem;">Unit libraries</div>
+          <div id="side-library-links" class="link-stack"></div>
+        </div>
+        <div class="control-card">
+          <div class="section-label" style="font-size:.78rem;">Back to support hub</div>
+          <p class="muted">Return to the support-layer library to open another guide or tool.</p>
+          <div class="hero-actions" style="margin-top:14px;">
+            <a class="secondary-btn" id="open-hub-btn" href="movement-regulation-support-layer-hub-linked.html">Open support hub</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <div id="page-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="movement-regulation-support-layer.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ages 11–13 Starter Pack — Movement & Regulation Mini-Track</title>
+  <meta name="description" content="Interactive HTML age starter pack page for the Movement & Regulation Mini-Track." />
+  <link rel="stylesheet" href="movement-regulation-rhythm-starter.css" />
+</head>
+<body data-view="starter-pack" data-starter="11-13-starter-pack" data-hub-page="movement-regulation-rhythm-starter-hub-linked.html">
+
+  <div class="page">
+    <header class="hero">
+      <div class="breadcrumbs">
+        <a id="crumb-hub" href="movement-regulation-rhythm-starter-hub-linked.html">Daily rhythm &amp; starter pack hub</a>
+        <span>→</span>
+        <span>Age starter pack</span>
+      </div>
+
+      <div class="hero-select">
+        <div class="field" style="min-width:280px; flex:1 1 340px;">
+          <label for="content-select">Jump to another age starter pack</label>
+          <select id="content-select"></select>
+        </div>
+        <div class="hero-actions" style="margin-top:0;">
+          <button type="button" class="secondary-btn" id="copy-link-btn">Copy link</button>
+          <button type="button" class="ghost-btn" id="print-btn">Print page</button>
+        </div>
+      </div>
+
+      <div class="hero-grid" style="margin-top:14px;">
+        <div class="stack">
+          <div class="eyebrow">Age starter pack · interactive day moments</div>
+          <div>
+            <h1 id="content-title">Starter pack title</h1>
+            <p class="lede" id="content-tagline" style="margin-top:12px;">Starter pack tagline</p>
+          </div>
+          <p class="lede" id="content-summary">Starter pack summary</p>
+          <div id="content-highlights" class="chip-row"></div>
+          <div id="age-badge" class="chip-row"></div>
+        </div>
+        <div class="stack">
+          <div class="info-card">
+            <div class="section-label" style="font-size:.78rem;">Why this works</div>
+            <p id="why-this-works" class="muted" style="margin-top:10px;"></p>
+          </div>
+          <div class="info-card">
+            <div class="section-label" style="font-size:.78rem;">Start with these 3 assets</div>
+            <div id="start-assets" class="asset-grid" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout" style="margin-top:28px;">
+      <aside class="aside">
+        <div class="control-card">
+          <div class="section-label" style="font-size:.78rem;">Use setting</div>
+          <div id="setting-row" class="button-row" aria-label="Home or co-op setting">
+            <button type="button" class="setting-btn active" data-setting="home" aria-selected="true">Home</button>
+            <button type="button" class="setting-btn" data-setting="coop" aria-selected="false">Co-op / classroom</button>
+          </div>
+          <p class="footer-note">Use the setting toggle to swap the contextual note without changing the core routine.</p>
+        </div>
+        <div class="control-card">
+          <div class="section-label" style="font-size:.78rem;">Adaptation layer</div>
+          <div id="mode-row" class="button-row" aria-label="Starter pack adaptations"></div>
+          <p class="footer-note">These buttons keep the starter pack realistic for one-child homes, sibling days, high-energy days, and harder days.</p>
+        </div>
+        <div class="control-card">
+          <div class="section-label" style="font-size:.78rem;">Back to hub</div>
+          <p class="muted">Return to the hub to explore the daily rhythm packs that pair with this age entry point.</p>
+          <div class="hero-actions" style="margin-top:14px;">
+            <a class="secondary-btn" id="open-hub-btn" href="movement-regulation-rhythm-starter-hub-linked.html">Open pack hub</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <section class="section" style="margin-top:0;">
+          <div class="section-head">
+            <div class="section-label">Daily moments</div>
+            <h2>Use these six moments to make the track feel usable in real life.</h2>
+            <p class="muted">The tabs cover morning, learning entry, transitions, hard moments, outdoor resets, and evening downshift for this age band.</p>
+          </div>
+          <div id="moment-tabs" class="tab-row" aria-label="Day moment tabs"></div>
+          <div id="moment-panel" style="margin-top:18px;"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div class="section-label">Related pages</div>
+            <h2>Use these links to keep the age starter pack connected to the full library.</h2>
+          </div>
+          <div class="grid-2">
+            <div class="stack">
+              <div class="section-label">Related daily packs</div>
+              <div id="related-daily-links" class="stack"></div>
+            </div>
+            <div class="stack">
+              <div class="section-label">Related units</div>
+              <div id="related-unit-links" class="stack"></div>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="stack">
+              <div class="section-label">Related support pages</div>
+              <div id="related-page-links" class="stack"></div>
+            </div>
+            <div class="stack">
+              <div class="section-label">Related tools</div>
+              <div id="related-tool-links" class="stack"></div>
+            </div>
+          </div>
+          <div class="hero-actions" style="margin-top:18px;">
+            <a class="ghost-btn" id="prev-link" href="#">← Previous starter</a>
+            <a class="ghost-btn" id="next-link" href="#">Next starter →</a>
+            <a class="secondary-btn" id="crumb-hub-2" href="movement-regulation-rhythm-starter-hub-linked.html">Open pack hub</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="movement-regulation-rhythm-starter.js"></script>
+</body>
+</html>

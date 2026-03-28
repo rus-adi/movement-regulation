@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Next-Wave Units — Movement &amp; Regulation Mini-Track</title>
+  <meta name="description" content="Interactive HTML hub for the next-wave units in the Movement &amp; Regulation Mini-Track." />
+  <style>
+
+:root{
+  --bg:#f6f4ee;
+  --surface:#fffdf8;
+  --surface-2:#f0f5ec;
+  --surface-3:#f7efe8;
+  --ink:#2c342f;
+  --muted:#5f6963;
+  --line:#d8ded1;
+  --accent:#738d6f;
+  --accent-strong:#4f6b4c;
+  --accent-soft:#e7efe3;
+  --gold:#c9b58b;
+  --warn:#b58763;
+  --shadow:0 14px 40px rgba(44,52,47,.08);
+  --radius:22px;
+  --radius-sm:14px;
+  --max:1280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(201,181,139,.18), transparent 24%),
+    radial-gradient(circle at top right, rgba(115,141,111,.14), transparent 24%),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.page{
+  width:min(var(--max), calc(100% - 32px));
+  margin:0 auto;
+  padding:28px 0 72px;
+}
+.hero{
+  position:relative;
+  padding:34px;
+  border:1px solid rgba(115,141,111,.18);
+  background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(246,244,238,.94));
+  border-radius:calc(var(--radius) + 6px);
+  box-shadow:var(--shadow);
+  overflow:clip;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:auto -12% -34% auto;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(115,141,111,.18), transparent 65%);
+  pointer-events:none;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-strong);
+  font-size:.88rem;
+  letter-spacing:.01em;
+  margin-bottom:18px;
+  border:1px solid rgba(115,141,111,.18);
+}
+h1,h2,h3,h4{margin:0;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4vw,3.8rem);max-width:13ch}
+h2{font-size:clamp(1.45rem,2.2vw,2.4rem)}
+h3{font-size:1.12rem}
+p{margin:0}
+.lede{
+  font-size:clamp(1.02rem,1.3vw,1.18rem);
+  color:var(--muted);
+  max-width:74ch;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.2fr .9fr;
+  gap:28px;
+  align-items:end;
+}
+.metric-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.metric{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px 18px;
+  min-height:102px;
+  display:grid;
+  align-content:start;
+  gap:6px;
+  box-shadow:0 6px 24px rgba(44,52,47,.04);
+}
+.metric strong{
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--accent-strong);
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:18px;
+}
+.btn,.secondary-btn,.ghost-btn{
+  appearance:none;
+  border:none;
+  border-radius:999px;
+  padding:12px 16px;
+  cursor:pointer;
+  transition:140ms ease;
+}
+.btn{
+  background:var(--accent-strong);
+  color:#fff;
+  box-shadow:0 10px 24px rgba(79,107,76,.18);
+}
+.btn:hover,.btn:focus-visible{transform:translateY(-1px); outline:none}
+.secondary-btn{
+  background:rgba(255,255,255,.84);
+  color:var(--accent-strong);
+  border:1px solid rgba(115,141,111,.22);
+}
+.secondary-btn:hover,.secondary-btn:focus-visible{
+  background:#fff;
+  outline:none;
+}
+.ghost-btn{
+  background:transparent;
+  color:var(--muted);
+  border:1px solid rgba(216,222,209,.92);
+}
+.muted{color:var(--muted)}
+.small{font-size:.92rem}
+.section{
+  margin-top:28px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(216,222,209,.92);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:0 10px 30px rgba(44,52,47,.04);
+}
+.section-head{
+  display:grid;
+  gap:10px;
+  margin-bottom:18px;
+}
+.section-label{
+  font-size:.86rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--accent-strong);
+  font-weight:700;
+}
+.grid-2,.grid-3,.grid-4,.card-grid,.unit-grid,.rhythm-grid,.related-grid,.detail-grid{
+  display:grid;
+  gap:16px;
+}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card, .unit-card, .rhythm-card, .detail-card, .control-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 8px 24px rgba(44,52,47,.04);
+}
+.card h3,.unit-card h3,.rhythm-card h3,.detail-card h3{margin-bottom:6px}
+.chip-row,.filter-row,.pill-row,.tab-row,.button-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-strong);
+  border:1px solid rgba(115,141,111,.16);
+  font-size:.92rem;
+}
+.chip.sun{
+  background:rgba(201,181,139,.18);
+  color:#6f5f3f;
+  border-color:rgba(201,181,139,.28);
+}
+.filter-chip,.tab-btn,.setting-btn{
+  appearance:none;
+  background:rgba(255,255,255,.75);
+  border:1px solid rgba(216,222,209,.95);
+  color:var(--muted);
+  padding:10px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:140ms ease;
+}
+.filter-chip.active,.tab-btn.active,.setting-btn.active{
+  color:var(--accent-strong);
+  border-color:rgba(115,141,111,.32);
+  background:var(--accent-soft);
+}
+.filter-chip:hover,.tab-btn:hover,.setting-btn:hover,
+.filter-chip:focus-visible,.tab-btn:focus-visible,.setting-btn:focus-visible{
+  outline:none;
+  border-color:rgba(115,141,111,.35);
+}
+.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.unit-card{
+  position:relative;
+  display:grid;
+  gap:12px;
+  min-height:244px;
+}
+.unit-card .open-row{
+  margin-top:auto;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(115,141,111,.12);
+  color:var(--accent-strong);
+  font-size:.84rem;
+  font-weight:700;
+  border:1px solid rgba(115,141,111,.18);
+}
+.badge.alt{
+  background:rgba(201,181,139,.18);
+  color:#6f5f3f;
+  border-color:rgba(201,181,139,.28);
+}
+.list{
+  margin:0;
+  padding-left:1.05rem;
+  display:grid;
+  gap:10px;
+}
+.inline-list{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.inline-list li{
+  padding:8px 10px;
+  border-radius:999px;
+  background:rgba(115,141,111,.08);
+  border:1px solid rgba(115,141,111,.14);
+  color:var(--accent-strong);
+  font-size:.9rem;
+}
+.kicker{
+  font-size:.94rem;
+  color:var(--accent-strong);
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.subtle{
+  color:var(--muted);
+  font-size:.95rem;
+}
+.stack{
+  display:grid;
+  gap:16px;
+}
+.layout{
+  display:grid;
+  grid-template-columns:320px minmax(0,1fr);
+  gap:18px;
+  align-items:start;
+}
+.aside{
+  position:sticky;
+  top:18px;
+  display:grid;
+  gap:16px;
+}
+.field{
+  display:grid;
+  gap:8px;
+}
+.field label{
+  font-size:.88rem;
+  font-weight:700;
+  color:var(--accent-strong);
+}
+.field select{
+  width:100%;
+  border-radius:14px;
+  border:1px solid rgba(216,222,209,.92);
+  padding:12px 14px;
+  background:#fff;
+}
+.note{
+  padding:14px 16px;
+  border-radius:16px;
+  background:rgba(115,141,111,.08);
+  border:1px solid rgba(115,141,111,.14);
+  color:var(--ink);
+}
+.note.warn{
+  background:rgba(201,181,139,.14);
+  border-color:rgba(201,181,139,.28);
+}
+.age-shell{
+  display:grid;
+  gap:16px;
+}
+.age-head{
+  display:grid;
+  gap:10px;
+}
+.age-focus{
+  font-size:1.05rem;
+  color:var(--muted);
+  max-width:70ch;
+}
+.lesson-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.lesson-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 8px 24px rgba(44,52,47,.04);
+  display:grid;
+  gap:12px;
+}
+.lesson-card .mini{
+  font-size:.84rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  font-weight:700;
+  color:var(--accent-strong);
+}
+.lesson-card ul{
+  margin:0;
+  padding-left:1.05rem;
+  display:grid;
+  gap:10px;
+}
+.callout-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:16px;
+}
+.script{
+  font-style:italic;
+  color:var(--accent-strong);
+  padding:12px 14px;
+  border-radius:16px;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(115,141,111,.18);
+}
+.asset-list{
+  display:grid;
+  gap:10px;
+}
+.asset-item{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+}
+.asset-item::before{
+  content:"•";
+  color:var(--accent-strong);
+  font-weight:700;
+}
+.related-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.related-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 8px 24px rgba(44,52,47,.04);
+  display:grid;
+  gap:10px;
+}
+.related-card .link{
+  margin-top:auto;
+  color:var(--accent-strong);
+  font-weight:700;
+}
+.rhythm-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.rhythm-card{
+  display:grid;
+  gap:12px;
+  min-height:180px;
+}
+.number-list{
+  display:grid;
+  gap:14px;
+}
+.number-card{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:14px;
+  align-items:start;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px 18px;
+}
+.number{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--accent-soft);
+  color:var(--accent-strong);
+  font-weight:700;
+}
+.breadcrumbs{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:.92rem;
+  margin-bottom:12px;
+}
+.breadcrumbs a{
+  color:var(--accent-strong);
+}
+.hero-meta{
+  display:grid;
+  gap:12px;
+}
+.hero-select{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+}
+.hero-select select{
+  min-width:240px;
+  border-radius:14px;
+  border:1px solid rgba(216,222,209,.92);
+  padding:12px 14px;
+  background:#fff;
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.info-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px 18px;
+  display:grid;
+  gap:10px;
+  box-shadow:0 6px 24px rgba(44,52,47,.04);
+}
+.empty{
+  padding:26px;
+  text-align:center;
+  border:1px dashed rgba(115,141,111,.28);
+  border-radius:18px;
+  color:var(--muted);
+  background:rgba(255,255,255,.6);
+}
+.footer-note{
+  margin-top:18px;
+  color:var(--muted);
+  font-size:.96rem;
+}
+.hide{display:none !important}
+@media (max-width: 1080px){
+  .hero-grid,
+  .layout,
+  .callout-grid{
+    grid-template-columns:1fr;
+  }
+  .aside{position:static}
+  .rhythm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 760px){
+  .page{width:min(var(--max), calc(100% - 20px)); padding:20px 0 56px}
+  .hero,.section{padding:22px}
+  .metric-grid,
+  .grid-2,.grid-3,.grid-4,
+  .unit-grid,.rhythm-grid,.lesson-grid,.info-grid,.related-grid{
+    grid-template-columns:1fr;
+  }
+  .hero-select{
+    align-items:stretch;
+  }
+  .hero-select select{
+    width:100%;
+  }
+}
+@media print{
+  body{
+    background:#fff;
+  }
+  .page{
+    width:100%;
+    padding:0;
+  }
+  .hero,.section,.lesson-card,.related-card,.info-card,.card,.unit-card{
+    box-shadow:none;
+    background:#fff;
+  }
+  .hero-actions,.hero-select,.tab-row,.button-row,.field,.breadcrumbs .secondary-btn,.ghost-btn,.btn{
+    display:none !important;
+  }
+  a{color:#000;text-decoration:none}
+}
+
+</style>
+</head>
+<body data-page="hub" data-unit-page="movement-regulation-next-wave-unit.html">
+  <div class="page">
+    <header class="hero">
+      <div class="eyebrow">Interactive HTML batch · next-wave units · website-ready</div>
+      <div class="hero-grid">
+        <div class="stack">
+          <div>
+            <h1>Next-Wave Unit Library</h1>
+            <p class="lede" style="margin-top:12px;">The remaining five detailed first-wave unit pages for the Movement &amp; Regulation Mini-Track.</p>
+          </div>
+          <p class="lede">This batch extends the daily-use backbone into connection, safe movement for big feelings, growing independence, grounded strength, and bounce-back resilience for real family life.</p>
+          <div class="chip-row">
+            <span class="chip">All ages</span>
+            <span class="chip">Relationship-ready</span>
+            <span class="chip">Recovery-friendly</span>
+            <span class="chip">Nature-friendly</span>
+            <span class="chip">Not therapy</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn" href="movement-regulation-next-wave-unit.html?unit=choose-your-tool">Open Choose Your Tool</a>
+            <a class="secondary-btn" href="movement-regulation-next-wave-unit.html?unit=bounce-back">Open Bounce Back</a>
+          </div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><strong>5</strong><span>Detailed next-wave unit pages in this batch</span></div>
+          <div class="metric"><strong>6</strong><span>Interactive age bands on every unit</span></div>
+          <div class="metric"><strong>3</strong><span>Lesson lengths inside each age panel</span></div>
+          <div class="metric"><strong>1</strong><span>Shared CSS / JS / content model for integration</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-label">Unit hub</div>
+        <h2>Filter the next-wave units by use case.</h2>
+        <p id="filter-summary" class="muted">Showing all units.</p>
+      </div>
+      <div id="hub-filters" class="filter-row" aria-label="Unit filters"></div>
+      <div id="unit-grid" class="unit-grid" style="margin-top:18px;"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-label">Family flow</div>
+        <h2>These units extend the track into recovery, connection, and independence.</h2>
+        <p class="muted">Use them after hard moments, in sibling rhythms, in co-op transitions, and anywhere learners need more than a simple calm-down cue.</p>
+      </div>
+      <div id="rhythm-grid" class="rhythm-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-label">Production logic</div>
+        <h2>This batch is built to slot directly into the website.</h2>
+        <p class="muted">The pages share one visual system, one data model, and one rendering layer so the curriculum can grow without rebuilding the structure for every new unit.</p>
+      </div>
+      <div id="launch-plan" class="number-list"></div>
+      <p class="footer-note">Included in the bundle: hub page, generic unit page, shared CSS, shared JS, direct-linked unit pages, and a JSON content model for integration.</p>
+    </section>
+  </div>
+
+  <script>
+const movementRegulationNextWaveData = {"meta": {"title": "Movement & Regulation Mini-Track", "subtitle": "Next-wave units · interactive HTML batch", "batchName": "Next Batch — Relationship, Recovery & Independence Units", "description": "Interactive HTML hub and detailed unit pages for the remaining first-wave units in the Movement & Regulation Mini-Track."}, "ageBands": [{"id": "0-2", "label": "Ages 0–2 | Nest", "short": "0–2"}, {"id": "2-4", "label": "Ages 2–4 | Sprout", "short": "2–4"}, {"id": "5-7", "label": "Ages 5–7 | Meadow", "short": "5–7"}, {"id": "8-10", "label": "Ages 8–10 | Grove", "short": "8–10"}, {"id": "11-13", "label": "Ages 11–13 | Trail", "short": "11–13"}, {"id": "14-18", "label": "Ages 14–18 | Horizon", "short": "14–18"}], "filters": ["All", "Start here", "Together", "Big feelings", "Independence", "Strength", "Recovery"], "launchPlan": [{"step": "1", "title": "Add the relationship and recovery layer after the daily backbone", "text": "This batch expands beyond wake-settle-transition routines into connection, safe discharge, resilience, and growing independence."}, {"step": "2", "title": "Keep the tools short, choice-based, and dignity-first", "text": "These pages work best when learners can access them quickly without feeling corrected, therapized, or put on display."}, {"step": "3", "title": "Use these units across home, siblings, and co-op flow", "text": "They are designed for real settings: rough mornings, hard lessons, sibling friction, co-op arrivals, and recovery after setbacks."}], "dayRhythm": [{"label": "Reconnect with others", "units": ["move-together", "strong-and-steady"], "text": "Use shared rhythm or practical movement when a group feels disconnected, scattered, or out of sync."}, {"label": "After a hard moment", "units": ["big-feelings-safe-movement", "bounce-back"], "text": "Move the big energy safely, then shift into repair, re-entry, and a smaller next step."}, {"label": "Growing independence", "units": ["choose-your-tool", "bounce-back"], "text": "Help children and teens pick a tool, test it, and learn what actually helps them return."}, {"label": "Confidence and grounded control", "units": ["strong-and-steady", "choose-your-tool", "move-together"], "text": "Use functional movement, simple choice, and shared rhythm to support readiness without making it feel like PE."}], "units": [{"slug": "move-together", "title": "Move Together", "tagline": "Use rhythm, mirroring, and shared movement to build connection and co-regulation.", "category": "Together", "filters": ["Together"], "summary": "A connection-focused unit that helps families, siblings, and groups use side-by-side movement to regulate together without turning every hard moment into a long talk.", "bestMoments": ["Co-op arrival", "Sibling reconnection", "Before group learning", "After disconnection"], "outcomes": ["Match pace with another person", "Practice co-regulation and turn-taking", "Reconnect before returning to learning"], "buildNotes": ["Partner mirror cards", "No-touch circle scripts", "Leader-and-follower prompts", "Arrival ritual strip"], "homeUse": "Use this before you try to talk through a rough moment. Connection usually works better when the body has already found a shared rhythm.", "coopUse": "Best as an arrival ritual, partner station, or short reset between louder activities.", "boundary": "Keep participation invitational. Avoid forced eye contact, touch, or public sharing.", "related": ["choose-your-tool", "strong-and-steady", "bounce-back"], "ages": {"0-2": {"focus": "Caregiver-led rhythm, mirroring, and shared movement help very young children borrow calm and connection from another body.", "five": {"title": "Clap, Rock, Pause", "steps": ["Tap or clap a simple rhythm on knees, floor, or lap.", "Rock or sway together in that same rhythm.", "Pause and notice whether the body wants one more round or a cuddle."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Mirror Me on the Floor", "steps": ["Copy the child’s reaches, rolls, or crawls for a few turns.", "Add one simple repeatable pattern like pat-pat-pause or stretch-and-tuck.", "End with a familiar return such as rocking, walking, or humming."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Carry, Crawl, Return Loop", "steps": ["Create a tiny movement loop with carrying, floor play, crawling, and a pause spot.", "Repeat the loop with the same song, hum, or rhythm each round.", "Finish outdoors or by a window with slower movement and stillness."], "materials": "Blanket, floor space, optional cushion", "purpose": null}, "outdoor": "Take the rhythm to a porch blanket, stroller walk, or shady patch of grass and let the outside setting do some of the calming work.", "mixedAge": "Older siblings can sing the rhythm, hold the blanket corner, or copy the caregiver’s motions so the baby feels part of a group routine.", "hardDay": "Skip turn-taking and extra language. Stay with one shared pattern the child already knows well.", "homeNote": "This works especially well after separation, before meals, or whenever the child needs reconnection more than novelty.", "coopNote": "Use as a caregiver-and-child arrival ritual rather than as a group expectation.", "sampleTitles": ["Clap, Rock, Pause", "Mirror Me on the Floor"], "script": "Let’s move together. I’m here with you."}, "2-4": {"focus": "Young children practice imitation, turn-taking, and following a shared pace without needing a long explanation.", "five": {"title": "Copy-Cat Sway", "steps": ["One person makes a simple arm, step, or sway move.", "The other person copies it twice.", "End with everyone doing the same slow sway together."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Leader and Shadow", "steps": ["Switch between leader and shadow in short turns.", "Use big and small moves, then add a freeze.", "Close with a quiet hands-on-belly or hands-on-heart pause."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Helper Parade", "steps": ["Carry soft items or garden tools from one place to another.", "March, stop, tiptoe, and crouch together along the route.", "End by putting everything away and sitting in a small circle."], "materials": "Soft items, basket, or child-safe garden tools", "purpose": null}, "outdoor": "Use shadow play, sidewalk lines, or a short garden path so the child can follow someone else’s pace in a playful way.", "mixedAge": "An older sibling can lead first and then follow the younger child’s ideas so the routine stays reciprocal.", "hardDay": "Reduce it to one follow-the-leader path and finish before the child gets silly or overstimulated.", "homeNote": "Helpful before cooperative tasks, shared cleanup, or reconnecting after a rough sibling moment.", "coopNote": "Use short turns, no-touch pairings, and clear visual cues so it stays calm rather than chaotic.", "sampleTitles": ["Copy-Cat Sway", "Leader and Shadow"], "script": "Let’s copy and match."}, "5-7": {"focus": "Shared movement becomes a practical way to reconnect before words get too big or group energy gets scattered.", "five": {"title": "Match My Hands", "steps": ["Tap knees or clap a short pattern.", "Copy it back together.", "Finish with one slow stretch in sync."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Mirror and Freeze", "steps": ["Work in pairs or with a sibling.", "Mirror arm, step, and balance shapes for short rounds.", "Add freeze moments and switch roles."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Team Path and Carry", "steps": ["Build a small movement path with pillows, tape, chalk, or outdoor markers.", "Take turns carrying a beanbag, book, or basket through it.", "End with one whole-group slow walk and sit."], "materials": "Tape or chalk, beanbag or basket", "purpose": null}, "outdoor": "Mark a path with sticks, stones, or leaves so children can match pace and direction while moving through nature.", "mixedAge": "Younger children can follow the path while older children stretch it longer or help guide the rhythm.", "hardDay": "Use side-by-side walking instead of face-to-face mirroring if children are too prickly for partner work.", "homeNote": "Great before board games, project work, or any part of the day that needs cooperation.", "coopNote": "Keep pairings flexible and no-pressure. The goal is rhythm and reconnection, not perfect copying.", "sampleTitles": ["Match My Hands", "Team Path and Carry"], "script": "We can match our pace and find steady together."}, "8-10": {"focus": "Upper elementary learners can use partner rhythm and cooperative movement to reset a group without turning it into performance.", "five": {"title": "Partner Pace Reset", "steps": ["Stand or walk beside a partner.", "Match three steps, three taps, or three stretches.", "Return to the task once the pace feels more even."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Mirror, Lead, Switch", "steps": ["Practice silent mirroring for short rounds.", "Add a shared count or metronome-like clap.", "Reflect on which patterns felt calming, focusing, or energizing."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Build a Co-op Rhythm Circuit", "steps": ["Set up three stations: mirror, carry, and balance.", "Rotate through them with a partner or small group.", "Close with a whole-group slow-down and return cue."], "materials": "Three simple station signs, basket, floor markers", "purpose": null}, "outdoor": "Use walking pairs on a trail or yard path, matching pace more than conversation.", "mixedAge": "Older children can manage timing or station flow while younger children copy the simpler movement pieces.", "hardDay": "Choose walking side-by-side rather than face-to-face mirroring if someone feels exposed or irritated.", "homeNote": "Useful when siblings need a shared reset before homework, chores, or co-op departures.", "coopNote": "Works well as an arrival station or between louder group blocks when the class needs to sync back up.", "sampleTitles": ["Partner Pace Reset", "Mirror, Lead, Switch"], "script": "Let’s get back in rhythm together."}, "11-13": {"focus": "Middle years benefit from low-pressure shared movement that protects dignity while restoring a group rhythm.", "five": {"title": "Silent Sync Reset", "steps": ["Stand shoulder-to-shoulder or a few feet apart.", "Match one simple sequence of steps or stretches without speaking.", "Stop before it feels awkward and move on."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Walk, Match, Return", "steps": ["Pair up for a short walk or hallway lap.", "Match pace, posture, and one shoulder or arm reset.", "Return to work with a smaller first step."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Group Rhythm Without Spotlight", "steps": ["Use stations that allow choice: carry, wall push, quiet mirror, or short walk.", "Let students or siblings move in pairs without being watched too closely.", "End with a clear reset-and-return cue."], "materials": "Choice station cards", "purpose": null}, "outdoor": "A side-by-side trail loop or yard perimeter walk gives enough space for connection without pressure.", "mixedAge": "Older children can quietly host a station or demonstrate once, then step out of the spotlight.", "hardDay": "Choose walking or carrying instead of any activity that requires eye contact or playful performance.", "homeNote": "Best when connection is needed but nobody is ready for a long conversation.", "coopNote": "Keep it low-voice, opt-in, and dignified so it feels age-respectful.", "sampleTitles": ["Silent Sync Reset", "Walk, Match, Return"], "script": "No big talk first. Match pace, then return."}, "14-18": {"focus": "Teens can use side-by-side movement for connection, leadership, and community regulation without it feeling childish.", "five": {"title": "Side-by-Side Reset", "steps": ["Walk or stand beside someone rather than face-to-face.", "Match one short sequence of steps, shoulder rolls, or wrist shakes.", "End before it becomes over-processed."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Partner Pace and Posture", "steps": ["Try a short pair routine that blends pacing, posture, and breath-linked movement.", "Notice whether the body feels less braced or more alert afterward.", "Use it before study blocks, service work, or group sessions."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Lead a Low-Pressure Group Reset", "steps": ["Plan a simple group routine with clear entry and exit.", "Include no-touch options and room for quiet participation.", "Debrief what helped the group feel more settled or connected."], "materials": "Simple facilitator notes", "purpose": null}, "outdoor": "A walk-and-talk loop, porch pacing, or task-based movement outdoors can make connection feel more natural.", "mixedAge": "Teens can lead without being center stage by modeling the routine once and then doing it alongside everyone else.", "hardDay": "Reduce it to a quiet walk and one stretch. Do not force discussion just because people are together.", "homeNote": "Useful before difficult conversations, long drives, or group planning.", "coopNote": "Strong for teen groups, retreats, and peer leadership settings that want calm structure without babyish tone.", "sampleTitles": ["Side-by-Side Reset", "Lead a Low-Pressure Group Reset"], "script": "Match pace, lower tension, move on."}}}, {"slug": "big-feelings-safe-movement", "title": "Big Feelings, Safe Movement", "tagline": "Channel frustration, disappointment, and intensity into safe movement instead of power struggles.", "category": "Big feelings", "filters": ["Big feelings"], "summary": "A high-utility recovery unit that teaches children and teens to give big energy a safe job through movement, then step toward steadier thinking and repair.", "bestMoments": ["After conflict", "After losing or disappointment", "When energy spikes", "After overwhelm"], "outcomes": ["Move intensity safely", "Protect people and space during hard moments", "Transition from charge to recovery"], "buildNotes": ["High-energy-first visual", "Safe-space script cards", "Push-stomp-carry poster", "Repair language strip"], "homeUse": "Use this unit before long explanations. Big moments usually need safe movement before they need reasoning.", "coopUse": "Strong for private reset corners, transition spaces, or outdoor recovery loops with clear supervision.", "boundary": "This is for everyday educational regulation support, not crisis intervention, restraint, or treatment.", "related": ["bounce-back", "choose-your-tool", "strong-and-steady"], "ages": {"0-2": {"focus": "Caregivers notice rising intensity early and offer safe, strong movement plus close support before a hard moment spills bigger.", "five": {"title": "Stomp in Arms, Then Sway", "steps": ["Support the child upright or on your lap and make a short strong stomp rhythm with feet or hands.", "Shift into a slower sway or walking pace.", "Finish with a quiet hold, floor rest, or outside air."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Push, Roll, Rest", "steps": ["Offer firm pushes into the floor, couch cushion, or your hands.", "Add rolling or crawling so the energy keeps moving safely.", "End with one predictable rest pattern like rocking or humming."], "materials": "Cushion or safe floor space", "purpose": null}, "thirty": {"title": "Big Feeling Floor Loop", "steps": ["Set up a simple safe zone for push, crawl, blanket roll, and cuddle.", "Move through only what helps; skip anything that adds more strain.", "Finish with water, outside air, or another familiar calming rhythm."], "materials": "Blanket, cushion, floor space", "purpose": null}, "outdoor": "A stroller walk, leaf-kicking loop, or standing under open sky can help the body discharge some intensity without extra words.", "mixedAge": "Older siblings can fetch a cushion, sing the familiar song, or step back so the caregiver can stay close.", "hardDay": "Use fewer words and more containment. Stay with one strong-but-safe pattern the child already knows.", "homeNote": "This is most useful when used early, before the body is fully overwhelmed.", "coopNote": "Keep it private, caregiver-led, and close to an easy exit or outdoor path.", "sampleTitles": ["Stomp in Arms, Then Sway", "Push, Roll, Rest"], "script": "Big feelings, safe body. I’ll help."}, "2-4": {"focus": "Young children learn that mad, sad, or intense bodies can move strongly without hitting, throwing, or taking over the whole room.", "five": {"title": "Stomp, Push, Freeze", "steps": ["Stomp feet three times or march in place.", "Push the wall or floor with strong arms.", "Freeze like a statue and notice what changed."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Mad Feet, Safe Feet", "steps": ["Name a strong feeling without blaming anyone.", "Cycle through stomping, shaking, and wall pushes.", "End with one slower choice like turtle walking or cuddle sway."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Carry It Out, Cool It Down", "steps": ["Carry books, cushions, or watering cans across the room or yard.", "Dump the load, shake out arms, and walk slowly back.", "Finish with sitting, swaying, or a quiet story corner."], "materials": "Books, cushions, or child-safe watering can", "purpose": null}, "outdoor": "Use a hill walk, bucket carry, or leaf-kicking path when indoor energy feels too tight.", "mixedAge": "Older siblings can model safe outlets and help keep the route simple rather than chaotic.", "hardDay": "Return to one familiar push-stomp-rest loop and stop before the child gets more escalated.", "homeNote": "Useful after a toy conflict, a denied request, or any transition that brings big protest energy.", "coopNote": "Use in a supervised reset area or outdoors, not as a public behavior display.", "sampleTitles": ["Stomp, Push, Freeze", "Carry It Out, Cool It Down"], "script": "Strong body, safe choices."}, "5-7": {"focus": "Children practice moving the big feeling first, then shifting into recovery and simple problem-solving.", "five": {"title": "Stomp, Push, Soften", "steps": ["Do ten heavy stomps or marching steps.", "Push the wall or hold a chair for strong arms.", "Soften with shoulder drops or one long exhale."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Frustration Circuit", "steps": ["Rotate through stomp, shake, wall push, and slow walk.", "Use simple language like angry, disappointed, or overloaded.", "End with the question: What do you need next?"], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Carry, Walk, Repair", "steps": ["Move something safely heavy across the room or yard.", "Walk a short loop to cool the body down.", "Return for a repair step, retry, or quiet reset."], "materials": "Basket, books, or garden items", "purpose": null}, "outdoor": "Fence pushes, leaf kicking, or a walking loop can help children move intensity without feeling trapped indoors.", "mixedAge": "Younger children can do half rounds while older siblings do the full circuit and help with the return cue.", "hardDay": "Skip the reflection until later. Use strong movement plus a quiet landing.", "homeNote": "Especially helpful after a hard math moment, sibling conflict, or disappointment that turned the body loud.", "coopNote": "Works best with clear boundaries, supervision, and a calm return pathway back into the group.", "sampleTitles": ["Frustration Circuit", "Carry, Walk, Repair"], "script": "Move the big feeling safely, then come back."}, "8-10": {"focus": "Upper elementary learners can tell the difference between intensity, aggression, and recovery, then choose safer movement patterns.", "five": {"title": "High-Energy First", "steps": ["Choose one strong outlet: stomp, carry, brisk walk, or wall push.", "Use it for a short timed burst.", "End with a steadying move before re-entering."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Frustration Reset Menu", "steps": ["Match the feeling to a strong but safe option.", "Practice moving from high energy to steady energy.", "Reflect on which tool helped without making the story bigger."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Safe Release and Return Plan", "steps": ["Build a personal circuit for anger, overload, or disappointment.", "Include an exit path, a physical outlet, and a return cue.", "Test it in a low-stakes moment first."], "materials": "Choice menu printable or whiteboard", "purpose": null}, "outdoor": "A brisk loop, hill climb, branch carry, or yard task often works better than staying boxed in indoors.", "mixedAge": "Older children can help set up stations while younger children choose the simplest strong movement option.", "hardDay": "Head outdoors early if you can. Keep the plan short, familiar, and physical.", "homeNote": "This is a strong fit for families who need a repeatable plan after blowups instead of inventing one each time.", "coopNote": "Ideal for outdoor reset paths, side stations, or a supervised hallway loop rather than the center of the room.", "sampleTitles": ["High-Energy First", "Safe Release and Return Plan"], "script": "Give the feeling a safe job, not the whole room."}, "11-13": {"focus": "Middle years need non-babyish tension release that lowers escalation without creating public embarrassment.", "five": {"title": "Tension Out, Shoulders Down", "steps": ["Step away from people or screens.", "Use brisk movement, pushes, or shakes for one minute.", "End with shoulders down and a slower walk back."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Move It Before You Talk It", "steps": ["Practice a short release sequence before any repair conversation.", "Notice how language changes once the body is less charged.", "Keep the routine brief and repeatable."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Hard-Moment Recovery Circuit", "steps": ["Build a discreet circuit using walk, carry, push, and sit.", "Add a short reflection or note-to-self prompt.", "Re-enter the group with a clear next step."], "materials": "Notebook or reflection card", "purpose": null}, "outdoor": "Laps, garden work, or a short perimeter walk let older kids move intensity without being stared at.", "mixedAge": "Older kids can take responsibility for stepping away safely and using a plan rather than escalating with younger siblings.", "hardDay": "Do not force a debrief right away. Lower the charge first and protect dignity.", "homeNote": "A strong fit for families who want fewer lectures and more do-able recovery steps during the middle years.", "coopNote": "Offer privacy, choice, and clear return expectations so the process feels respectful, not punitive.", "sampleTitles": ["Tension Out, Shoulders Down", "Move It Before You Talk It"], "script": "Take the edge off safely, then decide what comes next."}, "14-18": {"focus": "Teens need dignified ways to discharge stress, anger, or disappointment without numbing out or escalating.", "five": {"title": "Fast Reset for Intense Moments", "steps": ["Step out of the social or study space.", "Use a brisk walk, heavy carry, or strong push sequence.", "Return only when the body feels less sharp."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Stress Drop Protocol", "steps": ["Pair one strong outlet with one steadying movement.", "Decide whether to rejoin, speak, or take more space.", "Keep the routine minimal so it survives real life."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Reset After a Bad Moment", "steps": ["Build a realistic recovery plan for arguments, mistakes, or overstimulation.", "Include the body step, the boundary step, and the re-entry step.", "Rehearse it before it is needed."], "materials": "Personal planning page", "purpose": null}, "outdoor": "A night walk, driveway laps, yard work, or fresh-air pacing can turn down charge without drawing attention.", "mixedAge": "Teens can model stepping away safely without turning it into a dramatic scene for younger siblings.", "hardDay": "Use the plan with almost no words. The goal is lowering the charge, not processing everything immediately.", "homeNote": "Useful when stress runs high around school, work, relationships, or overstimulating family seasons.", "coopNote": "Strong for teen self-guides, retreats, or leadership groups that want real-life regulation tools.", "sampleTitles": ["Fast Reset for Intense Moments", "Stress Drop Protocol"], "script": "Get the charge down, then choose your next move."}}}, {"slug": "choose-your-tool", "title": "Choose Your Tool", "tagline": "Build independence by matching body states to a helpful reset.", "category": "Independence", "filters": ["Start here", "Independence"], "summary": "A practical independence unit that helps children and teens notice what state they are in, choose a movement tool, and return with more ownership over the next step.", "bestMoments": ["Before lessons", "After screens", "When siblings need different resets", "Study breaks"], "outcomes": ["Notice body state", "Choose from a simple reset menu", "Reflect on what actually helps"], "buildNotes": ["Wake-settle-steady chart", "Personal reset menu printable", "Mini mobile chooser", "Teen self-plan page"], "homeUse": "This unit is strongest when the menu stays short and visible. Families should not need to reinvent it each day.", "coopUse": "Great as a quiet check-in station or small-group routine where learners pick a tool and rejoin.", "boundary": "Treat choice as practice, not pressure. The goal is growing independence, not perfect self-management.", "related": ["strong-and-steady", "bounce-back", "move-together"], "ages": {"0-2": {"focus": "Caregivers begin noticing preference and offering two reliable support patterns so the child experiences consistent body help.", "five": {"title": "This or That Reset", "steps": ["Offer two choices such as rock or walk.", "Try one briefly while watching the child’s cues.", "Switch if the body still looks uncomfortable or unsettled."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Learning Your Baby’s Favorites", "steps": ["Repeat two or three support patterns across the week.", "Notice what helps for waking, calming, or transitions.", "Keep a simple mental note of what works most often."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Tiny Reset Menu in Daily Life", "steps": ["Use the same small set of tools during diapering, stroller time, meals, and naps.", "Let the child begin to anticipate the familiar pattern.", "Simplify down to the most dependable options."], "materials": "Optional picture cues for caregivers", "purpose": null}, "outdoor": "Use porch versus stroller, shade versus sun, or walk versus sit as simple body-support choices in natural settings.", "mixedAge": "Older siblings can hold up a picture cue or help name which familiar pattern is coming next.", "hardDay": "Pick the most familiar option quickly and skip experimenting with anything new.", "homeNote": "This supports caregiver confidence as much as the child’s regulation because it reduces guesswork over time.", "coopNote": "Best framed as caregiver observation, not as a baby choice game in a group setting.", "sampleTitles": ["This or That Reset", "Tiny Reset Menu in Daily Life"], "script": "Let’s find what helps your body."}, "2-4": {"focus": "Young children begin choosing from simple picture cues without being overloaded by too many options.", "five": {"title": "Choose One Card", "steps": ["Show two picture cards such as jump or sway.", "Let the child point to one.", "Do it together and notice whether the body needs more or less."], "materials": "Two simple picture cards", "purpose": null}, "fifteen": {"title": "Wake, Settle, Steady", "steps": ["Teach three simple categories with matching movements.", "Practice choosing the right category from play examples.", "End with one real-life choice."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "My Little Reset Basket", "steps": ["Create a small basket or poster with favorite tools.", "Practice using it after play, before meals, or before stories.", "Put it back in the same place so independence grows."], "materials": "Small basket, picture cards, or poster", "purpose": null}, "outdoor": "Let the child choose between a walk, a carry job, or a flower-sniff stretch in the yard or on a path.", "mixedAge": "Siblings can take turns choosing while still doing the same family routine together.", "hardDay": "Reduce the menu to two choices and keep the adult close.", "homeNote": "A visible menu can lower power struggles because the child is choosing from real options rather than hearing a general command to calm down.", "coopNote": "Works well as a choice board with picture supports so early learners can self-direct with help.", "sampleTitles": ["Choose One Card", "My Little Reset Basket"], "script": "Pick a tool for your body."}, "5-7": {"focus": "Children start matching body clues to a short tool menu and using it before adults rescue the whole moment.", "five": {"title": "Choose from Three", "steps": ["Show wake, settle, and steady icons.", "Pick one based on how the body feels.", "Do one short move and see if it helped."], "materials": "Three icons or cards", "purpose": null}, "fifteen": {"title": "Tool Menu Practice", "steps": ["Try several tools and sort them by when they help.", "Make a small bookmark or chart.", "Use it again before lessons."], "materials": "Paper bookmark or chart", "purpose": null}, "thirty": {"title": "Build Your Reset Menu", "steps": ["Choose two wake tools, two settle tools, and two steady tools.", "Practice all six across the week.", "Keep only the ones the child will really use."], "materials": "None or everyday home items", "purpose": null}, "outdoor": "Use trail walk, stick carry, or sit-in-grass stretch as outdoor tool choices instead of only indoor options.", "mixedAge": "All ages can build menus at their own level while still sharing the same family language.", "hardDay": "Adult narrows the menu and offers the most likely fit rather than asking for a big decision.", "homeNote": "This is a strong bridge between adult-led regulation and self-led routines in the early elementary years.", "coopNote": "Great for a quick arrival check-in or a shelf of reset cards children can access quietly.", "sampleTitles": ["Choose from Three", "Build Your Reset Menu"], "script": "What does your body need right now?"}, "8-10": {"focus": "Upper elementary learners can follow a simple decision path: what state am I in, what is my goal, and what tool fits.", "five": {"title": "Quick Match Reset", "steps": ["Name the state: sleepy, buzzy, frustrated, or slumped.", "Pick one tool from the menu.", "Check whether the goal was wake, settle, or steady."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Energy Meter and Menu", "steps": ["Use a 1–5 energy scale or simple color chart.", "Match different tools to different levels.", "Practice changing tools if the first one is not enough."], "materials": "Energy meter printable or whiteboard", "purpose": null}, "thirty": {"title": "Personal Reset Plan", "steps": ["Build a one-page plan for before school, after conflict, and before bed.", "Add where each tool works best.", "Test it in ordinary life and trim it down."], "materials": "None or everyday home items", "purpose": null}, "outdoor": "Choose between sun walk, shade sit, carrying job, or a short yard circuit depending on what the body needs.", "mixedAge": "Older children can help younger ones find the right section without taking the choice away from them.", "hardDay": "Offer only two strong options so the process stays supportive rather than tiring.", "homeNote": "This unit starts turning regulation from something done to the child into something practiced by the child.", "coopNote": "Works well in personal planners, co-op cubbies, or a digital check-in tool that routes to quick options.", "sampleTitles": ["Quick Match Reset", "Personal Reset Plan"], "script": "Notice, choose, move, return."}, "11-13": {"focus": "Middle years benefit from autonomy and dignity; the tool menu should feel useful, not cutesy or overly managed.", "five": {"title": "Study Block Reset", "steps": ["Check whether the body needs alertness, calm, or release.", "Use a one-minute tool.", "Return before the break becomes avoidance."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Build a Realistic Menu", "steps": ["Choose tools for home, co-op, and outside the house.", "Remove anything too embarrassing or too hard to remember.", "Keep the plan short enough to use under stress."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Personal Movement System", "steps": ["Build a menu for schoolwork, sibling conflict, social overload, and evenings.", "Add one fallback tool for rough days.", "Revisit and trim the list after real use."], "materials": "None or everyday home items", "purpose": null}, "outdoor": "A discreet walk, carrying job, or outdoor task can become part of the menu so the system works beyond the table.", "mixedAge": "Older children can mentor younger siblings in using the menu without sounding bossy or clinical.", "hardDay": "Fall back to the simplest known tool and skip any over-analysis.", "homeNote": "This is especially useful in the middle years, when children want more control but still need dependable structure.", "coopNote": "Best delivered with privacy and choice so the menu feels like a support tool, not a behavior chart.", "sampleTitles": ["Study Block Reset", "Build a Realistic Menu"], "script": "Pick the move that fits the moment."}, "14-18": {"focus": "Teens can create minimal, self-led systems that support focus, recovery, and independence across real daily contexts.", "five": {"title": "One-Minute Choice", "steps": ["Notice what is off.", "Choose one proven movement tool.", "Re-enter the next responsibility."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Personal Reset Menu Audit", "steps": ["Review what you actually do when stressed or tired.", "Replace unhelpful habits with tiny movement options that fit real life.", "Keep the plan private, portable, and realistic."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Build a Sustainable Reset System", "steps": ["Create a menu for study, work, social recovery, and bedtime.", "Add cues, locations, and backup options.", "Test it for a week and simplify again."], "materials": "None or everyday home items", "purpose": null}, "outdoor": "Walking loops, errand breaks, yard work, and outdoor task-based movement can all belong on a teen’s real-life menu.", "mixedAge": "Teens can build systems for themselves and optionally share what works without being turned into the family manager.", "hardDay": "Choose from a two-tool emergency menu and keep the decision process short.", "homeNote": "This is one of the strongest units for supporting genuine independence in teen and young-adult years.", "coopNote": "A strong fit for planners, teen dashboards, and self-led resource pages rather than heavily facilitated group lessons.", "sampleTitles": ["One-Minute Choice", "Build a Sustainable Reset System"], "script": "Use the smallest useful tool that gets you back on track."}}}, {"slug": "strong-and-steady", "title": "Strong & Steady", "tagline": "Build balance, posture, coordination, and practical movement confidence without turning it into PE.", "category": "Strength", "filters": ["Strength"], "summary": "A functional movement unit that supports regulation, confidence, and readiness through grounded strength, balance, carrying, coordination, and everyday movement patterns.", "bestMoments": ["Morning rhythm", "Before writing or table work", "Outdoors", "After sitting too long"], "outcomes": ["Build balance and control", "Practice carrying and crossing midline", "Feel more grounded and coordinated"], "buildNotes": ["Balance path cards", "Carry challenge strip", "Cross-body poster", "Posture reset visual"], "homeUse": "Think practical movement, not performance. These are grounding routines that help the rest of the day feel steadier.", "coopUse": "Strong for stations, outdoor circuits, and calm challenge loops that avoid comparison or competition.", "boundary": "Keep this non-competitive and functional. It is not for testing bodies, ranking children, or pushing through pain.", "related": ["choose-your-tool", "move-together", "bounce-back"], "ages": {"0-2": {"focus": "Early strength and coordination grow through floor play, crawling, reaching, and stable movement routines rather than formal exercise.", "five": {"title": "Reach, Crawl, Pause", "steps": ["Place a safe object just far enough away to encourage reaching or crawling.", "Help the child shift weight and move toward it.", "Pause in sitting, snuggling, or stillness before repeating."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Roll, Crawl, Stand", "steps": ["Move through floor rolling, crawling, pulling to stand, and squatting.", "Keep the pace playful and unrushed.", "Repeat the patterns that bring confidence."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Floor Path for Strong Bodies", "steps": ["Set up cushions, low tunnels, and safe standing supports.", "Let the child move back and forth many times.", "Finish with outdoor looking or a short walk."], "materials": "Cushions, low tunnel or blanket drape, sturdy support surface", "purpose": null}, "outdoor": "Grass crawling, supported standing at a tree stump, or a short barefoot texture walk can make strength work feel natural.", "mixedAge": "Older siblings can build the path or cheer softly without taking over the child’s pace.", "hardDay": "Keep only one favorite movement pattern and stay very close.", "homeNote": "This fits easily into floor play and natural movement windows during the day.", "coopNote": "Best used in caregiver-and-child play zones rather than as a formal group lesson.", "sampleTitles": ["Reach, Crawl, Pause", "Floor Path for Strong Bodies"], "script": "Strong body, steady body."}, "2-4": {"focus": "Young children build balance, coordination, and crossing midline through play, not drills or performance pressure.", "five": {"title": "Animal Balance Pause", "steps": ["Try a bear hold, flamingo stand, or frog crouch.", "Count to three.", "Shake out and do one more."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Cross-and-Carry Play", "steps": ["Cross midline with taps, reaches, or beanbag passes.", "Carry light items from one place to another.", "Finish with a balance walk."], "materials": "Beanbag or soft object", "purpose": null}, "thirty": {"title": "Backyard Balance Path", "steps": ["Make a path with stones, chalk, sticks, or cushions.", "Add carry tasks and crouch-under spots.", "Repeat until the movements feel smoother."], "materials": "Chalk, sticks, cushions, or stepping stones", "purpose": null}, "outdoor": "Logs, chalk lines, watering cans, and uneven but safe ground all make strong-and-steady work feel meaningful.", "mixedAge": "Older siblings can extend the path or carry a slightly bigger object while the younger child uses the simple route.", "hardDay": "Do one balance challenge, celebrate the try, and end before frustration builds.", "homeNote": "This is an easy fit for porches, hallways, backyards, and cleanup time because it uses practical movement.", "coopNote": "Great as an open station where children rotate in and out without waiting long turns.", "sampleTitles": ["Animal Balance Pause", "Backyard Balance Path"], "script": "Let’s make the body strong and steady."}, "5-7": {"focus": "Children build grounded posture, control, and coordination that support both learning and play.", "five": {"title": "Wall Push and Cross Taps", "steps": ["Push the wall with strong arms.", "Do cross-body taps.", "Stand tall and notice the difference."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Balance, Carry, Return", "steps": ["Practice a balance walk, safe carrying, and slow placing.", "Keep the tasks purposeful and playful.", "End with a ready-to-learn sit."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Strong Body Circuit", "steps": ["Rotate through wall push, balance beam, crawl lane, and basket carry.", "Repeat enough times to feel confident, not worn out.", "Close with a short stretch."], "materials": "Tape line or beam, basket, floor markers", "purpose": null}, "outdoor": "Use logs, garden baskets, stepping stones, or a path through the yard to make the work feel like real life rather than PE.", "mixedAge": "Adjust challenge by load, distance, or balance length so siblings can move together without doing the exact same version.", "hardDay": "Use wall push and one short carry rather than a full circuit.", "homeNote": "Especially helpful before handwriting, read-aloud sitting, or any day that feels physically wobbly.", "coopNote": "Works well in calm stations where children can repeat a pattern instead of waiting for instructions each round.", "sampleTitles": ["Wall Push and Cross Taps", "Strong Body Circuit"], "script": "Strong and steady helps the rest of the day feel easier."}, "8-10": {"focus": "Upper elementary learners can use functional movement to improve steadiness, posture, and confidence without competition.", "five": {"title": "Posture Reset", "steps": ["Stand, reach, roll shoulders, and shift weight.", "Add cross-body movement.", "Return to the table with a more open posture."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Carry, Balance, Control", "steps": ["Practice safe carrying, slower lowering, and steady stepping.", "Add simple challenges for precision.", "Reflect on what felt grounding."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Functional Movement Loop", "steps": ["Build stations for balance, crawl, carry, and controlled strength.", "Track what feels easier over time.", "Keep the tone calm and non-competitive."], "materials": "Simple station cards, basket, floor markers", "purpose": null}, "outdoor": "An uneven-ground walk, simple work task, or trail balance stretch can turn strength practice into something practical and nature-rich.", "mixedAge": "Older children can coach safety or help set up stations while younger children use the basic version.", "hardDay": "Skip challenge levels and keep only the most grounding basics.", "homeNote": "A good fit when a child looks slumped, restless, or uncoordinated after too much sitting.", "coopNote": "Use functional terms like carry, balance, and steady rather than PE language so the tone stays aligned with the curriculum.", "sampleTitles": ["Posture Reset", "Functional Movement Loop"], "script": "Build steadiness, not performance."}, "11-13": {"focus": "Middle years need grounded movement that supports changing bodies, posture, and confidence without public comparison.", "five": {"title": "Desk Body Reset", "steps": ["Undo slouching or bracing with a short mobility and strength sequence.", "Finish with a steady stance.", "Go back before momentum is lost."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Strength Without Spotlight", "steps": ["Use wall work, carries, balances, and controlled lowers.", "Keep the focus on feeling stronger and more organized.", "Let students choose the challenge level."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Strong and Steady Flow", "steps": ["Combine mobility, balance, and practical strength in a repeatable loop.", "Include one outdoor or task-based piece.", "End before fatigue turns the session into a grind."], "materials": "Optional timer or task list", "purpose": null}, "outdoor": "Trail balance, garden carry, raking, or setup work can all become part of a strong-and-steady routine.", "mixedAge": "Older children can take more load or longer loops while younger ones work the same pattern at a simpler level.", "hardDay": "Use a three-move wall or floor sequence and stop there.", "homeNote": "This is especially useful during growth-spurt seasons when bodies feel awkward, slumped, or unusually tired.", "coopNote": "Offer challenge choice and avoid any public ranking or spotlighting.", "sampleTitles": ["Desk Body Reset", "Strength Without Spotlight"], "script": "Build control, not pressure."}, "14-18": {"focus": "Teens can build practical strength, posture, and stability that support study, work, emotional steadiness, and everyday life.", "five": {"title": "Desk Break Strength Reset", "steps": ["Step away from the chair or screen.", "Use one brief mobility-plus-strength sequence.", "Return with more support through the body."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Carry, Hinge, Recover", "steps": ["Practice safe functional patterns with light household or outdoor tasks.", "Move slowly enough to stay controlled.", "Notice the difference in energy and posture afterward."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Sustainable Strength Flow", "steps": ["Build a repeatable flow with balance, mobility, carrying, and controlled strength.", "Keep it equipment-light and realistic for home.", "Use it as a reset, not a performance project."], "materials": "Optional household items or light weights", "purpose": null}, "outdoor": "A hike, yard work block, bucket carry, or fresh-air mobility flow can support teen regulation without feeling artificial.", "mixedAge": "Teens can quietly mentor technique or set up the path without being responsible for everyone else’s bodies.", "hardDay": "Keep one mobility move and one carrying or grounding move. Done is better than ideal.", "homeNote": "Strong for teens who spend long hours studying, working online, or feeling physically disconnected from their bodies.", "coopNote": "Useful for teen wellness pages, leadership spaces, and calm outdoor sessions that value sustainability over intensity.", "sampleTitles": ["Desk Break Strength Reset", "Sustainable Strength Flow"], "script": "Strong and steady is everyday support, not performance."}}}, {"slug": "bounce-back", "title": "Bounce Back", "tagline": "Recover after mistakes, conflict, disappointment, or effort and return with less shame.", "category": "Recovery", "filters": ["Start here", "Recovery"], "summary": "A resilience-through-movement unit that teaches children and teens how to interrupt the spiral, use a physical reset, and re-enter with a smaller next step.", "bestMoments": ["After tears or mistakes", "After sibling conflict", "After hard learning moments", "After disappointment"], "outcomes": ["Pause a downward spiral", "Use movement to recover and rejoin", "Practice repair and return without shame"], "buildNotes": ["Reset-and-return script", "Repair cue cards", "Reflection prompt strip", "Sibling rejoin routine"], "homeUse": "Use this as a repeatable family rhythm after hard moments so recovery becomes familiar rather than improvised.", "coopUse": "Works well as a return-to-group routine after a setback, disagreement, or frustrating learning moment.", "boundary": "Do not use this as forced apology training. The aim is recovery and re-entry, not control or performance.", "related": ["big-feelings-safe-movement", "move-together", "choose-your-tool"], "ages": {"0-2": {"focus": "Caregivers help very young children recover from tears, frustration, or interruption and return to play or rest gradually.", "five": {"title": "Cuddle, Walk, Try Again", "steps": ["Hold or walk with the child.", "Slow the pace together.", "Return to the activity only if the body looks ready."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Fall Down, Come Back", "steps": ["Use tiny play moments where something falls, ends, or changes.", "Help the child reset with movement and a gentle retry.", "Keep the tone calm and light."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Reset and Return Loop", "steps": ["Practice a small challenge, a small upset, and a familiar return movement.", "Make the return highly predictable.", "End with something easy and successful."], "materials": "Simple stacking toy or object to drop and rebuild", "purpose": null}, "outdoor": "Walk to a tree, mailbox, or patch of shade and back to create a simple physical return loop after upset.", "mixedAge": "Older siblings can model a gentle retry or help narrate the return without rushing it.", "hardDay": "Drop the retry. Focus on repair, safety, and closeness first.", "homeNote": "This supports the emotional rhythm of the whole household because hard moments stop feeling endless.", "coopNote": "Best as a caregiver-and-child support routine, not as a public expectation for little children.", "sampleTitles": ["Cuddle, Walk, Try Again", "Reset and Return Loop"], "script": "We can come back little by little."}, "2-4": {"focus": "Young children practice that hard moments do not mean the whole day is ruined and that a body can come back after upset.", "five": {"title": "Shake It Off, Start Again", "steps": ["Shake hands, feet, and shoulders.", "Take a tiny walk or stomp loop.", "Try again with help."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Oops and Return Game", "steps": ["Create playful mistakes or changes in a game.", "Practice a short movement reset after each one.", "Celebrate coming back, not doing it perfectly."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Reset, Repair, Rejoin", "steps": ["Move after a hard moment.", "Do one repair action such as helping, retrying, or offering a kind word.", "Rejoin the family or group."], "materials": "None or everyday home items", "purpose": null}, "outdoor": "Walk to the fence, tree, or gate and back so the body has a visible path for returning.", "mixedAge": "Older siblings can demonstrate simple repair steps without pressuring the younger child to copy exactly.", "hardDay": "Just reset and rest. Repair can happen later if the body is too tired or upset.", "homeNote": "This is a strong support for early childhood perfectionism, sibling conflict, and transition meltdowns.", "coopNote": "Keep the repair tiny and practical rather than turning it into a big public lesson.", "sampleTitles": ["Shake It Off, Start Again", "Reset, Repair, Rejoin"], "script": "Stop, move, and come back."}, "5-7": {"focus": "Children learn a simple resilience cycle: feel it, move it, fix what you can, and return.", "five": {"title": "Mistake Shake-Off", "steps": ["Shake out arms and legs.", "Take three slow steps or wall pushes.", "Return to the page, game, or task."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Try Again Routine", "steps": ["Practice with low-stakes mistakes in learning or play.", "Move, breathe, and choose one next step.", "Notice that mistakes feel smaller when the body is steadier."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Bounce Back Workshop", "steps": ["Use stories or real examples of disappointment.", "Match each one with a short movement reset and return plan.", "Practice repair and re-entry."], "materials": "Story cards or sticky notes", "purpose": null}, "outdoor": "Take a walk loop after a tough math page or sibling issue so the body has a chance to reset before trying again.", "mixedAge": "Younger children can use pictures while older children use words, but the family sequence stays the same.", "hardDay": "Only do the reset and one tiny next step. Save the lesson for another day.", "homeNote": "Very useful for homeschool days that include tears around learning or skill-building.", "coopNote": "Use it after frustration, waiting turns, or teamwork problems so children learn re-entry, not just exit.", "sampleTitles": ["Mistake Shake-Off", "Try Again Routine"], "script": "Shake it out, fix what you can, and begin again."}, "8-10": {"focus": "Upper elementary learners can build recovery plans for frustration, embarrassment, and effort instead of spiraling.", "five": {"title": "Reset and Return", "steps": ["Step back from the problem.", "Use one known movement tool.", "Come back with one smaller next step."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Walk It Out, Think It Through", "steps": ["Take a short walking or carrying break.", "Return and name the next action, not the whole problem.", "Repeat the same sequence until it becomes familiar."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Recovery Plan Builder", "steps": ["Create plans for conflict, learning frustration, losing, and overload.", "Add a movement step, a reflection step, and a re-entry step.", "Keep the plan realistic and visible."], "materials": "Planning page or whiteboard", "purpose": null}, "outdoor": "A trail lap, garden task, or yard loop can turn an emotional reset into a clear physical return path.", "mixedAge": "Older children can help younger ones choose the re-entry step after the body has settled.", "hardDay": "Skip reflection until later and stick with the reset plus one concrete next move.", "homeNote": "This is one of the most useful units for reducing the all-or-nothing feeling that can derail a homeschool block.", "coopNote": "Excellent for co-op settings where children need a graceful way to step out and then step back in.", "sampleTitles": ["Reset and Return", "Recovery Plan Builder"], "script": "Reset the spiral before it grows."}, "11-13": {"focus": "Middle years need recovery routines that reduce shame and help them re-enter without a lecture.", "five": {"title": "Walk Off the Edge", "steps": ["Step away and move.", "Lower the charge with one short routine.", "Return with a clear next move."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Reset, Repair, Re-enter", "steps": ["Practice a sequence for conflict or failure.", "Include a body step before the repair step.", "Keep it short so it survives real life."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Hard Day Recovery Map", "steps": ["Plan what helps after embarrassment, conflict, overload, or quitting thoughts.", "Include who to approach, where to go, and what movement helps.", "Revisit the map after real use."], "materials": "Recovery map worksheet", "purpose": null}, "outdoor": "Use a perimeter walk, a yard task, or a quiet outdoor loop so recovery has privacy and physical distance.", "mixedAge": "Older children can opt for more privacy while younger siblings still use the shared family structure.", "hardDay": "Use only the first two steps: move and lower the charge. The rest can wait.", "homeNote": "Especially helpful in the middle years, when shame can grow fast and make return feel harder than the original problem.", "coopNote": "Offer privacy, a clear return point, and language that respects dignity.", "sampleTitles": ["Walk Off the Edge", "Hard Day Recovery Map"], "script": "Cool off, reset, and rejoin with dignity."}, "14-18": {"focus": "Teens can use movement-based recovery to prevent one bad moment from taking over the whole day.", "five": {"title": "Recover Fast", "steps": ["Pause the spiral with a physical reset.", "Name the next smallest useful action.", "Do not wait to feel perfect first."], "materials": "None or everyday home items", "purpose": null}, "fifteen": {"title": "Reset After a Setback", "steps": ["Build a personal routine for bad grades, awkward moments, conflict, or overload.", "Include movement, boundary, and re-entry.", "Keep the routine short enough to use under pressure."], "materials": "None or everyday home items", "purpose": null}, "thirty": {"title": "Come Back Stronger Plan", "steps": ["Design a recovery plan for school, work, relationships, and exhaustion.", "Add a short reflection that builds learning without rumination.", "Use it as a resilience habit."], "materials": "Private planning page or journal", "purpose": null}, "outdoor": "A solo walk, errand loop, yard task, or fresh-air reset can help teens shift out of the spiral without more input.", "mixedAge": "Teens can model recovery without over-sharing or being asked to process in front of younger siblings.", "hardDay": "Use a bare-minimum recovery script: move, choose next step, rejoin later if needed.", "homeNote": "This is a strong support for teen resilience because it keeps setbacks from becoming identity-level stories.", "coopNote": "Ideal for teen self-guides, dashboards, or leadership spaces that value fast, real-life recovery tools.", "sampleTitles": ["Recover Fast", "Come Back Stronger Plan"], "script": "Interrupt the spiral and choose the next right step."}}}]};
+
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+const dataset = movementRegulationNextWaveData;
+const ageMap = Object.fromEntries(dataset.ageBands.map(item => [item.id, item]));
+const unitMap = Object.fromEntries(dataset.units.map(item => [item.slug, item]));
+const filterLabels = dataset.filters;
+const storageKey = "empathy-ready-body-age";
+
+function getUnitPagePath() {
+  return document.body.dataset.unitPage || "movement-regulation-next-wave-unit-linked.html";
+}
+
+function getHubPagePath() {
+  return document.body.dataset.hubPage || "movement-regulation-next-wave-hub-linked.html";
+}
+
+function getUnitLink(slug) {
+  return `${getUnitPagePath()}?unit=${encodeURIComponent(slug)}`;
+}
+
+function getQueryParam(key) {
+  return new URLSearchParams(window.location.search).get(key);
+}
+
+function renderChips(items, klass = "chip") {
+  return (items || []).map(item => `<span class="${klass}">${item}</span>`).join("");
+}
+
+function renderInlineItems(items) {
+  return `<ul class="inline-list">${(items || []).map(item => `<li>${item}</li>`).join("")}</ul>`;
+}
+
+function lessonCard(label, item) {
+  if (!item) return "";
+  const materials = item.materials && item.materials !== "None or everyday home items"
+    ? `<div class="subtle"><strong>Materials:</strong> ${item.materials}</div>`
+    : "";
+  return `
+    <article class="lesson-card">
+      <div class="mini">${label}</div>
+      <h3>${item.title}</h3>
+      ${item.purpose ? `<p class="subtle">${item.purpose}</p>` : ""}
+      <ul>${item.steps.map(step => `<li>${step}</li>`).join("")}</ul>
+      ${materials}
+    </article>
+  `;
+}
+
+function relatedCard(slug) {
+  const unit = unitMap[slug];
+  if (!unit) return "";
+  return `
+    <article class="related-card">
+      <span class="badge alt">${unit.category}</span>
+      <h3>${unit.title}</h3>
+      <p class="muted">${unit.tagline}</p>
+      <a class="link" href="${getUnitLink(unit.slug)}">Open unit →</a>
+    </article>
+  `;
+}
+
+function renderHub() {
+  document.title = "Next-Wave Units — Movement & Regulation Mini-Track";
+  const grid = $("#unit-grid");
+  const filterRow = $("#hub-filters");
+  const launch = $("#launch-plan");
+  const rhythms = $("#rhythm-grid");
+  const defaultFilter = getQueryParam("filter") || "All";
+  let activeFilter = filterLabels.includes(defaultFilter) ? defaultFilter : "All";
+
+  function updateFilterButtons() {
+    filterRow.innerHTML = filterLabels.map(label => `
+      <button type="button" class="filter-chip ${label === activeFilter ? "active" : ""}" data-filter="${label}">
+        ${label}
+      </button>
+    `).join("");
+  }
+
+  function renderCards() {
+    const items = dataset.units.filter(unit => activeFilter === "All" || unit.filters.includes(activeFilter) || unit.category === activeFilter);
+    $("#filter-summary").innerHTML = items.length
+      ? `Showing <strong>${items.length}</strong> of <strong>${dataset.units.length}</strong> next-wave units.`
+      : `No units match that filter.`;
+    if (!items.length) {
+      grid.innerHTML = `<div class="empty">No unit cards match that view yet.</div>`;
+      return;
+    }
+    grid.innerHTML = items.map(unit => `
+      <article class="unit-card">
+        <div class="pill-row">
+          <span class="badge">${unit.category}</span>
+          ${unit.filters.includes("Start here") ? `<span class="badge alt">Start here</span>` : ""}
+        </div>
+        <div class="stack">
+          <h3>${unit.title}</h3>
+          <p class="kicker">${unit.tagline}</p>
+          <p class="muted">${unit.summary}</p>
+        </div>
+        <div>
+          <div class="small muted" style="margin-bottom:8px;">Best moments</div>
+          ${renderInlineItems(unit.bestMoments.slice(0,4))}
+        </div>
+        <div>
+          <div class="small muted" style="margin-bottom:8px;">What children practice</div>
+          <div class="chip-row">${renderChips(unit.outcomes)}</div>
+        </div>
+        <div class="open-row">
+          <div class="small muted">All ages · interactive age tabs</div>
+          <a class="secondary-btn" href="${getUnitLink(unit.slug)}">Open unit</a>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  filterRow.addEventListener("click", event => {
+    const chip = event.target.closest(".filter-chip");
+    if (!chip) return;
+    activeFilter = chip.dataset.filter;
+    updateFilterButtons();
+    renderCards();
+  });
+
+  launch.innerHTML = dataset.launchPlan.map(item => `
+    <div class="number-card">
+      <div class="number">${item.step}</div>
+      <div class="stack">
+        <h3>${item.title}</h3>
+        <p class="muted">${item.text}</p>
+      </div>
+    </div>
+  `).join("");
+
+  rhythms.innerHTML = dataset.dayRhythm.map(item => `
+    <article class="rhythm-card">
+      <span class="badge">${item.label}</span>
+      <p class="muted">${item.text}</p>
+      <div class="chip-row">
+        ${item.units.map(slug => `<a class="chip" href="${getUnitLink(slug)}">${unitMap[slug].title}</a>`).join("")}
+      </div>
+    </article>
+  `).join("");
+
+  updateFilterButtons();
+  renderCards();
+}
+
+function renderUnitPage() {
+  const defaultSlug = dataset.units[0].slug;
+  const slug = getQueryParam("unit") || document.body.dataset.unit || defaultSlug;
+  const unit = unitMap[slug] || dataset.units[0];
+  const unitIndex = dataset.units.findIndex(item => item.slug === unit.slug);
+  const prevUnit = dataset.units[(unitIndex - 1 + dataset.units.length) % dataset.units.length];
+  const nextUnit = dataset.units[(unitIndex + 1) % dataset.units.length];
+
+  const storedAge = localStorage.getItem(storageKey);
+  let activeAge = ageMap[storedAge] ? storedAge : dataset.ageBands[2].id;
+  let activeSetting = "home";
+
+  document.title = `${unit.title} — Movement & Regulation Mini-Track`;
+
+  $("#crumb-hub").setAttribute("href", getHubPagePath());
+  $("#crumb-hub-2").setAttribute("href", getHubPagePath());
+  $("#unit-title").textContent = unit.title;
+  $("#unit-tagline").textContent = unit.tagline;
+  $("#unit-summary").textContent = unit.summary;
+  $("#unit-boundary").textContent = unit.boundary;
+  $("#best-moments").innerHTML = renderInlineItems(unit.bestMoments);
+  $("#unit-outcomes").innerHTML = renderChips(unit.outcomes);
+  $("#build-notes").innerHTML = unit.buildNotes.map(item => `<div class="asset-item">${item}</div>`).join("");
+  $("#boundary-note").textContent = unit.boundary;
+  $("#related-grid").innerHTML = unit.related.map(relatedCard).join("");
+  $("#prev-unit").setAttribute("href", getUnitLink(prevUnit.slug));
+  $("#prev-unit").textContent = `← ${prevUnit.title}`;
+  $("#next-unit").setAttribute("href", getUnitLink(nextUnit.slug));
+  $("#next-unit").textContent = `${nextUnit.title} →`;
+
+  const select = $("#unit-select");
+  select.innerHTML = dataset.units.map(item => `
+    <option value="${item.slug}" ${item.slug === unit.slug ? "selected" : ""}>${item.title}</option>
+  `).join("");
+  select.addEventListener("change", event => {
+    window.location.href = getUnitLink(event.target.value);
+  });
+
+  $("#copy-link-btn").addEventListener("click", async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+        $("#copy-link-btn").textContent = "Link copied";
+        setTimeout(() => $("#copy-link-btn").textContent = "Copy link", 1600);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  });
+
+  $("#print-btn").addEventListener("click", () => window.print());
+
+  const ageTabs = $("#age-tabs");
+  const settingRow = $("#setting-row");
+
+  function updateAgeButtons() {
+    ageTabs.innerHTML = dataset.ageBands.map(item => `
+      <button
+        type="button"
+        class="tab-btn ${item.id === activeAge ? "active" : ""}"
+        data-id="${item.id}"
+        aria-selected="${item.id === activeAge ? "true" : "false"}"
+      >${item.label}</button>
+    `).join("");
+  }
+
+  function updateSettingButtons() {
+    $$(".setting-btn", settingRow).forEach(btn => {
+      const isActive = btn.dataset.setting === activeSetting;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+  }
+
+  function renderAgePanel() {
+    const age = unit.ages[activeAge];
+    if (!age) return;
+    localStorage.setItem(storageKey, activeAge);
+
+    $("#age-panel").innerHTML = `
+      <div class="age-shell">
+        <div class="age-head">
+          <span class="badge">${ageMap[activeAge].label}</span>
+          <p class="age-focus">${age.focus}</p>
+          ${age.script ? `<div class="script">Suggested language: “${age.script}”</div>` : ""}
+        </div>
+        <div class="lesson-grid">
+          ${lessonCard("5-minute reset", age.five)}
+          ${lessonCard("15-minute movement lesson", age.fifteen)}
+          ${lessonCard("30-minute healthy-activity session", age.thirty)}
+          <article class="lesson-card">
+            <div class="mini">Outdoor version</div>
+            <h3>Take it outside</h3>
+            <p>${age.outdoor}</p>
+          </article>
+        </div>
+        <div class="callout-grid">
+          <div class="stack">
+            <article class="detail-card">
+              <div class="mini">Use setting</div>
+              <h3>${activeSetting === "home" ? "Home use note" : "Co-op / classroom note"}</h3>
+              <p class="muted">${activeSetting === "home" ? age.homeNote : age.coopNote}</p>
+            </article>
+            <article class="detail-card">
+              <div class="mini">Mixed-age version</div>
+              <p class="muted">${age.mixedAge}</p>
+            </article>
+          </div>
+          <div class="stack">
+            <article class="detail-card">
+              <div class="mini">Hard-day fallback</div>
+              <p class="muted">${age.hardDay}</p>
+            </article>
+            <article class="detail-card">
+              <div class="mini">Sample lesson titles</div>
+              <ul class="list">${age.sampleTitles.map(item => `<li>${item}</li>`).join("")}</ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    `;
+    updateAgeButtons();
+    updateSettingButtons();
+  }
+
+  ageTabs.addEventListener("click", event => {
+    const btn = event.target.closest(".tab-btn");
+    if (!btn) return;
+    activeAge = btn.dataset.id;
+    renderAgePanel();
+  });
+
+  settingRow.addEventListener("click", event => {
+    const btn = event.target.closest(".setting-btn");
+    if (!btn) return;
+    activeSetting = btn.dataset.setting;
+    renderAgePanel();
+  });
+
+  updateAgeButtons();
+  updateSettingButtons();
+  renderAgePanel();
+}
+
+function boot() {
+  const pageType = document.body.dataset.page;
+  if (pageType === "hub") renderHub();
+  if (pageType === "unit") renderUnitPage();
+}
+
+document.addEventListener("DOMContentLoaded", boot);
+</script>
+</body>
+</html>

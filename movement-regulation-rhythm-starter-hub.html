@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Rhythm Packs & Age Starter Packs — Movement & Regulation Mini-Track</title>
+  <meta name="description" content="Interactive HTML website pages for daily rhythm packs and age starter packs within the Movement & Regulation Mini-Track." />
+  <style>
+
+:root{
+  --bg:#f6f4ee;
+  --surface:#fffdf8;
+  --surface-2:#f0f5ec;
+  --surface-3:#f7efe8;
+  --ink:#2c342f;
+  --muted:#5f6963;
+  --line:#d8ded1;
+  --accent:#738d6f;
+  --accent-strong:#4f6b4c;
+  --accent-soft:#e7efe3;
+  --gold:#c9b58b;
+  --warn:#b58763;
+  --shadow:0 14px 40px rgba(44,52,47,.08);
+  --radius:22px;
+  --radius-sm:14px;
+  --max:1280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(201,181,139,.18), transparent 24%),
+    radial-gradient(circle at top right, rgba(115,141,111,.14), transparent 24%),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.58;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.page{
+  width:min(var(--max), calc(100% - 32px));
+  margin:0 auto;
+  padding:28px 0 72px;
+}
+.hero{
+  position:relative;
+  padding:34px;
+  border:1px solid rgba(115,141,111,.18);
+  background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(246,244,238,.94));
+  border-radius:calc(var(--radius) + 6px);
+  box-shadow:var(--shadow);
+  overflow:clip;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:auto -12% -34% auto;
+  width:340px;
+  height:340px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(115,141,111,.18), transparent 65%);
+  pointer-events:none;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-strong);
+  font-size:.88rem;
+  letter-spacing:.01em;
+  margin-bottom:18px;
+  border:1px solid rgba(115,141,111,.18);
+}
+h1,h2,h3,h4{margin:0;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4vw,3.8rem);max-width:14ch}
+h2{font-size:clamp(1.45rem,2.2vw,2.4rem)}
+h3{font-size:1.12rem}
+p{margin:0}
+.lede{
+  font-size:clamp(1.02rem,1.3vw,1.18rem);
+  color:var(--muted);
+  max-width:76ch;
+}
+.stack{display:grid;gap:14px}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.2fr .9fr;
+  gap:28px;
+  align-items:end;
+}
+.metric-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.metric{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px 18px;
+  min-height:102px;
+  display:grid;
+  align-content:start;
+  gap:6px;
+  box-shadow:0 6px 24px rgba(44,52,47,.04);
+}
+.metric strong{
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--accent-strong);
+}
+.hero-actions,.chip-row,.filter-row,.pill-row,.tab-row,.button-row,.helper-links,.inline-chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.hero-actions{margin-top:18px}
+.btn,.secondary-btn,.ghost-btn,.filter-chip,.tab-btn,.setting-btn,.mode-btn{
+  appearance:none;
+  border:none;
+  border-radius:999px;
+  padding:12px 16px;
+  cursor:pointer;
+  transition:140ms ease;
+}
+.btn{
+  background:var(--accent-strong);
+  color:#fff;
+  box-shadow:0 10px 24px rgba(79,107,76,.18);
+}
+.btn:hover,.btn:focus-visible{transform:translateY(-1px); outline:none}
+.secondary-btn{
+  background:rgba(255,255,255,.84);
+  color:var(--accent-strong);
+  border:1px solid rgba(115,141,111,.22);
+}
+.secondary-btn:hover,.secondary-btn:focus-visible{
+  background:#fff;
+  outline:none;
+}
+.ghost-btn{
+  background:transparent;
+  color:var(--muted);
+  border:1px solid rgba(216,222,209,.92);
+}
+.filter-chip,.tab-btn,.setting-btn,.mode-btn{
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(216,222,209,.95);
+  color:var(--muted);
+}
+.filter-chip.active,.tab-btn.active,.setting-btn.active,.mode-btn.active{
+  color:var(--accent-strong);
+  border-color:rgba(115,141,111,.32);
+  background:var(--accent-soft);
+}
+.filter-chip:hover,.tab-btn:hover,.setting-btn:hover,.mode-btn:hover,
+.filter-chip:focus-visible,.tab-btn:focus-visible,.setting-btn:focus-visible,.mode-btn:focus-visible,
+.ghost-btn:hover,.ghost-btn:focus-visible,.secondary-btn:hover,.secondary-btn:focus-visible{
+  outline:none;
+  border-color:rgba(115,141,111,.35);
+}
+.muted{color:var(--muted)}
+.small{font-size:.92rem}
+.section{
+  margin-top:28px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(216,222,209,.92);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:0 10px 30px rgba(44,52,47,.04);
+}
+.section-head{
+  display:grid;
+  gap:10px;
+  margin-bottom:18px;
+}
+.section-label{
+  font-size:.86rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--accent-strong);
+  font-weight:700;
+}
+.grid-2,.grid-3,.grid-4,.card-grid,.detail-grid,.trio,.duo,.tile-grid,.deck-grid,.asset-grid,.library-grid{
+  display:grid;
+  gap:16px;
+}
+.grid-2,.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3,.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.asset-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.library-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card,.pack-card,.highlight-card,.coverage-card,.number-card,.detail-card,.control-card,.library-card,.asset-card,.info-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 8px 24px rgba(44,52,47,.04);
+}
+.card h3,.pack-card h3,.highlight-card h3,.coverage-card h3,.detail-card h3,.asset-card h3,.info-card h3,.number-card h3{margin-bottom:6px}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-strong);
+  border:1px solid rgba(115,141,111,.16);
+  font-size:.92rem;
+}
+.chip.sun{
+  background:rgba(201,181,139,.18);
+  color:#6f5f3f;
+  border-color:rgba(201,181,139,.28);
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  border:1px solid rgba(115,141,111,.14);
+  color:var(--accent-strong);
+  font-size:.84rem;
+}
+.badge.alt{
+  background:rgba(201,181,139,.18);
+  border-color:rgba(201,181,139,.22);
+  color:#6c5b3b;
+}
+.kicker{font-weight:600}
+.open-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:14px;
+}
+.support-card,.hub-card,.pack-card{
+  display:grid;
+  gap:16px;
+}
+.filter-summary{font-size:1rem;color:var(--muted)}
+.breadcrumbs{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:.92rem;
+  color:var(--muted);
+  flex-wrap:wrap;
+}
+.breadcrumbs a{color:var(--accent-strong)}
+.hero-select{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-top:18px;
+}
+.field{display:grid;gap:8px}
+.field label{
+  font-size:.9rem;
+  color:var(--muted);
+}
+.field select{
+  width:100%;
+  min-height:46px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  padding:0 14px;
+}
+.layout{
+  display:grid;
+  grid-template-columns:320px minmax(0,1fr);
+  gap:24px;
+}
+.aside{
+  display:grid;
+  align-content:start;
+  gap:16px;
+}
+.control-card .section-label{margin-bottom:8px}
+.footer-note{
+  margin-top:16px;
+  color:var(--muted);
+  font-size:.95rem;
+}
+.panel-grid,.detail-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.info-card{
+  background:rgba(255,255,255,.84);
+}
+.keyline{
+  border-top:1px solid var(--line);
+  margin:16px 0;
+}
+.inline-list,.list,.step-list{
+  margin:0;
+  padding-left:18px;
+  display:grid;
+  gap:8px;
+}
+.inline-list{
+  padding-left:18px;
+}
+.link-card{
+  display:grid;
+  gap:6px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px 16px;
+  box-shadow:0 6px 20px rgba(44,52,47,.03);
+}
+.link-card:hover{
+  border-color:rgba(115,141,111,.28);
+}
+.empty{
+  padding:20px;
+  border:1px dashed var(--line);
+  border-radius:16px;
+  color:var(--muted);
+  background:rgba(255,255,255,.55);
+}
+.number-card{
+  display:grid;
+  grid-template-columns:56px 1fr;
+  gap:14px;
+  align-items:flex-start;
+}
+.number{
+  width:56px;height:56px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  background:var(--accent-soft);
+  color:var(--accent-strong);
+  font-size:1.2rem;
+  font-weight:700;
+}
+.coverage-card,.highlight-card{
+  min-height:166px;
+}
+.hero-note{
+  padding:14px 16px;
+  border-radius:18px;
+  background:var(--surface-2);
+  border:1px solid rgba(115,141,111,.16);
+}
+.script-box{
+  padding:16px 18px;
+  border-radius:18px;
+  background:var(--surface-3);
+  border:1px solid rgba(201,181,139,.28);
+}
+.routine-detail{
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:18px;
+  box-shadow:0 6px 20px rgba(44,52,47,.03);
+}
+.routine-detail[open]{
+  border-color:rgba(115,141,111,.24);
+}
+.routine-detail summary{
+  list-style:none;
+  cursor:pointer;
+  padding:16px 18px;
+  display:grid;
+  gap:8px;
+}
+.routine-detail summary::-webkit-details-marker{display:none}
+.routine-detail .detail-body{
+  padding:0 18px 18px;
+  display:grid;
+  gap:12px;
+}
+.routine-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.asset-item{
+  display:grid;
+  gap:8px;
+}
+.asset-item strong{font-size:1rem}
+.moment-title-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:14px;
+}
+.note-strip{
+  padding:10px 12px;
+  border-radius:14px;
+  background:rgba(115,141,111,.08);
+  border:1px solid rgba(115,141,111,.14);
+  color:var(--muted);
+}
+.mode-panel{
+  min-height:88px;
+}
+.hero-meta-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:18px;
+  margin-top:14px;
+}
+.matrix-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.coverage-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:12px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(216,222,209,.95);
+  font-size:.88rem;
+  color:var(--muted);
+}
+.callout{
+  padding:16px 18px;
+  border-radius:18px;
+  background:linear-gradient(180deg, rgba(231,239,227,.8), rgba(255,255,255,.9));
+  border:1px solid rgba(115,141,111,.16);
+}
+@media (max-width:1160px){
+  .layout{grid-template-columns:1fr}
+  .aside{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-grid,.hero-meta-grid{grid-template-columns:1fr}
+  .tile-grid,.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:920px){
+  .card-grid,.panel-grid,.detail-grid,.asset-grid,.grid-2,.duo,.trio,.matrix-grid,.info-grid{grid-template-columns:1fr}
+  .metric-grid{grid-template-columns:1fr 1fr}
+  .aside{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .page{width:min(var(--max), calc(100% - 20px))}
+  .hero,.section{padding:22px}
+  .metric-grid,.tile-grid,.library-grid{grid-template-columns:1fr}
+  h1{max-width:unset}
+  .open-row,.moment-title-row{flex-direction:column; align-items:flex-start}
+  .hero-select{align-items:stretch}
+}
+@media print{
+  body{background:#fff}
+  .page{width:100%;padding:0}
+  .hero,.section,.card,.pack-card,.highlight-card,.coverage-card,.number-card,.detail-card,.control-card,.library-card,.asset-card,.info-card,.link-card,.routine-detail{
+    box-shadow:none !important;
+  }
+  .hero-actions,.filter-row,.tab-row,.button-row,.breadcrumbs{display:none !important}
+  .section{break-inside:avoid}
+}
+
+  </style>
+</head>
+<body data-view="hub" data-daily-template="movement-regulation-rhythm-pack-linked.html" data-starter-template="movement-regulation-starter-pack-linked.html">
+
+  <div class="page">
+    <header class="hero">
+      <div class="eyebrow">Interactive HTML batch · daily rhythm packs · age starter packs</div>
+      <div class="hero-grid">
+        <div class="stack">
+          <div>
+            <h1>Daily Rhythm Packs &amp; Age Starter Packs</h1>
+            <p class="lede" style="margin-top:12px;">Interactive website pages for the everyday movement layer around the Movement &amp; Regulation Mini-Track.</p>
+          </div>
+          <p class="lede">This batch adds the day-to-day website assets real families reach for first: morning rituals, before-learning resets, transition scripts, outdoor card decks, high-energy and hard-day plans, and six age-based starter packs from caregiver-led through self-led.</p>
+          <div class="chip-row">
+            <span class="chip">Daily rhythm packs</span>
+            <span class="chip">Age starter packs</span>
+            <span class="chip">Homeschool-first</span>
+            <span class="chip">Nature-friendly</span>
+            <span class="chip">Not therapy</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn" href="movement-regulation-morning-wake-pack-linked.html">Open Morning Wake-Up Rituals</a>
+            <a class="secondary-btn" href="movement-regulation-5-7-starter-pack-linked.html">Open Ages 5–7 Starter Pack</a>
+          </div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><strong>7</strong><span>Daily rhythm packs in this batch</span></div>
+          <div class="metric"><strong>6</strong><span>Age starter packs in this batch</span></div>
+          <div class="metric"><strong>12</strong><span>Linked unit pages already built across earlier batches</span></div>
+          <div class="metric"><strong>1</strong><span>Shared CSS / JS / JSON model for integration</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-label">Library hub</div>
+        <h2>Filter the next website pages to build into the portal.</h2>
+        <p id="filter-summary" class="filter-summary">Showing all rhythm packs and starter packs.</p>
+      </div>
+      <div id="hub-filters" class="filter-row" aria-label="Batch filters"></div>
+      <div id="hub-grid" class="card-grid" style="margin-top:18px;"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-label">What this batch closes</div>
+        <h2>These pages turn the curriculum into everyday use tools.</h2>
+        <p class="muted">They fill the missing website-facing pieces around daily routines, visual menus, and realistic age-based entry points.</p>
+      </div>
+      <div id="coverage-grid" class="tile-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-label">Why this matters</div>
+        <h2>These packs are the practical on-ramp into the wider library.</h2>
+      </div>
+      <div id="highlight-grid" class="grid-3"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-label">Linked libraries</div>
+        <h2>This batch plugs into the units, tools, and support pages already built.</h2>
+      </div>
+      <div id="library-grid" class="library-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-label">Production logic</div>
+        <h2>Built to slot into the website immediately.</h2>
+      </div>
+      <div id="delivery-notes" class="grid-3"></div>
+      <p class="footer-note">Included in the bundle: hub page, generic daily-pack template, generic starter-pack template, standalone review pages, direct linked pack pages, shared CSS, shared JS, JSON content model, and the earlier linked dependencies required for cross-page navigation.</p>
+    </section>
+  </div>
+
+  <script>
+
+const movementRegulationRhythmStarterData = {"meta": {"title": "Movement & Regulation Mini-Track", "subtitle": "Daily rhythm packs & age starter packs", "batchName": "Next Batch — Daily Rhythm Packs & Age Starter Packs", "description": "Interactive HTML website assets for daily movement routines and age-based starter packs within the Movement & Regulation Mini-Track."}, "filters": ["All", "Daily rhythm packs", "Starter packs", "Little ones", "Elementary", "Teens", "Outdoor", "Hard days", "Home", "Co-op"], "ageBands": [{"id": "0-2", "shortLabel": "0–2", "label": "Ages 0–2 | Nest", "focus": "Sensory rhythm, attachment, body comfort, early movement play", "adultRole": "Full co-regulator; observe, narrate, and hold the rhythm.", "style": "caregiver-led", "homeDefault": "Keep the adult close and let the rhythm do most of the teaching.", "coopDefault": "Use a caregiver-and-child circle rather than asking infants and toddlers to perform for a group.", "oneChildDefault": "Treat the routine like a shared lap game or floor loop.", "siblingDefault": "Let older siblings model softly and stay out of the baby’s space.", "mixedAgeDefault": "Anchor the whole family in one simple rhythm the youngest child can tolerate.", "highEnergyDefault": "Use bigger movement only if it stays playful and connected.", "dysregulatedDefault": "Shorten to one familiar sway or walk pattern and reduce words."}, {"id": "2-4", "shortLabel": "2–4", "label": "Ages 2–4 | Sprout", "focus": "Imitation, gross motor play, simple choice, stop-go control", "adultRole": "Model, invite, and offer two clear choices.", "style": "playful imitation", "homeDefault": "Offer two options and let repetition carry the routine.", "coopDefault": "Keep the rhythm visible and simple so children can join without pressure.", "oneChildDefault": "Turn the routine into a follow-the-leader game.", "siblingDefault": "Use one leader and one helper instead of asking everyone to match perfectly.", "mixedAgeDefault": "Give littles a simple version while older children add a challenge.", "highEnergyDefault": "Start with a big body move before asking for slow or still.", "dysregulatedDefault": "Use the shortest pattern they already know and keep language concrete."}, {"id": "5-7", "shortLabel": "5–7", "label": "Ages 5–7 | Meadow", "focus": "Routine-building, body cue awareness, first self-choice", "adultRole": "Coach with visuals and repetition.", "style": "picture-supported independence", "homeDefault": "Use one clear visual or phrase so the child can begin the routine quickly.", "coopDefault": "Model once, then let the group repeat the pattern together.", "oneChildDefault": "A small solo path or card choice works well here.", "siblingDefault": "Invite turn-taking instead of competition.", "mixedAgeDefault": "Keep the same rhythm for everyone and scale the challenge up or down.", "highEnergyDefault": "Move big first, then choose one steadying move before returning.", "dysregulatedDefault": "Stay with the most familiar reset and skip extra reflection."}, {"id": "8-10", "shortLabel": "8–10", "label": "Ages 8–10 | Grove", "focus": "Strategy matching, growing stamina, cooperation, reflection", "adultRole": "Plan together and let the child begin selecting tools.", "style": "growing strategy use", "homeDefault": "Name the goal first—wake, steady, calm, or reset—then match the movement.", "coopDefault": "Give a short reason for the routine so it feels purposeful, not random.", "oneChildDefault": "Solo loops and timed challenges work well without needing peers.", "siblingDefault": "Use partner roles like leader, mirror, or trail guide.", "mixedAgeDefault": "Set one shared challenge with different levels of difficulty.", "highEnergyDefault": "Begin with carrying, jumping, or brisk travel before smaller movements.", "dysregulatedDefault": "Shrink the routine to one movement lane and one return phrase."}, {"id": "11-13", "shortLabel": "11–13", "label": "Ages 11–13 | Trail", "focus": "Autonomy, growth spurts, body changes, peer awareness", "adultRole": "Guide respectfully with more ownership and less babyish language.", "style": "dignity-first autonomy", "homeDefault": "Explain what the routine is for and invite the child to adjust it.", "coopDefault": "Keep the tone practical and optional-looking so dignity stays intact.", "oneChildDefault": "Self-timed loops or a checklist feel more respectful than games.", "siblingDefault": "Use side-by-side routines instead of face-to-face performance when needed.", "mixedAgeDefault": "Let older learners model the structure while protecting their autonomy.", "highEnergyDefault": "Use brisk, purposeful movement before any quieter mobility work.", "dysregulatedDefault": "Remove extra choices and use the clearest known pattern."}, {"id": "14-18", "shortLabel": "14–18", "label": "Ages 14–18 | Horizon", "focus": "Habit formation, executive load, identity, independence", "adultRole": "Stay in mentor mode and let the teen lead.", "style": "self-led habit building", "homeDefault": "Keep routines friction-light and easy to repeat without a long setup.", "coopDefault": "Offer a practical frame: recovery, focus, or transition support.", "oneChildDefault": "Private or self-directed routines often work best.", "siblingDefault": "Use shared starts, then allow separate versions.", "mixedAgeDefault": "Invite leadership without requiring performance.", "highEnergyDefault": "Let the teen discharge energy first, then choose a second move for steadiness.", "dysregulatedDefault": "Return to the simplest known routine and lower the social load."}], "dailyPacks": [{"slug": "morning-wake-pack", "title": "Morning Wake-Up Rituals", "category": "Daily rhythm packs", "tagline": "Warm, low-prep starts that wake the body without turning the morning into a performance.", "summary": "A gentle website pack for starting the day with orienting, stretching, carrying, and easy movement so children arrive in their bodies before academics, screens, or errands begin.", "highlights": ["Morning routine cards", "Low-prep", "Home-first", "Mixed-age friendly", "Nature-friendly"], "filters": ["Daily rhythm packs", "Home", "Little ones", "Elementary", "Teens"], "bestMoments": ["first wake-up", "before breakfast", "before co-op departure", "after a sluggish start"], "formula": ["Notice the body", "Wake gently", "Add one stronger move", "Return to ready"], "relatedUnits": ["wake-reset", "body-signals", "evening-ease"], "relatedPages": ["home-use", "mixed-age-guide"], "relatedTools": ["body-weather", "choose-reset"], "cards": [{"title": "Sunrise Stretch Path", "purpose": "Wake stiff or sleepy bodies with one predictable sequence.", "steps": ["Reach overhead", "Fold forward softly", "Stand tall", "Take five walking steps"], "bestFor": "Best for slower mornings or all ages together.", "note": "Keep language simple and unhurried."}, {"title": "Carry to Start", "purpose": "Use a practical carrying job to wake the body through purpose.", "steps": ["Choose a light basket, watering can, or book stack", "Carry across the room or porch", "Set down carefully", "Take one steady breath"], "bestFor": "Best for children who resist 'exercise' but will help.", "note": ""}, {"title": "Window, Floor, Door", "purpose": "Orient the body to the day and the room.", "steps": ["Look out a window", "Touch the floor or ground", "Walk to the doorway together", "Begin the next task"], "bestFor": "Best for transitions from sleep to activity.", "note": ""}, {"title": "Animal Wake-Up", "purpose": "Wake through playful movement rather than commands.", "steps": ["Choose two animals", "Move like the first for ten steps", "Move like the second for ten steps", "Finish with still feet"], "bestFor": "Best for ages 2–7 and mixed-age siblings.", "note": ""}, {"title": "Porch Air Reset", "purpose": "Use fresh air as the first cue of the day.", "steps": ["Step outside or open a window", "Lift arms with the breath", "Walk a small loop", "Name one thing you notice"], "bestFor": "Best for homes that can start outdoors.", "note": ""}], "ages": {"0-2": {"cue": "Use after waking, after diapering, or before the day gets busy.", "fiveTitle": "Sunrise Sway", "fiveSteps": ["Lift the child or keep them close on the floor", "Sway side to side while naming the morning", "Add two slow reaches with the child", "Walk a short indoor or porch loop"], "fifteenTitle": "Blanket Roll to Morning", "fifteenFlow": ["Begin on a blanket or mat", "Roll side to side together", "Transition into crawling or cruising toward a familiar object", "End with a cuddle and a clear next step like breakfast or outside time"], "thirtyTitle": "Wake, Carry, and Explore", "thirtyFlow": ["Start with a slow cuddle rhythm", "Move into floor play with reaching and crawling", "Carry the child outside or to a new room for a short exploration", "Close with one repeated phrase that signals the day is beginning"], "outdoorTitle": "Morning Porch Loop", "outdoorIdea": "Step outside, feel the air, point to light or leaves, then walk a short loop before coming back in.", "script": "Your body is waking up. We can sway, stretch, and start together.", "homeNote": "Keep the adult close and let the rhythm do most of the teaching.", "coopNote": "Use a caregiver-and-child circle rather than asking infants and toddlers to perform for a group.", "oneChild": "Treat the routine like a shared lap game or floor loop.", "sibling": "Let older siblings model softly and stay out of the baby’s space.", "mixedAge": "Anchor the whole family in one simple rhythm the youngest child can tolerate.", "highEnergyDay": "Use bigger movement only if it stays playful and connected.", "dysregulatedDay": "Shorten to one familiar sway or walk pattern and reduce words."}, "2-4": {"cue": "Use before breakfast, before leaving the house, or when the morning begins with whining or flopping.", "fiveTitle": "Bunny Wake-Up", "fiveSteps": ["Start with sleepy crouches", "Do three bunny hops", "Reach tall like a tree", "Finish with quiet feet on a floor spot"], "fifteenTitle": "Wake-Up Animal Parade", "fifteenFlow": ["Pick two animals together", "Move down a hallway or across a room like each animal", "Pause at a 'sun spot' for tall reaches", "End by carrying one morning item to its place"], "thirtyTitle": "Morning Path Adventure", "thirtyFlow": ["Create a tiny path with two or three stations", "Hop, crawl, and carry through the path", "Add a helping job like bringing napkins or watering a plant", "Close with a circle and a next-step phrase"], "outdoorTitle": "Garden Hello Walk", "outdoorIdea": "Walk outside to greet one tree, one plant, or one patch of sky before coming inside to begin the day.", "script": "Let’s wake our bodies up. Hop, reach, and then make our feet quiet.", "homeNote": "Offer two options and let repetition carry the routine.", "coopNote": "Keep the rhythm visible and simple so children can join without pressure.", "oneChild": "Turn the routine into a follow-the-leader game.", "sibling": "Use one leader and one helper instead of asking everyone to match perfectly.", "mixedAge": "Give littles a simple version while older children add a challenge.", "highEnergyDay": "Start with a big body move before asking for slow or still.", "dysregulatedDay": "Use the shortest pattern they already know and keep language concrete."}, "5-7": {"cue": "Use before table work or after a dragging, distracted start.", "fiveTitle": "Wake-Up Path", "fiveSteps": ["Check in: sleepy, stiff, or ready?", "Do ten marching steps", "Add five wall pushes or chair pushes", "Walk back to the table with quiet shoulders"], "fifteenTitle": "Ready Body Loop", "fifteenFlow": ["Teach a four-part sequence: march, reach, push, balance", "Repeat it three times", "Let the child choose the strongest-feeling move", "Close by naming what kind of body they have now"], "thirtyTitle": "Morning Mission Circuit", "thirtyFlow": ["Move through three simple stations", "Add a useful house or garden task between rounds", "Take a short walk outdoors if possible", "Return for breakfast or learning with a familiar cue card"], "outdoorTitle": "Leaf Path Start", "outdoorIdea": "Make a tiny path to a plant, tree, or gate; walk it with marching, balance, and a final still pose.", "script": "Check your body. We’ll wake it, steady it, and then begin.", "homeNote": "Use one clear visual or phrase so the child can begin the routine quickly.", "coopNote": "Model once, then let the group repeat the pattern together.", "oneChild": "A small solo path or card choice works well here.", "sibling": "Invite turn-taking instead of competition.", "mixedAge": "Keep the same rhythm for everyone and scale the challenge up or down.", "highEnergyDay": "Move big first, then choose one steadying move before returning.", "dysregulatedDay": "Stay with the most familiar reset and skip extra reflection."}, "8-10": {"cue": "Use when the body feels heavy, slow, or not quite ready for focused work.", "fiveTitle": "Ready Body Loop", "fiveSteps": ["Rate your energy quickly", "Walk fast for thirty seconds", "Do eight cross-body taps and eight wall pushes", "Take one steady breath before starting work"], "fifteenTitle": "Morning Mobility and Carry", "fifteenFlow": ["Start with joint wake-up moves", "Add a short carry or brisk walk loop", "Finish with one balancing or cross-body drill", "Reflect on which move actually changed readiness"], "thirtyTitle": "Wake and Work Transition Session", "thirtyFlow": ["Open with a short path or walk", "Add practical carrying, sweeping, watering, or setup jobs", "Finish with a two-minute settle routine before work begins", "Record which sequence helps on different kinds of mornings"], "outdoorTitle": "Driveway or Yard Wake-Up", "outdoorIdea": "Use a quick yard loop with brisk walking, arm reaches, and one practical task like gathering tools or checking the garden.", "script": "What do you need this morning—more energy, more steadiness, or both?", "homeNote": "Name the goal first—wake, steady, calm, or reset—then match the movement.", "coopNote": "Give a short reason for the routine so it feels purposeful, not random.", "oneChild": "Solo loops and timed challenges work well without needing peers.", "sibling": "Use partner roles like leader, mirror, or trail guide.", "mixedAge": "Set one shared challenge with different levels of difficulty.", "highEnergyDay": "Begin with carrying, jumping, or brisk travel before smaller movements.", "dysregulatedDay": "Shrink the routine to one movement lane and one return phrase."}, "11-13": {"cue": "Use before study, co-op departure, or when growth-spurt stiffness makes mornings harder.", "fiveTitle": "Morning Mobility Reset", "fiveSteps": ["Stand tall and roll shoulders", "Walk briskly for one minute", "Add a hinge, squat, and reach sequence", "Return with calmer posture"], "fifteenTitle": "Wake, Move, Focus", "fifteenFlow": ["Use a short mobility loop rather than a childish warm-up", "Add a purposeful walk or carry task", "Choose one move that makes focus easier", "Close with a low-key transition into work or leaving the house"], "thirtyTitle": "Low-Drama Morning Session", "thirtyFlow": ["Begin with a brisk outdoor or hallway loop", "Layer in simple strength and mobility work", "Add one useful task that wakes the body through effort", "End with water, materials, and the next clear step"], "outdoorTitle": "Driveway Mobility Walk", "outdoorIdea": "Walk outside for a few minutes, add shoulder and spine resets, then head straight into the next task.", "script": "Wake the body on purpose, then move straight into the day.", "homeNote": "Explain what the routine is for and invite the child to adjust it.", "coopNote": "Keep the tone practical and optional-looking so dignity stays intact.", "oneChild": "Self-timed loops or a checklist feel more respectful than games.", "sibling": "Use side-by-side routines instead of face-to-face performance when needed.", "mixedAge": "Let older learners model the structure while protecting their autonomy.", "highEnergyDay": "Use brisk, purposeful movement before any quieter mobility work.", "dysregulatedDay": "Remove extra choices and use the clearest known pattern."}, "14-18": {"cue": "Use as a friction-light start before schoolwork, work shifts, or leaving the house.", "fiveTitle": "Low-Friction Start", "fiveSteps": ["Stand up and get vertical quickly", "Take a two-minute brisk walk or stair loop", "Add one mobility sequence for tight areas", "Open the next task while the body is already moving"], "fifteenTitle": "Desk-Free Morning Reset", "fifteenFlow": ["Step away from the bed or desk area", "Use a compact mobility and walk sequence", "Match intensity to the day’s load", "Finish by setting up the first study or work block"], "thirtyTitle": "Morning Habit Block", "thirtyFlow": ["Pair movement with hydration and setup", "Use a short outdoor walk plus mobility and light strength", "Transition directly into study, work, or leaving the house", "Track which version is most repeatable on real mornings"], "outdoorTitle": "Sunlight and Walk Start", "outdoorIdea": "Get outside for light and a brief walk, then come back in already oriented for the day.", "script": "Keep it simple: stand up, move, breathe, begin.", "homeNote": "Keep routines friction-light and easy to repeat without a long setup.", "coopNote": "Offer a practical frame: recovery, focus, or transition support.", "oneChild": "Private or self-directed routines often work best.", "sibling": "Use shared starts, then allow separate versions.", "mixedAge": "Invite leadership without requiring performance.", "highEnergyDay": "Let the teen discharge energy first, then choose a second move for steadiness.", "dysregulatedDay": "Return to the simplest known routine and lower the social load."}}}, {"slug": "before-learning-pack", "title": "Before Learning Reset Pack", "category": "Daily rhythm packs", "tagline": "Short movement starts that help bodies get ready for reading, math, writing, and focused work.", "summary": "A practical pack of quick pre-learning resets that help children shift from wandering, play, or resistance into a more ready-to-learn state without using pressure or long explanations.", "highlights": ["Academic transition support", "5-minute options", "Indoor or outdoor", "Works before math, reading, and co-op"], "filters": ["Daily rhythm packs", "Home", "Elementary", "Teens", "Co-op"], "bestMoments": ["before table work", "before read-aloud", "after free play", "between subjects"], "formula": ["Pause the old activity", "Wake or steady the body", "Use one focus move", "Return to the task"], "relatedUnits": ["ready-to-learn-breaks", "body-signals", "choose-your-tool"], "relatedPages": ["home-use", "scope-sequence", "coop-classroom-guide"], "relatedTools": ["body-weather", "choose-reset"], "cards": [{"title": "Wall Push Reset", "purpose": "Use pushing to wake the body and narrow attention.", "steps": ["Stand with hands on wall", "Do eight slow pushes", "Step back and shake out arms", "Walk back to the task"], "bestFor": "Best for wiggly or avoidant starts.", "note": ""}, {"title": "Cross-Body Start", "purpose": "Wake the brain-body bridge before learning.", "steps": ["Tap opposite hand to knee", "Switch sides slowly", "March in place", "Sit down and begin"], "bestFor": "Best for reading, writing, or language-heavy work.", "note": ""}, {"title": "Chair to Floor to Chair", "purpose": "Use a simple level change to reset readiness.", "steps": ["Stand up from chair", "Touch floor or shins", "Stand tall again", "Sit with a steady exhale"], "bestFor": "Best for children who get stuck in the chair.", "note": ""}, {"title": "One-Lap Reset", "purpose": "Take a quick loop before sitting.", "steps": ["Walk one indoor or outdoor lap", "Notice shoulders and jaw", "Return and place materials ready", "Begin the first small task"], "bestFor": "Best for sluggish or resistant transitions.", "note": ""}, {"title": "Pencil Ready Hands", "purpose": "Use small and large movement together before fine-motor work.", "steps": ["Shake arms out", "Make large circles in the air", "Press palms together", "Pick up the pencil"], "bestFor": "Best for handwriting or drawing blocks.", "note": ""}], "ages": {"0-2": {"cue": "Use before book basket time, songs, or any short seated moment.", "fiveTitle": "Ready Lap Rhythm", "fiveSteps": ["Bounce gently on the lap", "Pause with still hands", "Point to one book or object", "Begin the next short learning moment"], "fifteenTitle": "Move to Story", "fifteenFlow": ["Roll, crawl, and reach on the floor", "Pause to hold or point to one object", "Add one simple rhyme with movement", "Transition directly into a short story or song"], "thirtyTitle": "Play-to-Story Session", "thirtyFlow": ["Begin with floor play and crawling", "Use movement songs between mini-activities", "End with a short cuddled story or object exploration", "Keep the whole session flexible rather than formally seated"], "outdoorTitle": "Blanket-to-Book Outside", "outdoorIdea": "Move from a short outdoor blanket play loop into one simple book or song while the child is already calm and connected.", "script": "Move a little, then snuggle in for the next thing.", "homeNote": "Keep the adult close and let the rhythm do most of the teaching.", "coopNote": "Use a caregiver-and-child circle rather than asking infants and toddlers to perform for a group.", "oneChild": "Treat the routine like a shared lap game or floor loop.", "sibling": "Let older siblings model softly and stay out of the baby’s space.", "mixedAge": "Anchor the whole family in one simple rhythm the youngest child can tolerate.", "highEnergyDay": "Use bigger movement only if it stays playful and connected.", "dysregulatedDay": "Shorten to one familiar sway or walk pattern and reduce words."}, "2-4": {"cue": "Use before circle time, puzzles, art, or the first homeschool activity of the day.", "fiveTitle": "Ready Feet, Ready Hands", "fiveSteps": ["March to a spot", "Do three wall pushes", "Touch opposite knee twice", "Sit or stand ready"], "fifteenTitle": "Move Before We Learn", "fifteenFlow": ["Teach a three-part routine: march, push, tap", "Repeat it with playful voice and clear stopping points", "Carry one learning material into place", "Begin the activity right away"], "thirtyTitle": "Play-to-Learning Loop", "thirtyFlow": ["Alternate gross-motor play with tiny seated moments", "Use the same reset between each mini-block", "Add a helping job like bringing crayons or books", "End before attention is fully gone"], "outdoorTitle": "Path to the Table", "outdoorIdea": "Take a short outdoor loop, then walk straight to the learning spot with one object in hand.", "script": "Wake your feet, wake your hands, and bring your body here.", "homeNote": "Offer two options and let repetition carry the routine.", "coopNote": "Keep the rhythm visible and simple so children can join without pressure.", "oneChild": "Turn the routine into a follow-the-leader game.", "sibling": "Use one leader and one helper instead of asking everyone to match perfectly.", "mixedAge": "Give littles a simple version while older children add a challenge.", "highEnergyDay": "Start with a big body move before asking for slow or still.", "dysregulatedDay": "Use the shortest pattern they already know and keep language concrete."}, "5-7": {"cue": "Use before reading, math, or anytime the child looks wiggly, slumped, or resistant.", "fiveTitle": "Ready-for-Learning Reset", "fiveSteps": ["Ask: do you need wake, steady, or calm?", "Do the matching quick move", "Set materials in order", "Begin the first tiny step of the lesson"], "fifteenTitle": "Focus Builder Loop", "fifteenFlow": ["Teach three reliable pre-learning moves", "Practice them as a short sequence", "Try the sequence before an actual lesson", "Reflect on which move helped most"], "thirtyTitle": "Learning Readiness Session", "thirtyFlow": ["Begin with larger-muscle movement", "Shift into a focus loop with pushing, balancing, or tapping", "Apply it before two short learning blocks", "Close by making a personal go-to card"], "outdoorTitle": "Readiness Walk", "outdoorIdea": "Walk outside, name one thing you see, do a few cross-body steps, then come back in ready to begin.", "script": "Let’s get your body ready so learning feels easier to start.", "homeNote": "Use one clear visual or phrase so the child can begin the routine quickly.", "coopNote": "Model once, then let the group repeat the pattern together.", "oneChild": "A small solo path or card choice works well here.", "sibling": "Invite turn-taking instead of competition.", "mixedAge": "Keep the same rhythm for everyone and scale the challenge up or down.", "highEnergyDay": "Move big first, then choose one steadying move before returning.", "dysregulatedDay": "Stay with the most familiar reset and skip extra reflection."}, "8-10": {"cue": "Use at the start of school blocks or after a subject that leaves the body restless.", "fiveTitle": "Focus Loop", "fiveSteps": ["Pick the goal: wake, steady, or calm", "Do a 90-second movement loop", "Reset materials and posture", "Start the first task immediately"], "fifteenTitle": "Pre-Work Strategy Practice", "fifteenFlow": ["Practice several movement-break options", "Notice which ones help focus versus which just use up time", "Build a repeatable before-learning routine", "Use it before a real subject block"], "thirtyTitle": "Movement-to-Work Session", "thirtyFlow": ["Alternate a short work block with matching movement resets", "Compare how different resets affect focus", "Use one outdoor transition if possible", "End by choosing a default routine for tomorrow"], "outdoorTitle": "Yard Ready Loop", "outdoorIdea": "Take a brisk outside loop, add a carry or balance challenge, then return directly to the learning space.", "script": "Match the move to the task, then begin before momentum disappears.", "homeNote": "Name the goal first—wake, steady, calm, or reset—then match the movement.", "coopNote": "Give a short reason for the routine so it feels purposeful, not random.", "oneChild": "Solo loops and timed challenges work well without needing peers.", "sibling": "Use partner roles like leader, mirror, or trail guide.", "mixedAge": "Set one shared challenge with different levels of difficulty.", "highEnergyDay": "Begin with carrying, jumping, or brisk travel before smaller movements.", "dysregulatedDay": "Shrink the routine to one movement lane and one return phrase."}, "11-13": {"cue": "Use before longer study blocks, writing, or co-op classes that require sitting and attention.", "fiveTitle": "Study Block Reset", "fiveSteps": ["Step away from the chair", "Do one minute of brisk movement", "Add a posture or shoulder reset", "Sit down and open the task immediately"], "fifteenTitle": "Own-Your-Reset Practice", "fifteenFlow": ["Try three different pre-study routines", "Compare which one actually helps focus or frustration", "Strip the best option down to something repeatable", "Use it before the next real block"], "thirtyTitle": "Focus without Force Session", "thirtyFlow": ["Blend mobility, brisk travel, and a short work block", "Repeat with a second subject", "Notice how movement can make starting easier without being a huge production", "Close by saving a preferred routine to a planner or card"], "outdoorTitle": "Walk, Reset, Return", "outdoorIdea": "Take a purposeful outdoor lap, loosen tight areas, then re-enter with materials already chosen.", "script": "Use a short reset that helps you start, not a long delay routine.", "homeNote": "Explain what the routine is for and invite the child to adjust it.", "coopNote": "Keep the tone practical and optional-looking so dignity stays intact.", "oneChild": "Self-timed loops or a checklist feel more respectful than games.", "sibling": "Use side-by-side routines instead of face-to-face performance when needed.", "mixedAge": "Let older learners model the structure while protecting their autonomy.", "highEnergyDay": "Use brisk, purposeful movement before any quieter mobility work.", "dysregulatedDay": "Remove extra choices and use the clearest known pattern."}, "14-18": {"cue": "Use before studying, online classes, writing, or any task that feels hard to enter.", "fiveTitle": "Start-Work Reset", "fiveSteps": ["Leave the study spot", "Move briskly for one minute", "Reset shoulders, hips, or wrists", "Open the first task before sitting fully still"], "fifteenTitle": "Friction-Light Study Warm-Up", "fifteenFlow": ["Pair movement with task setup", "Use a brief walk plus mobility or light strength", "Return with the first action already chosen", "Adjust the routine to the demands of the work"], "thirtyTitle": "Work Block On-Ramp", "thirtyFlow": ["Use movement as the opening of a larger study block", "Alternate focus work with compact resets", "Track what reduces avoidance versus what turns into procrastination", "Save the best version as a personal default"], "outdoorTitle": "Air and Focus Loop", "outdoorIdea": "Get outside for light and movement before a demanding study block or shift.", "script": "Use enough movement to enter the work—no more, no less.", "homeNote": "Keep routines friction-light and easy to repeat without a long setup.", "coopNote": "Offer a practical frame: recovery, focus, or transition support.", "oneChild": "Private or self-directed routines often work best.", "sibling": "Use shared starts, then allow separate versions.", "mixedAge": "Invite leadership without requiring performance.", "highEnergyDay": "Let the teen discharge energy first, then choose a second move for steadiness.", "dysregulatedDay": "Return to the simplest known routine and lower the social load."}}}, {"slug": "transition-scripts-pack", "title": "Transition Scripts Pack", "category": "Daily rhythm packs", "tagline": "Movement-plus-language prompts for shifting between rooms, subjects, people, and energy states.", "summary": "This pack gives caregivers and educators calm, repeatable scripts paired with one simple movement so transitions feel clearer and less loaded. It is designed for real-life moments like cleanup, leaving the house, joining co-op, coming back inside, or moving between lessons.", "highlights": ["Script library", "One-move transitions", "Home and co-op versions", "Low verbal load"], "filters": ["Daily rhythm packs", "Home", "Co-op", "Little ones", "Elementary"], "bestMoments": ["cleanup", "leaving the house", "coming back from outdoors", "between lessons", "joining a group"], "formula": ["Name what is ending", "Give one body cue", "Move together", "Arrive at the next thing"], "relatedUnits": ["smooth-transitions", "move-together", "body-signals"], "relatedPages": ["home-use", "coop-classroom-guide", "mixed-age-guide"], "relatedTools": ["choose-reset"], "cards": [{"title": "Finish and Carry", "purpose": "Close one thing and begin the next through carrying.", "steps": ["Say the ending phrase", "Carry one item to its place", "Walk to the next spot together", "Begin"], "bestFor": "Best for cleanup or lesson changes.", "note": ""}, {"title": "Doorway Pause", "purpose": "Use the threshold as a body reset.", "steps": ["Stop at the doorway", "Take one tall reach or shoulder roll", "Step through slowly", "Continue"], "bestFor": "Best for entering co-op or coming inside.", "note": ""}, {"title": "Stomp then Soften", "purpose": "Use big movement followed by quiet feet.", "steps": ["Do three firm stomps", "Let shoulders soften", "Walk with quieter feet", "Arrive"], "bestFor": "Best for excited or chaotic transitions.", "note": ""}, {"title": "Line the Body Up", "purpose": "Pair alignment with a script.", "steps": ["Stand tall", "Match feet to a line or mat", "Look where you are going", "Move"], "bestFor": "Best for groups.", "note": ""}, {"title": "Goodbye / Hello Phrase", "purpose": "Use language and gesture to mark the shift.", "steps": ["Wave or tap goodbye to the old activity", "Say the hello phrase for the new one", "Move to the next place", "Begin"], "bestFor": "Best for toddlers and early elementary.", "note": ""}], "ages": {"0-2": {"cue": "Use between care routines, before leaving the house, or when moving from floor play to meals or stories.", "fiveTitle": "Carry and Arrive", "fiveSteps": ["Pick up and narrate the shift", "Use the same short phrase every time", "Walk slowly to the new spot", "Settle immediately into the next routine"], "fifteenTitle": "Rhythm of the Day Practice", "fifteenFlow": ["Practice two repeated transitions in the same order", "Pair each one with the same movement and phrase", "Keep the adult body calm and predictable", "Let repetition teach the pattern over time"], "thirtyTitle": "Morning Transition Loop", "thirtyFlow": ["Move through two or three real daily transitions", "Keep the script short and the body cue consistent", "Pause for connection between each step", "Avoid turning the sequence into a lesson about obedience"], "outdoorTitle": "Out-In Threshold Rhythm", "outdoorIdea": "Use the doorway with one phrase and one gentle body cue every time you go in or out.", "script": "All done here. We go together now.", "homeNote": "Keep the adult close and let the rhythm do most of the teaching.", "coopNote": "Use a caregiver-and-child circle rather than asking infants and toddlers to perform for a group.", "oneChild": "Treat the routine like a shared lap game or floor loop.", "sibling": "Let older siblings model softly and stay out of the baby’s space.", "mixedAge": "Anchor the whole family in one simple rhythm the youngest child can tolerate.", "highEnergyDay": "Use bigger movement only if it stays playful and connected.", "dysregulatedDay": "Shorten to one familiar sway or walk pattern and reduce words."}, "2-4": {"cue": "Use when cleanup, coming inside, or changing activities tends to create pushing back or wandering off.", "fiveTitle": "Stomp, Carry, Go", "fiveSteps": ["Say the ending phrase", "Do three stomps", "Carry one item", "Walk to the next place"], "fifteenTitle": "Goodbye Wiggle, Hello Circle", "fifteenFlow": ["Practice two transition scripts during play", "Pair each with one body move", "Use the exact same phrases later in the real day", "Celebrate the successful arrival, not perfect behavior"], "thirtyTitle": "Transition Story Path", "thirtyFlow": ["Create a small path between activities", "Add picture cues or objects to carry", "Use the same movement-language pair at each change", "End with a calm arrival routine"], "outdoorTitle": "Doorway Animal Steps", "outdoorIdea": "Choose one animal step for going out and one for coming in so the shift feels concrete and playful.", "script": "We’re all done. Stomp, carry, and come this way.", "homeNote": "Offer two options and let repetition carry the routine.", "coopNote": "Keep the rhythm visible and simple so children can join without pressure.", "oneChild": "Turn the routine into a follow-the-leader game.", "sibling": "Use one leader and one helper instead of asking everyone to match perfectly.", "mixedAge": "Give littles a simple version while older children add a challenge.", "highEnergyDay": "Start with a big body move before asking for slow or still.", "dysregulatedDay": "Use the shortest pattern they already know and keep language concrete."}, "5-7": {"cue": "Use between subjects, before co-op, after screens, or when the child gets stuck leaving one task for another.", "fiveTitle": "End-Then-Begin Reset", "fiveSteps": ["Name what is ending", "Do one movement cue together", "Carry or touch the next material", "Start the next thing within one minute"], "fifteenTitle": "Practice the Transition Script", "fifteenFlow": ["Teach two or three house scripts that match common moments", "Practice them when everyone is calm", "Use visual cue cards if helpful", "Return to the same script until it feels familiar"], "thirtyTitle": "Transition Tools Session", "thirtyFlow": ["Map the day’s common stuck points", "Assign one move and one phrase to each", "Rehearse them in playful ways", "Use the best ones in the real routine later that day"], "outdoorTitle": "Gate-to-Table Return", "outdoorIdea": "Use a consistent outdoor-to-indoor path and phrase with one breath, one march, and one carry.", "script": "This part is finished. One move, one carry, and we begin the next part.", "homeNote": "Use one clear visual or phrase so the child can begin the routine quickly.", "coopNote": "Model once, then let the group repeat the pattern together.", "oneChild": "A small solo path or card choice works well here.", "sibling": "Invite turn-taking instead of competition.", "mixedAge": "Keep the same rhythm for everyone and scale the challenge up or down.", "highEnergyDay": "Move big first, then choose one steadying move before returning.", "dysregulatedDay": "Stay with the most familiar reset and skip extra reflection."}, "8-10": {"cue": "Use when the child loses time or energy in the gap between activities.", "fiveTitle": "Bridge the Gap", "fiveSteps": ["State the next destination", "Do one quick body cue", "Move there immediately", "Start before drifting away"], "fifteenTitle": "Transition Strategy Builder", "fifteenFlow": ["Identify where time gets lost", "Try a few script-plus-move combinations", "Keep the ones that reduce friction", "Write them on a simple family card or schedule"], "thirtyTitle": "Real Day Transition Practice", "thirtyFlow": ["Use movement at three real transition points in the day", "Track which transitions improved", "Adjust the cues to be shorter or clearer", "Build a family rhythm from what actually works"], "outdoorTitle": "Outside-to-Inside Bridge", "outdoorIdea": "Use a short return walk with a posture reset and a clear arrival cue before re-entering work.", "script": "Bridge the gap on purpose so the next part starts cleaner.", "homeNote": "Name the goal first—wake, steady, calm, or reset—then match the movement.", "coopNote": "Give a short reason for the routine so it feels purposeful, not random.", "oneChild": "Solo loops and timed challenges work well without needing peers.", "sibling": "Use partner roles like leader, mirror, or trail guide.", "mixedAge": "Set one shared challenge with different levels of difficulty.", "highEnergyDay": "Begin with carrying, jumping, or brisk travel before smaller movements.", "dysregulatedDay": "Shrink the routine to one movement lane and one return phrase."}, "11-13": {"cue": "Use for co-op arrival, study changes, leaving devices, or coming back from intense activity.", "fiveTitle": "Reset and Enter", "fiveSteps": ["Name the next setting", "Use one physical cue like a shoulder reset or brisk walk", "Arrive with materials ready", "Begin without extra drift"], "fifteenTitle": "Transition without Drama", "fifteenFlow": ["Test a few low-key entry and exit routines", "Keep language practical and non-babyish", "Choose scripts that feel neutral enough to repeat", "Use them before real obligations"], "thirtyTitle": "Momentum Management Session", "thirtyFlow": ["Practice transition routines around a real school or co-op plan", "Link movement to setup and materials", "Reduce the size of the verbal reminder over time", "Leave the child with a routine that protects dignity"], "outdoorTitle": "Arrival Walk", "outdoorIdea": "Take a short walk or lap before entering co-op or study spaces to shed leftover energy.", "script": "Reset the body, gather the materials, and enter the next thing.", "homeNote": "Explain what the routine is for and invite the child to adjust it.", "coopNote": "Keep the tone practical and optional-looking so dignity stays intact.", "oneChild": "Self-timed loops or a checklist feel more respectful than games.", "sibling": "Use side-by-side routines instead of face-to-face performance when needed.", "mixedAge": "Let older learners model the structure while protecting their autonomy.", "highEnergyDay": "Use brisk, purposeful movement before any quieter mobility work.", "dysregulatedDay": "Remove extra choices and use the clearest known pattern."}, "14-18": {"cue": "Use before meetings, study blocks, work shifts, or leaving one mode for another.", "fiveTitle": "Shift Modes", "fiveSteps": ["Close the previous task on purpose", "Take a short movement bridge", "Open the next task or location", "Enter without lingering in the gap"], "fifteenTitle": "Transition Design Loop", "fifteenFlow": ["Notice where the day leaks time or energy", "Build compact movement cues for those points", "Use language that feels practical, not performative", "Keep only the routines that are repeatable"], "thirtyTitle": "Day-Flow Session", "thirtyFlow": ["Build movement bridges around the real schedule", "Pair each one with setup for the next block", "Evaluate whether the routine reduces friction or becomes another task", "Keep the smallest effective version"], "outdoorTitle": "Walk Between Modes", "outdoorIdea": "Use a brief outdoor lap between academic or work blocks to create a clean mental and physical shift.", "script": "Close one mode, move, and enter the next mode cleanly.", "homeNote": "Keep routines friction-light and easy to repeat without a long setup.", "coopNote": "Offer a practical frame: recovery, focus, or transition support.", "oneChild": "Private or self-directed routines often work best.", "sibling": "Use shared starts, then allow separate versions.", "mixedAge": "Invite leadership without requiring performance.", "highEnergyDay": "Let the teen discharge energy first, then choose a second move for steadiness.", "dysregulatedDay": "Return to the simplest known routine and lower the social load."}}}, {"slug": "five-minute-reset-cards", "title": "Five-Minute Reset Cards", "category": "Daily rhythm packs", "tagline": "A quick library of wake, steady, calm, and recover routines for real-life homeschool moments.", "summary": "An interactive card deck of tiny resets families can use before learning, after conflict, after screens, during co-op, or anytime a body needs a quick change without a full lesson.", "highlights": ["Card deck style", "Under five minutes", "State-based choices", "Great for print or mobile"], "filters": ["Daily rhythm packs", "Home", "Co-op", "Hard days", "Elementary", "Teens"], "bestMoments": ["between subjects", "after conflict", "after screens", "before co-op", "during slow starts"], "formula": ["Notice the state", "Pick one card", "Move briefly", "Return"], "relatedUnits": ["choose-your-tool", "bounce-back", "ready-to-learn-breaks", "slow-settle"], "relatedPages": ["home-use", "safety-boundaries"], "relatedTools": ["body-weather", "choose-reset"], "cards": [{"title": "Wake Card", "purpose": "Use when the body feels sluggish or heavy.", "steps": ["March or step quickly for one minute", "Add wall pushes or arm swings", "Stand still and notice the change", "Start the next task"], "bestFor": "Best for sleepy or stuck starts.", "note": ""}, {"title": "Steady Card", "purpose": "Use when energy is big but not upset.", "steps": ["Carry something light across the room", "Balance for a count of five", "Walk back slowly", "Begin"], "bestFor": "Best for pre-learning or transitions.", "note": ""}, {"title": "Calm Card", "purpose": "Use when the body feels buzzy or overstimulated.", "steps": ["Sway or stretch slowly", "Lengthen the exhale gently", "Touch a wall or floor", "Return to the task"], "bestFor": "Best for overfull moments.", "note": ""}, {"title": "Recover Card", "purpose": "Use after frustration or a hard interaction.", "steps": ["Step away safely", "Shake out arms and shoulders", "Walk a short loop", "Come back with one simple next step"], "bestFor": "Best for bounce-back moments.", "note": ""}, {"title": "Outdoor Card", "purpose": "Use when inside is not helping.", "steps": ["Go to the doorway or outside", "Walk one short loop", "Notice one thing in nature", "Return"], "bestFor": "Best for midday resets.", "note": ""}], "ages": {"0-2": {"cue": "Use as adult-led mini-rhythms when the child needs a short change in state.", "fiveTitle": "Tiny Reset Loop", "fiveSteps": ["Choose one familiar pattern like sway, bounce, or walk", "Repeat it for less than a minute", "Pause and notice the child’s body", "Either continue or transition onward"], "fifteenTitle": "Caregiver Card Practice", "fifteenFlow": ["Try a few tiny reset patterns across the day", "Notice which ones help this child wake, settle, or reconnect", "Keep only the simplest ones", "Use them consistently"], "thirtyTitle": "Mini-Rhythm Session", "thirtyFlow": ["Move through short everyday care moments using tiny reset loops", "Keep the pace flexible", "Treat the patterns as support, not performance", "End with connection rather than a formal close"], "outdoorTitle": "Doorway Reset", "outdoorIdea": "Step outside, sway or walk, and return as soon as the body softens or wakes.", "script": "We’re doing a tiny reset together.", "homeNote": "Keep the adult close and let the rhythm do most of the teaching.", "coopNote": "Use a caregiver-and-child circle rather than asking infants and toddlers to perform for a group.", "oneChild": "Treat the routine like a shared lap game or floor loop.", "sibling": "Let older siblings model softly and stay out of the baby’s space.", "mixedAge": "Anchor the whole family in one simple rhythm the youngest child can tolerate.", "highEnergyDay": "Use bigger movement only if it stays playful and connected.", "dysregulatedDay": "Shorten to one familiar sway or walk pattern and reduce words."}, "2-4": {"cue": "Use when the child needs a quick wake, steady, calm, or recover option.", "fiveTitle": "Pick-a-Picture Reset", "fiveSteps": ["Show two or three reset cards", "Let the child pick one", "Do it together", "Name the next thing right away"], "fifteenTitle": "Card Deck Introduction", "fifteenFlow": ["Introduce one or two cards at a time", "Practice them during calm moments", "Keep the names concrete and memorable", "Use the same cards later during real transitions"], "thirtyTitle": "Reset Game Session", "thirtyFlow": ["Move through a few reset cards in sequence", "Let the child choose favorites", "Use picture cues and repetition", "End with one real-life application"], "outdoorTitle": "Outside Choice Card", "outdoorIdea": "Take the card outside and do the same quick reset on the porch, path, or patch of grass.", "script": "Pick one card, do the move, and then we’ll begin again.", "homeNote": "Offer two options and let repetition carry the routine.", "coopNote": "Keep the rhythm visible and simple so children can join without pressure.", "oneChild": "Turn the routine into a follow-the-leader game.", "sibling": "Use one leader and one helper instead of asking everyone to match perfectly.", "mixedAge": "Give littles a simple version while older children add a challenge.", "highEnergyDay": "Start with a big body move before asking for slow or still.", "dysregulatedDay": "Use the shortest pattern they already know and keep language concrete."}, "5-7": {"cue": "Use when the child can notice a body clue but still needs a clear menu.", "fiveTitle": "Choose One Reset", "fiveSteps": ["Ask what the body needs", "Choose one card", "Do the short routine", "Say what comes next"], "fifteenTitle": "Build Your Reset Menu", "fifteenFlow": ["Teach the meaning of wake, steady, calm, and recover", "Match a movement to each", "Practice the whole deck", "Keep the best cards visible near the learning area"], "thirtyTitle": "Reset Menu Workshop", "thirtyFlow": ["Create simple illustrated cards", "Try them around real homeschool moments", "Keep the ones the child actually uses", "Build a small deck for the wall or binder"], "outdoorTitle": "Nature Card Break", "outdoorIdea": "Take one card outside and do the routine beside a tree, garden bed, or walkway.", "script": "What does your body need right now? Pick one card and let’s use it.", "homeNote": "Use one clear visual or phrase so the child can begin the routine quickly.", "coopNote": "Model once, then let the group repeat the pattern together.", "oneChild": "A small solo path or card choice works well here.", "sibling": "Invite turn-taking instead of competition.", "mixedAge": "Keep the same rhythm for everyone and scale the challenge up or down.", "highEnergyDay": "Move big first, then choose one steadying move before returning.", "dysregulatedDay": "Stay with the most familiar reset and skip extra reflection."}, "8-10": {"cue": "Use for quick self-matching of state and strategy.", "fiveTitle": "State-to-Tool Reset", "fiveSteps": ["Name the state quickly", "Choose the matching card", "Complete the reset without adding extra delay", "Return immediately"], "fifteenTitle": "Which Card Actually Helps?", "fifteenFlow": ["Try several reset cards under different conditions", "Notice which one changes focus, frustration, or overenergy most clearly", "Trim the deck so it stays usable", "Keep a school-day and hard-day set"], "thirtyTitle": "Personal Reset Deck Session", "thirtyFlow": ["Build a small deck from the larger set", "Test it around two or three real transitions", "Add one outdoor card and one recovery card", "Save the final deck where the child can grab it independently"], "outdoorTitle": "Outdoor Reset Deck", "outdoorIdea": "Keep one or two favorite cards for outside use so the child can reset without a full outing.", "script": "Match the card to the need, then come back to the day.", "homeNote": "Name the goal first—wake, steady, calm, or reset—then match the movement.", "coopNote": "Give a short reason for the routine so it feels purposeful, not random.", "oneChild": "Solo loops and timed challenges work well without needing peers.", "sibling": "Use partner roles like leader, mirror, or trail guide.", "mixedAge": "Set one shared challenge with different levels of difficulty.", "highEnergyDay": "Begin with carrying, jumping, or brisk travel before smaller movements.", "dysregulatedDay": "Shrink the routine to one movement lane and one return phrase."}, "11-13": {"cue": "Use when the learner wants a low-drama, quick strategy menu.", "fiveTitle": "Quick Match Reset", "fiveSteps": ["Name the goal in one word", "Use one short card", "Stop when the body shifts enough", "Move back into the task"], "fifteenTitle": "Respectful Reset Menu", "fifteenFlow": ["Develop short routines that do not feel childish", "Group them by need: focus, calm, release, recover", "Practice when calm so they are ready under stress", "Keep the menu small and realistic"], "thirtyTitle": "Personal Routine Builder", "thirtyFlow": ["Create a compact deck or note on the phone/notebook", "Test a few routines around real work and social transitions", "Edit for dignity and usefulness", "Keep the ones that are easiest to repeat"], "outdoorTitle": "Walk Card", "outdoorIdea": "Use one outdoor lap as a reset card when indoor tools feel too tight or social.", "script": "Pick the quickest useful reset and then move on.", "homeNote": "Explain what the routine is for and invite the child to adjust it.", "coopNote": "Keep the tone practical and optional-looking so dignity stays intact.", "oneChild": "Self-timed loops or a checklist feel more respectful than games.", "sibling": "Use side-by-side routines instead of face-to-face performance when needed.", "mixedAge": "Let older learners model the structure while protecting their autonomy.", "highEnergyDay": "Use brisk, purposeful movement before any quieter mobility work.", "dysregulatedDay": "Remove extra choices and use the clearest known pattern."}, "14-18": {"cue": "Use when time is tight and the teen needs a quick way to shift state without turning it into a project.", "fiveTitle": "Minimal Reset", "fiveSteps": ["Identify the need", "Do a two-to-four-minute reset", "Cut it off before it becomes avoidance", "Return to work or recovery"], "fifteenTitle": "Real-Life Reset Library", "fifteenFlow": ["Build a small menu of reliable resets", "Sort them by context: study, social, evening, recovery", "Keep only what is repeatable", "Use the deck as a low-friction support tool"], "thirtyTitle": "Personal System Session", "thirtyFlow": ["Build a private or digital reset deck", "Test it around real stress points", "Pair cards with task starting cues", "Refine to the smallest useful set"], "outdoorTitle": "Outside Micro-Reset", "outdoorIdea": "Use a quick step-out, walk, or light stretch outside as one of the main cards in the deck.", "script": "Choose the smallest useful reset and return.", "homeNote": "Keep routines friction-light and easy to repeat without a long setup.", "coopNote": "Offer a practical frame: recovery, focus, or transition support.", "oneChild": "Private or self-directed routines often work best.", "sibling": "Use shared starts, then allow separate versions.", "mixedAge": "Invite leadership without requiring performance.", "highEnergyDay": "Let the teen discharge energy first, then choose a second move for steadiness.", "dysregulatedDay": "Return to the simplest known routine and lower the social load."}}}, {"slug": "nature-reset-cards", "title": "Nature Reset Cards", "category": "Daily rhythm packs", "tagline": "Outdoor mini-routines that use air, weather, walking, carrying, and noticing to help bodies reset.", "summary": "A deck of short outdoor movement cards families can use in yards, porches, driveways, sidewalks, gardens, parks, or nature-based co-ops. The focus is not hiking performance; it is using outdoor movement to wake, steady, recover, and reconnect.", "highlights": ["Outdoor-ready", "Nature-rich", "Practical movement", "Short and repeatable"], "filters": ["Daily rhythm packs", "Outdoor", "Home", "Elementary", "Teens", "Hard days"], "bestMoments": ["midday", "after screens", "after conflict", "before returning to work", "stuck indoors"], "formula": ["Step outside", "Move with purpose", "Notice one thing", "Return differently"], "relatedUnits": ["nature-reset", "strong-and-steady", "bounce-back"], "relatedPages": ["home-use", "mixed-age-guide", "safety-boundaries"], "relatedTools": ["choose-reset", "body-weather"], "cards": [{"title": "Sky and Steps", "purpose": "Use a short look-up and walk to reset perspective and posture.", "steps": ["Step outside", "Look up at the sky or tree line", "Walk twenty to sixty steps", "Return"], "bestFor": "Best for screen-heavy or stuck moments.", "note": ""}, {"title": "Carry from the Garden", "purpose": "Use a practical carry to steady the body.", "steps": ["Pick up something safe and light", "Carry it to a destination", "Set it down carefully", "Walk back slower"], "bestFor": "Best for restless energy.", "note": ""}, {"title": "Path Balance", "purpose": "Use a line, curb, log, or imagined path for focus.", "steps": ["Choose a path", "Walk it slowly", "Turn around and repeat", "Return to the next task"], "bestFor": "Best for steadiness.", "note": ""}, {"title": "Weather Check Walk", "purpose": "Use the weather as a noticing prompt.", "steps": ["Step outside", "Notice wind, sun, air, or clouds", "Walk one short loop", "Name one thing that changed in your body"], "bestFor": "Best for calm and orienting.", "note": ""}, {"title": "Leaf or Stone Search", "purpose": "Use a tiny outdoor mission to re-enter curiosity.", "steps": ["Choose something to look for", "Walk and search briefly", "Hold or point to the found object", "Head back"], "bestFor": "Best for younger children or hard re-entry moments.", "note": ""}], "ages": {"0-2": {"cue": "Use outdoor air and simple movement as a co-regulating shift in state.", "fiveTitle": "Fresh Air Sway", "fiveSteps": ["Step onto the porch or by an open window", "Hold or sit close with the child", "Sway and notice light or leaves", "Return when the body softens or wakes"], "fifteenTitle": "Blanket, Crawl, and Notice", "fifteenFlow": ["Set up a safe outdoor or doorway blanket space", "Allow rolling, reaching, or crawling", "Name one or two sensory details softly", "Carry the child back in when ready"], "thirtyTitle": "Nature Rhythm Session", "thirtyFlow": ["Move between being held, floor time, and a short walk", "Keep the environment simple", "Use the same arrival and departure phrase", "Let outdoor time be regulating rather than stimulating chaos"], "outdoorTitle": "Porch Breath and Walk", "outdoorIdea": "Use the porch, step, or doorway as a repeatable outdoor reset spot.", "script": "Let’s feel the air and move together for a minute.", "homeNote": "Keep the adult close and let the rhythm do most of the teaching.", "coopNote": "Use a caregiver-and-child circle rather than asking infants and toddlers to perform for a group.", "oneChild": "Treat the routine like a shared lap game or floor loop.", "sibling": "Let older siblings model softly and stay out of the baby’s space.", "mixedAge": "Anchor the whole family in one simple rhythm the youngest child can tolerate.", "highEnergyDay": "Use bigger movement only if it stays playful and connected.", "dysregulatedDay": "Shorten to one familiar sway or walk pattern and reduce words."}, "2-4": {"cue": "Use when inside is amplifying big energy or stuck feelings.", "fiveTitle": "Find a Leaf, Walk Back", "fiveSteps": ["Step outside", "Find one leaf, rock, or flower to notice", "Walk a small loop", "Come back in with quiet feet"], "fifteenTitle": "Outdoor Reset Hunt", "fifteenFlow": ["Give one tiny mission like find something green or feel the wind", "Walk, crouch, balance, or carry as part of the hunt", "Keep the route short", "Return before the routine unravels"], "thirtyTitle": "Nature Move Adventure", "thirtyFlow": ["Create three outdoor stations", "Use walking, balancing, and carrying", "Pause for one short noticing moment at each stop", "End with a calm arrival inside"], "outdoorTitle": "Garden Path Reset", "outdoorIdea": "Use the same small path or yard loop often enough that it becomes a familiar reset.", "script": "Let’s go outside, move our bodies, and bring back quiet feet.", "homeNote": "Offer two options and let repetition carry the routine.", "coopNote": "Keep the rhythm visible and simple so children can join without pressure.", "oneChild": "Turn the routine into a follow-the-leader game.", "sibling": "Use one leader and one helper instead of asking everyone to match perfectly.", "mixedAge": "Give littles a simple version while older children add a challenge.", "highEnergyDay": "Start with a big body move before asking for slow or still.", "dysregulatedDay": "Use the shortest pattern they already know and keep language concrete."}, "5-7": {"cue": "Use after screens, before schoolwork, or after a hard moment indoors.", "fiveTitle": "Outdoor Quick Reset", "fiveSteps": ["Pick one nature card", "Take a short loop outside", "Complete the move", "Return and begin the next thing"], "fifteenTitle": "Nature Menu Practice", "fifteenFlow": ["Teach a few outdoor reset options", "Practice them on an easy day", "Talk about which one wakes, steadies, or calms the body", "Keep favorite cards near the door"], "thirtyTitle": "Nature Reset Session", "thirtyFlow": ["Use a small outdoor circuit with balance, carrying, and noticing", "Add one task like watering or collecting", "End with a return cue into indoor learning or rest", "Keep the tone calm rather than sporty"], "outdoorTitle": "Leaf Path Balance", "outdoorIdea": "Make or imagine a path using leaves, stones, or chalk and walk it with steady attention.", "script": "Pick an outside reset, do it, and bring the steadier body back inside.", "homeNote": "Use one clear visual or phrase so the child can begin the routine quickly.", "coopNote": "Model once, then let the group repeat the pattern together.", "oneChild": "A small solo path or card choice works well here.", "sibling": "Invite turn-taking instead of competition.", "mixedAge": "Keep the same rhythm for everyone and scale the challenge up or down.", "highEnergyDay": "Move big first, then choose one steadying move before returning.", "dysregulatedDay": "Stay with the most familiar reset and skip extra reflection."}, "8-10": {"cue": "Use when outdoor movement helps more than another indoor reminder.", "fiveTitle": "Outside and Back", "fiveSteps": ["Choose a quick outdoor card", "Do one brisk loop or balance task", "Notice the shift in your body", "Head back in on purpose"], "fifteenTitle": "Nature Strategy Set", "fifteenFlow": ["Compare a few different outdoor resets", "Notice which helps focus, frustration, or restlessness", "Build a personal outdoor menu", "Use it before real school blocks or after hard moments"], "thirtyTitle": "Outdoor Recovery Block", "thirtyFlow": ["Use a longer outside loop with practical movement", "Add balancing, carrying, or searching tasks", "Finish with a quieter re-entry routine", "Connect the outdoor reset to what comes next"], "outdoorTitle": "Trail-or-Yard Reset", "outdoorIdea": "Use whatever outside space is real: a trail, yard, sidewalk, porch, or driveway loop.", "script": "Let the outside space do some of the work, then come back ready.", "homeNote": "Name the goal first—wake, steady, calm, or reset—then match the movement.", "coopNote": "Give a short reason for the routine so it feels purposeful, not random.", "oneChild": "Solo loops and timed challenges work well without needing peers.", "sibling": "Use partner roles like leader, mirror, or trail guide.", "mixedAge": "Set one shared challenge with different levels of difficulty.", "highEnergyDay": "Begin with carrying, jumping, or brisk travel before smaller movements.", "dysregulatedDay": "Shrink the routine to one movement lane and one return phrase."}, "11-13": {"cue": "Use when social energy, indoor tension, or study fatigue calls for air and movement.", "fiveTitle": "Outdoor Reset Lap", "fiveSteps": ["Get outside quickly", "Walk or move with purpose", "Add one mobility or balance move", "Return before the break becomes drift"], "fifteenTitle": "Fresh-Air Recovery Loop", "fifteenFlow": ["Use a short walk with posture or shoulder resets", "Keep the tone practical", "Notice whether the body comes back more focused or less loaded", "Save the best loop as a default"], "thirtyTitle": "Nature and Recovery Session", "thirtyFlow": ["Take a slightly longer outdoor route", "Blend brisk movement, balancing, and quiet observation", "Link the end of the route to re-entry into work or family life", "Avoid turning it into endurance training"], "outdoorTitle": "Walk-It-Out Reset", "outdoorIdea": "Use a short route that is easy to repeat before or after demanding parts of the day.", "script": "Go outside, move enough to reset, then come back in cleaner.", "homeNote": "Explain what the routine is for and invite the child to adjust it.", "coopNote": "Keep the tone practical and optional-looking so dignity stays intact.", "oneChild": "Self-timed loops or a checklist feel more respectful than games.", "sibling": "Use side-by-side routines instead of face-to-face performance when needed.", "mixedAge": "Let older learners model the structure while protecting their autonomy.", "highEnergyDay": "Use brisk, purposeful movement before any quieter mobility work.", "dysregulatedDay": "Remove extra choices and use the clearest known pattern."}, "14-18": {"cue": "Use when the body needs recovery, light, air, or a mental shift.", "fiveTitle": "Step-Out Reset", "fiveSteps": ["Leave the room", "Get outside for a short walk or stand", "Use one grounding or mobility move", "Return with the next action chosen"], "fifteenTitle": "Outdoor Focus Loop", "fifteenFlow": ["Take a quick outdoor route", "Pair it with light mobility or carrying", "Return before the break turns into avoidance", "Use the same loop for repeatability"], "thirtyTitle": "Outdoor Recovery Session", "thirtyFlow": ["Use a longer but still manageable outside block", "Blend movement, noticing, and practical tasks", "Link the end of the routine to study, work, or evening downshift", "Track which environments help most"], "outdoorTitle": "Light, Air, Return", "outdoorIdea": "Treat outside time as a reset tool, not a grand outing requirement.", "script": "Step out, let the outside reset you a little, then come back in on purpose.", "homeNote": "Keep routines friction-light and easy to repeat without a long setup.", "coopNote": "Offer a practical frame: recovery, focus, or transition support.", "oneChild": "Private or self-directed routines often work best.", "sibling": "Use shared starts, then allow separate versions.", "mixedAge": "Invite leadership without requiring performance.", "highEnergyDay": "Let the teen discharge energy first, then choose a second move for steadiness.", "dysregulatedDay": "Return to the simplest known routine and lower the social load."}}}, {"slug": "high-energy-day-pack", "title": "High-Energy Day Plan", "category": "Daily rhythm packs", "tagline": "When the body needs big movement first, this pack helps families move large, then steady, then return.", "summary": "A website pack for high-energy days when asking for calm too soon only makes things worse. The routines here start with larger-muscle movement, then shift toward steadier body states so children can rejoin family life, learning, or group settings.", "highlights": ["Big movement first", "High-energy day adaptation", "Home and co-op versions", "Not school PE"], "filters": ["Daily rhythm packs", "Hard days", "Home", "Co-op", "Elementary", "Teens"], "bestMoments": ["wild mornings", "rainy indoor days", "before group settings", "after too much sitting", "siblings bouncing off the walls"], "formula": ["Move big", "Add a strong job", "Downshift one notch", "Return"], "relatedUnits": ["wake-reset", "big-feelings-safe-movement", "strong-and-steady", "smooth-transitions"], "relatedPages": ["home-use", "mixed-age-guide", "coop-classroom-guide"], "relatedTools": ["choose-reset"], "cards": [{"title": "Stomp and Carry", "purpose": "Release energy through feet and load.", "steps": ["Do ten stomps", "Carry something safely across the room", "Set it down with control", "Walk back slower"], "bestFor": "Best for big but not upset energy.", "note": ""}, {"title": "Jump, Push, Pause", "purpose": "Use a three-phase reset to move toward steadiness.", "steps": ["Do ten jumps or step-ups", "Add wall pushes", "Pause with still feet", "Begin"], "bestFor": "Best before returning to the table.", "note": ""}, {"title": "Hallway Travel Loop", "purpose": "Use space for repeated movement.", "steps": ["Pick a start and end point", "Travel fast between them a few times", "Finish with one slow return", "Switch tasks"], "bestFor": "Best indoors on bad-weather days.", "note": ""}, {"title": "Outside Big-Move Reset", "purpose": "Let outdoor space hold the intensity.", "steps": ["Go outside", "Run, march, or pull for a short burst", "Finish with slower walking", "Return"], "bestFor": "Best when inside is too tight.", "note": ""}, {"title": "Heavy Work Helper Job", "purpose": "Channel energy into something useful.", "steps": ["Choose a safe carrying, sweeping, or garden job", "Do it for two to five minutes", "Slow the body before stopping", "Move into the next task"], "bestFor": "Best for children who regulate through purpose.", "note": ""}], "ages": {"0-2": {"cue": "Use when the child is highly active and needs movement, not more stillness requests.", "fiveTitle": "Bounce, Walk, Settle", "fiveSteps": ["Bounce or sway with a bit more energy", "Walk a short loop", "Slow down gradually", "Settle into the next care rhythm"], "fifteenTitle": "Big Move Baby Loop", "fifteenFlow": ["Use crawling, cruising, or bouncing as the main work", "Move to a slower holding or floor pattern after the burst", "Repeat as needed", "Keep it connected and safe"], "thirtyTitle": "Move-Big-Then-Soft Session", "thirtyFlow": ["Let the child move actively in a safe space", "Alternate more active loops with calmer holding or floor pauses", "Use outside if possible", "End before the child is fully spent"], "outdoorTitle": "Fast Walk, Soft Return", "outdoorIdea": "Take a short outdoor walk with a livelier pace, then slow it down before coming in.", "script": "Your body needs movement first. We’ll move and then soften.", "homeNote": "Keep the adult close and let the rhythm do most of the teaching.", "coopNote": "Use a caregiver-and-child circle rather than asking infants and toddlers to perform for a group.", "oneChild": "Treat the routine like a shared lap game or floor loop.", "sibling": "Let older siblings model softly and stay out of the baby’s space.", "mixedAge": "Anchor the whole family in one simple rhythm the youngest child can tolerate.", "highEnergyDay": "Use bigger movement only if it stays playful and connected.", "dysregulatedDay": "Shorten to one familiar sway or walk pattern and reduce words."}, "2-4": {"cue": "Use when asking for calm is not working because the body is still too full of motion.", "fiveTitle": "Jump, Stomp, Soft Feet", "fiveSteps": ["Do ten jumps", "Add three stomps", "Reach tall and freeze", "Walk to the next place with soft feet"], "fifteenTitle": "Big-Move Parade", "fifteenFlow": ["Move through two or three bigger actions like jumping, crawling, and carrying", "End each round with a softer walking return", "Use clear stopping cues", "Shift into the next routine before energy spikes again"], "thirtyTitle": "Move-Big Morning", "thirtyFlow": ["Build a short circuit with strong actions and useful jobs", "Add an outside lap if possible", "Finish with a slower transition ritual", "Move directly into snack, stories, or learning"], "outdoorTitle": "Yard Jumps and Walk", "outdoorIdea": "Let big movement happen outside first, then walk calmly back in.", "script": "We need big moves first, then quieter feet.", "homeNote": "Offer two options and let repetition carry the routine.", "coopNote": "Keep the rhythm visible and simple so children can join without pressure.", "oneChild": "Turn the routine into a follow-the-leader game.", "sibling": "Use one leader and one helper instead of asking everyone to match perfectly.", "mixedAge": "Give littles a simple version while older children add a challenge.", "highEnergyDay": "Start with a big body move before asking for slow or still.", "dysregulatedDay": "Use the shortest pattern they already know and keep language concrete."}, "5-7": {"cue": "Use on rainy days, before co-op, or whenever the child is clearly too full of energy to settle yet.", "fiveTitle": "Big Moves First", "fiveSteps": ["Choose one big-move reset", "Do it strongly for one minute", "Add one steadying move", "Return to the task"], "fifteenTitle": "High-Energy Reset Circuit", "fifteenFlow": ["Teach three reliable big-body moves", "Practice moving from big to steady", "Use the circuit before a real learning block", "Talk about how the second move changes the body"], "thirtyTitle": "High-Energy Session", "thirtyFlow": ["Open with jumping, carrying, or travel", "Shift into balance, pushes, or slower movement", "Finish with an arrival routine at the learning space", "Keep the tone practical, not competitive"], "outdoorTitle": "Run, Carry, Return", "outdoorIdea": "Use a short outside run or brisk march, then carry one object back inside slowly.", "script": "Your body needs big movement first. Then we’ll steady and start.", "homeNote": "Use one clear visual or phrase so the child can begin the routine quickly.", "coopNote": "Model once, then let the group repeat the pattern together.", "oneChild": "A small solo path or card choice works well here.", "sibling": "Invite turn-taking instead of competition.", "mixedAge": "Keep the same rhythm for everyone and scale the challenge up or down.", "highEnergyDay": "Move big first, then choose one steadying move before returning.", "dysregulatedDay": "Stay with the most familiar reset and skip extra reflection."}, "8-10": {"cue": "Use when the child is restless, loud, and not yet upset but clearly not ready to sit.", "fiveTitle": "Release then Steady", "fiveSteps": ["Pick a strong move", "Work hard for 60 to 90 seconds", "Add one balancing or pushing move", "Return quickly"], "fifteenTitle": "High-Energy Strategy Practice", "fifteenFlow": ["Compare a few big-move options", "Notice which ones create better return-to-task energy", "Pair each with one steadying move", "Choose a default for high-energy days"], "thirtyTitle": "Strong Start Session", "thirtyFlow": ["Use purposeful big movement first", "Layer in control-based movement second", "Test the sequence before a real work block or group time", "Keep only the pieces that improve the day"], "outdoorTitle": "Big-Body Yard Loop", "outdoorIdea": "Use outdoor travel, carrying, or pulling when indoor space is too tight.", "script": "Discharge energy on purpose, then come back with more control.", "homeNote": "Name the goal first—wake, steady, calm, or reset—then match the movement.", "coopNote": "Give a short reason for the routine so it feels purposeful, not random.", "oneChild": "Solo loops and timed challenges work well without needing peers.", "sibling": "Use partner roles like leader, mirror, or trail guide.", "mixedAge": "Set one shared challenge with different levels of difficulty.", "highEnergyDay": "Begin with carrying, jumping, or brisk travel before smaller movements.", "dysregulatedDay": "Shrink the routine to one movement lane and one return phrase."}, "11-13": {"cue": "Use when the body needs a harder output before study, co-op, or family life can go smoothly.", "fiveTitle": "Harder First Reset", "fiveSteps": ["Move briskly or strongly for a minute", "Add one control move", "Drop intensity intentionally", "Return"], "fifteenTitle": "Purposeful Release Loop", "fifteenFlow": ["Use strength, travel, or carries to release energy", "Shift into mobility or steadier work", "Track whether the routine improves focus or social ease", "Trim it down to what actually helps"], "thirtyTitle": "High-Energy Management Session", "thirtyFlow": ["Use a more demanding first phase", "Move into a second, steadier phase", "Transition straight into real work or group arrival", "Keep language respectful and not childish"], "outdoorTitle": "Outdoor Release Route", "outdoorIdea": "Take a brisk route with one stronger movement interval before returning to the next obligation.", "script": "Get the bigger energy out first, then bring the level down on purpose.", "homeNote": "Explain what the routine is for and invite the child to adjust it.", "coopNote": "Keep the tone practical and optional-looking so dignity stays intact.", "oneChild": "Self-timed loops or a checklist feel more respectful than games.", "sibling": "Use side-by-side routines instead of face-to-face performance when needed.", "mixedAge": "Let older learners model the structure while protecting their autonomy.", "highEnergyDay": "Use brisk, purposeful movement before any quieter mobility work.", "dysregulatedDay": "Remove extra choices and use the clearest known pattern."}, "14-18": {"cue": "Use when pent-up energy is blocking focus or making the environment feel too tight.", "fiveTitle": "Discharge and Re-Enter", "fiveSteps": ["Choose a brief high-output move", "Pair it with one control move", "Stop before the routine becomes avoidance", "Re-enter the next task"], "fifteenTitle": "Big-Then-Steady Routine", "fifteenFlow": ["Use a short higher-output start", "Add mobility or posture work", "Link the end of the routine to the next real block", "Keep it repeatable on actual high-energy days"], "thirtyTitle": "High-Energy Reset Session", "thirtyFlow": ["Blend stronger movement, practical work, and a deliberate downshift", "Use outdoor space if available", "Return to study, work, or family roles while the body is still regulated", "Track the smallest effective dose"], "outdoorTitle": "Fast Loop, Slow Return", "outdoorIdea": "Use a brisk walk, jog, or stronger outside loop, then come back with a slower re-entry.", "script": "Discharge what needs discharging, then come back down enough to continue the day.", "homeNote": "Keep routines friction-light and easy to repeat without a long setup.", "coopNote": "Offer a practical frame: recovery, focus, or transition support.", "oneChild": "Private or self-directed routines often work best.", "sibling": "Use shared starts, then allow separate versions.", "mixedAge": "Invite leadership without requiring performance.", "highEnergyDay": "Let the teen discharge energy first, then choose a second move for steadiness.", "dysregulatedDay": "Return to the simplest known routine and lower the social load."}}}, {"slug": "hard-day-fallbacks", "title": "Hard-Day Fallbacks", "category": "Daily rhythm packs", "tagline": "The shortest familiar movement loops for days when everyone is stretched thin.", "summary": "A website pack for dysregulated, overloaded, or rough family days. These routines reduce words, reduce setup, and use the smallest known movement pattern that can help a child or teen come back to enough steadiness for the next tiny step.", "highlights": ["Hard-day mode", "Reduce words", "Smallest useful routine", "Not crisis care"], "filters": ["Daily rhythm packs", "Hard days", "Home", "Little ones", "Elementary", "Teens"], "bestMoments": ["after conflict", "overwhelm", "tears", "family overload", "after bad sleep"], "formula": ["Stay close", "Pick the smallest known loop", "Move a little", "Lower the demand"], "relatedUnits": ["slow-settle", "bounce-back", "body-signals", "big-feelings-safe-movement"], "relatedPages": ["safety-boundaries", "home-use", "mixed-age-guide"], "relatedTools": ["choose-reset", "body-weather"], "cards": [{"title": "One Known Move", "purpose": "Use the single most familiar pattern instead of a whole routine.", "steps": ["Choose the best-known move", "Repeat it quietly", "Stop when the body shifts a little", "Lower the next demand"], "bestFor": "Best for overloaded days.", "note": ""}, {"title": "Wall, Floor, or Door", "purpose": "Use contact with the environment as the routine.", "steps": ["Touch wall, floor, chair, or doorway", "Stay there briefly", "Add one breath or sway", "Move to the next tiny step"], "bestFor": "Best for when choices are too much.", "note": ""}, {"title": "Walk It One Loop", "purpose": "Use a short walk instead of words.", "steps": ["Step away safely", "Walk one loop", "Return or keep walking with support", "Choose one tiny next action"], "bestFor": "Best after conflict or tears.", "note": ""}, {"title": "Carry and Return", "purpose": "Use a simple carrying task to reset without discussion.", "steps": ["Pick one safe object", "Carry it to a clear destination", "Set it down slowly", "Stop"], "bestFor": "Best for restless frustration.", "note": ""}, {"title": "Sit Close and Sway", "purpose": "Use co-regulation first.", "steps": ["Sit near or hold if welcome", "Sway or rock gently", "Keep language minimal", "End with one simple next cue"], "bestFor": "Best for younger children or connection needs.", "note": ""}], "ages": {"0-2": {"cue": "Use on off days when the child is overloaded, overtired, or hard to settle into anything.", "fiveTitle": "Hold and Sway", "fiveSteps": ["Hold or stay close on the floor", "Sway in one familiar direction", "Use one repeated phrase", "Move into the next care need only when the body softens a little"], "fifteenTitle": "One-Rhythm Recovery", "fifteenFlow": ["Choose one familiar co-regulation rhythm", "Repeat it without adding novelty", "Lower stimulation around the child", "Aim for enough steadiness for the next care step, not a perfect calm"], "thirtyTitle": "Hard-Day Care Loop", "thirtyFlow": ["Keep the whole block simple", "Alternate short co-regulating holds, floor time, and walking", "Reduce transitions and extra stimulation", "Let the adult rhythm carry the session"], "outdoorTitle": "Quiet Porch Walk", "outdoorIdea": "If it helps, step outside for air and one slow walk, then come right back to the simplest next need.", "script": "I’m here. We’ll do the smallest helpful rhythm together.", "homeNote": "Keep the adult close and let the rhythm do most of the teaching.", "coopNote": "Use a caregiver-and-child circle rather than asking infants and toddlers to perform for a group.", "oneChild": "Treat the routine like a shared lap game or floor loop.", "sibling": "Let older siblings model softly and stay out of the baby’s space.", "mixedAge": "Anchor the whole family in one simple rhythm the youngest child can tolerate.", "highEnergyDay": "Use bigger movement only if it stays playful and connected.", "dysregulatedDay": "Shorten to one familiar sway or walk pattern and reduce words."}, "2-4": {"cue": "Use when the child is too overloaded for a menu or big lesson.", "fiveTitle": "One Move Only", "fiveSteps": ["Choose one familiar move", "Do it together", "Use one short phrase", "Move to one tiny next step"], "fifteenTitle": "Fewer Words, Familiar Rhythm", "fifteenFlow": ["Pick the child’s best-known reset", "Repeat it quietly", "Skip trying many options", "Lower the size of the next expectation"], "thirtyTitle": "Hard-Day Gentle Loop", "thirtyFlow": ["Move between one or two familiar rhythms", "Keep the environment simple", "Use outside only if it helps, not because it 'should'", "Close with snack, story, or rest rather than more demands"], "outdoorTitle": "Step Out, Step Back", "outdoorIdea": "Sometimes the best outdoor version is just air, one short walk, and returning to safety.", "script": "One move, then one next thing. That’s enough for now.", "homeNote": "Offer two options and let repetition carry the routine.", "coopNote": "Keep the rhythm visible and simple so children can join without pressure.", "oneChild": "Turn the routine into a follow-the-leader game.", "sibling": "Use one leader and one helper instead of asking everyone to match perfectly.", "mixedAge": "Give littles a simple version while older children add a challenge.", "highEnergyDay": "Start with a big body move before asking for slow or still.", "dysregulatedDay": "Use the shortest pattern they already know and keep language concrete."}, "5-7": {"cue": "Use when the child is dysregulated, tearful, angry, or too full for new strategies.", "fiveTitle": "Known Reset Only", "fiveSteps": ["Skip the big menu", "Use the most familiar reset", "Shorten it", "Reduce the next task to one tiny piece"], "fifteenTitle": "Hard-Day Return Practice", "fifteenFlow": ["Teach ahead of time which reset belongs to hard days", "Practice it when calm", "On a hard day, use it with fewer words and less reflection", "Return only to a smaller version of the plan"], "thirtyTitle": "Gentle Recovery Session", "thirtyFlow": ["Alternate the known reset with practical low-load tasks", "Add outdoor air only if it clearly helps", "Protect the day from too many transitions", "End with repair, rest, or quiet connection"], "outdoorTitle": "Walk and Lower the Load", "outdoorIdea": "Take a short walk if needed, then come back to a reduced version of the day.", "script": "This is a hard-body moment. We’ll do the reset we already know.", "homeNote": "Use one clear visual or phrase so the child can begin the routine quickly.", "coopNote": "Model once, then let the group repeat the pattern together.", "oneChild": "A small solo path or card choice works well here.", "sibling": "Invite turn-taking instead of competition.", "mixedAge": "Keep the same rhythm for everyone and scale the challenge up or down.", "highEnergyDay": "Move big first, then choose one steadying move before returning.", "dysregulatedDay": "Stay with the most familiar reset and skip extra reflection."}, "8-10": {"cue": "Use when the child can still move but cannot manage many choices or big explanations.", "fiveTitle": "Reduce and Reset", "fiveSteps": ["Name the state briefly", "Use one chosen routine", "Lower the next demand", "Return when possible"], "fifteenTitle": "Hard-Day Plan Builder", "fifteenFlow": ["Pre-build a hard-day routine on a calm day", "Keep it short and clear", "Use it without overtalking when needed", "Adjust the school plan afterward, not in the middle of the moment"], "thirtyTitle": "Recovery Block", "thirtyFlow": ["Use the pre-chosen routine, then a lighter schedule", "Choose simple work, outdoor air, or rest", "Avoid loading the child with too many verbal processing steps", "Aim for steadiness, not productivity heroics"], "outdoorTitle": "Short Outside Reset", "outdoorIdea": "Use a tiny outside loop to interrupt escalation, then return to the smallest next thing.", "script": "We’re lowering the load and using the reset that already works.", "homeNote": "Name the goal first—wake, steady, calm, or reset—then match the movement.", "coopNote": "Give a short reason for the routine so it feels purposeful, not random.", "oneChild": "Solo loops and timed challenges work well without needing peers.", "sibling": "Use partner roles like leader, mirror, or trail guide.", "mixedAge": "Set one shared challenge with different levels of difficulty.", "highEnergyDay": "Begin with carrying, jumping, or brisk travel before smaller movements.", "dysregulatedDay": "Shrink the routine to one movement lane and one return phrase."}, "11-13": {"cue": "Use when dignity matters and the learner is too stretched for a big intervention.", "fiveTitle": "Minimal Recovery Reset", "fiveSteps": ["Keep the language brief", "Use one known movement routine", "Lower the plan for the next hour", "Re-enter quietly"], "fifteenTitle": "Low-Drama Hard-Day Plan", "fifteenFlow": ["Design a hard-day routine ahead of time", "Make it short enough to accept even when upset", "Pair it with a reduced academic or social load", "Use the same language every time"], "thirtyTitle": "Hard-Day Recovery Block", "thirtyFlow": ["Move, then reduce demand", "Build in quiet outdoor air or practical jobs if helpful", "Protect dignity by keeping the tone matter-of-fact", "Save deeper reflection for later"], "outdoorTitle": "Space and Air Reset", "outdoorIdea": "A short walk or outside pause can help when inside conversation is too much.", "script": "Use the known reset, lower the load, and get through this block first.", "homeNote": "Explain what the routine is for and invite the child to adjust it.", "coopNote": "Keep the tone practical and optional-looking so dignity stays intact.", "oneChild": "Self-timed loops or a checklist feel more respectful than games.", "sibling": "Use side-by-side routines instead of face-to-face performance when needed.", "mixedAge": "Let older learners model the structure while protecting their autonomy.", "highEnergyDay": "Use brisk, purposeful movement before any quieter mobility work.", "dysregulatedDay": "Remove extra choices and use the clearest known pattern."}, "14-18": {"cue": "Use when the teen is overloaded and needs the smallest useful plan, not a long self-care checklist.", "fiveTitle": "Smallest Useful Reset", "fiveSteps": ["Choose the simplest known routine", "Do it briefly", "Cut the next task down to the essential version", "Continue from there"], "fifteenTitle": "Hard-Day Protocol", "fifteenFlow": ["Build a personal protocol before it is needed", "Keep it private or discreet if preferred", "Use movement, air, and reduced load as the main ingredients", "Avoid turning a hard day into an optimization project"], "thirtyTitle": "Recovery, Not Performance", "thirtyFlow": ["Use a short reset plus a lighter plan", "Add outdoor air, hydration, or practical tasks if useful", "Return only to the most necessary responsibilities first", "Rebuild the rest of the day later"], "outdoorTitle": "Outside Minimal Reset", "outdoorIdea": "A short step-out or walk may be enough; avoid making the reset too big to start.", "script": "Go to the smallest useful reset and lower the load from there.", "homeNote": "Keep routines friction-light and easy to repeat without a long setup.", "coopNote": "Offer a practical frame: recovery, focus, or transition support.", "oneChild": "Private or self-directed routines often work best.", "sibling": "Use shared starts, then allow separate versions.", "mixedAge": "Invite leadership without requiring performance.", "highEnergyDay": "Let the teen discharge energy first, then choose a second move for steadiness.", "dysregulatedDay": "Return to the simplest known routine and lower the social load."}}}], "starterPacks": [{"slug": "0-2-starter-pack", "ageId": "0-2", "title": "Ages 0–2 Caregiver Starter", "category": "Starter packs", "tagline": "A caregiver-led website pack for building body rhythm into ordinary care, play, and outdoor time.", "summary": "This starter pack helps families begin the track with infants and toddlers through co-regulation, floor movement, carrying, rocking, crawling spaces, and simple outdoor rhythms. The goal is not formal lessons; it is steady, repeatable body support woven into the day.", "highlights": ["Caregiver-led", "Micro-routines", "Floor and lap play", "Outdoor blanket and porch options"], "filters": ["Starter packs", "Little ones", "Home", "Hard days"], "whyThisWorks": "At this age, regulation lives in relationship, rhythm, and the sensory structure of the day. The most useful routines are short, repeated, and close to the caregiver.", "startAssets": [{"kind": "pack", "slug": "morning-wake-pack", "note": "Best first daily rhythm for starting the day"}, {"kind": "unit", "slug": "body-signals", "note": "Use this unit to learn what cues to watch for"}, {"kind": "pack", "slug": "hard-day-fallbacks", "note": "Keep one tiny fallback ready for overloaded days"}], "moments": [{"slug": "morning", "title": "Morning", "cue": "Use after waking or the first diapering/feeding loop of the day.", "starterTitle": "Rock, Sway, Ready", "starterSteps": ["Hold or stay close", "Sway or bounce in one familiar pattern", "Add one reach or floor stretch", "Move straight into feeding, dressing, or outside time"], "fallback": "If even that feels too big, just walk a short loop with one repeated phrase.", "outdoorOption": "Step to the porch, doorway, or patch of air for the same sway or walk.", "script": "We’re waking up together.", "packBridge": "morning-wake-pack", "unitBridge": "body-signals", "homeNote": null, "coopNote": null}, {"slug": "before-learning", "title": "Before Songs or Story", "cue": "Use before books, songs, or any short shared attention moment.", "starterTitle": "Move to Story", "starterSteps": ["Roll or crawl on the floor", "Pause with still hands", "Bring one book or object close", "Begin the story or song"], "fallback": "Skip the story and do one lap rhythm first if the body is not ready.", "outdoorOption": "Use a blanket or mat outside for the same move-to-story sequence.", "script": "Move a little, then we’ll cuddle in.", "packBridge": "before-learning-pack", "unitBridge": "move-together", "homeNote": null, "coopNote": null}, {"slug": "transitions", "title": "Transitions", "cue": "Use between care routines, floor play, meals, and leaving the house.", "starterTitle": "Carry and Arrive", "starterSteps": ["Use the same short transition phrase", "Pick up or hold close", "Walk to the new place", "Start the next routine right away"], "fallback": "Reduce the transition to one simple walk and one phrase.", "outdoorOption": "Use the doorway itself as the transition cue.", "script": "All done here. We go together now.", "packBridge": "transition-scripts-pack", "unitBridge": "smooth-transitions", "homeNote": null, "coopNote": null}, {"slug": "hard-moment", "title": "Hard Moment", "cue": "Use when the child is overloaded, crying, or difficult to settle.", "starterTitle": "Hold and Sway", "starterSteps": ["Stay close", "Repeat one familiar rhythm", "Lower the stimulation around you", "Move only to the next care need"], "fallback": "Sit on the floor together and do the smallest known sway or hum.", "outdoorOption": "If outside helps, take one quiet porch walk and come right back.", "script": "I’m here. We’ll do the same small rhythm.", "packBridge": "hard-day-fallbacks", "unitBridge": "slow-settle", "homeNote": null, "coopNote": null}, {"slug": "outdoor", "title": "Outdoor", "cue": "Use when you want a nature-friendly version of the track.", "starterTitle": "Porch Air Loop", "starterSteps": ["Step outside", "Notice light, leaves, or air", "Walk or sway briefly", "Return before it becomes too much"], "fallback": "Open a window and do the same routine near it if going out is not workable.", "outdoorOption": "This moment is already outdoors.", "script": "Feel the air. We can move and notice together.", "packBridge": "nature-reset-cards", "unitBridge": "nature-reset", "homeNote": null, "coopNote": null}, {"slug": "evening", "title": "Evening", "cue": "Use to soften the body before bedtime or final feeding routines.", "starterTitle": "Slow Rock and Floor Reach", "starterSteps": ["Lower lights and sound", "Rock or sway more slowly", "Add one gentle reach or floor roll", "Move into bedtime care"], "fallback": "Use only the rocking pattern and skip the added move.", "outdoorOption": "A slow outside minute at sunset can help if it soothes rather than wakes the child.", "script": "We’re getting soft and slow now.", "packBridge": "hard-day-fallbacks", "unitBridge": "evening-ease", "homeNote": null, "coopNote": null}], "relatedDailyPacks": ["morning-wake-pack", "hard-day-fallbacks", "nature-reset-cards"], "relatedUnits": ["body-signals", "slow-settle", "move-together"], "relatedPages": ["home-use", "safety-boundaries"], "relatedTools": ["body-weather", "choose-reset"], "modes": {"low-prep": "Choose one familiar rhythm and use it in the same way every day.", "one-child": "Treat each routine like a connected caregiving loop, not a lesson block.", "sibling": "Give older siblings a quiet helper job rather than asking them to entertain the baby.", "mixed-age": "Keep the baby’s nervous system as the pacing guide and let older children layer around it.", "high-energy-day": "Use more floor time, crawling space, or bouncing before trying to settle.", "dysregulated-day": "Shorten to one known rhythm and lower every other expectation around it."}}, {"slug": "2-4-starter-pack", "ageId": "2-4", "title": "Ages 2–4 Picture Routine Starter", "category": "Starter packs", "tagline": "A playful starter pack built around imitation, simple choices, and picture-supported body routines.", "summary": "This pack helps toddlers and preschoolers begin with animal movement, stop-go games, carrying jobs, visual cues, and repeatable transition phrases. It is designed for short loops that can live inside ordinary home life.", "highlights": ["Picture-supported", "Animal play", "Short routines", "Great for mixed-age siblings"], "filters": ["Starter packs", "Little ones", "Home", "Co-op", "Hard days"], "whyThisWorks": "Ages 2–4 learn best through imitation, repetition, and concrete cues. The most useful routines feel like play, not explanation-heavy self-regulation lessons.", "startAssets": [{"kind": "pack", "slug": "morning-wake-pack", "note": "Use this to build a repeatable start-of-day loop"}, {"kind": "pack", "slug": "transition-scripts-pack", "note": "Great for cleanup, leaving, and coming back inside"}, {"kind": "unit", "slug": "wake-reset", "note": "The clearest first unit for big body movement"}], "moments": [{"slug": "morning", "title": "Morning", "cue": "Use to shift from sleepy resistance into an easier start.", "starterTitle": "Bunny Hop, Tree Reach", "starterSteps": ["Hop a few times", "Reach tall like a tree", "Carry one morning item", "Walk to breakfast or the next step"], "fallback": "Use only the hop-and-freeze pattern if the full routine is too much.", "outdoorOption": "Take the hops to the porch or path and come back in with quiet feet.", "script": "Hop, reach, and come with me.", "packBridge": "morning-wake-pack", "unitBridge": "wake-reset", "homeNote": null, "coopNote": null}, {"slug": "before-learning", "title": "Before Learning", "cue": "Use before story, art, puzzles, or early homeschool time.", "starterTitle": "Ready Feet, Ready Hands", "starterSteps": ["March to a spot", "Do three wall pushes", "Touch opposite knee", "Sit or stand ready"], "fallback": "Use only the march-to-spot and begin the activity sooner.", "outdoorOption": "Walk a tiny outside path, then come in and start.", "script": "Wake your feet, wake your hands, and bring your body here.", "packBridge": "before-learning-pack", "unitBridge": "smooth-transitions", "homeNote": null, "coopNote": null}, {"slug": "transitions", "title": "Transitions", "cue": "Use between activities, cleanup, or leaving the house.", "starterTitle": "Stomp, Carry, Go", "starterSteps": ["Say the ending phrase", "Do three stomps", "Carry one object", "Walk to the next place"], "fallback": "If the child is too upset for stomps, carry one object together instead.", "outdoorOption": "Use the doorway as the transition point and repeat the same script each time.", "script": "All done here. Stomp, carry, and come this way.", "packBridge": "transition-scripts-pack", "unitBridge": "smooth-transitions", "homeNote": null, "coopNote": null}, {"slug": "hard-moment", "title": "Hard Moment", "cue": "Use when the body is too full for more language.", "starterTitle": "One Picture, One Move", "starterSteps": ["Point to one picture card", "Do the move together", "Lower the next demand", "Stay close"], "fallback": "Skip the card choice and use the child’s best-known move right away.", "outdoorOption": "A short outside step-out can help if the room feels too full.", "script": "One move, then one next thing.", "packBridge": "hard-day-fallbacks", "unitBridge": "slow-settle", "homeNote": null, "coopNote": null}, {"slug": "outdoor", "title": "Outdoor", "cue": "Use for reset time that feels like outdoor play, not an outing.", "starterTitle": "Find, Carry, Return", "starterSteps": ["Go outside", "Find one leaf, stone, or flower to notice", "Carry something back or along the path", "Return"], "fallback": "Walk one small loop and skip the search if the child is too revved up.", "outdoorOption": "This moment is already outdoors.", "script": "Let’s find one thing outside and bring back quiet feet.", "packBridge": "nature-reset-cards", "unitBridge": "nature-reset", "homeNote": null, "coopNote": null}, {"slug": "evening", "title": "Evening", "cue": "Use to soften from play into bedtime rhythms.", "starterTitle": "Turtle Slow", "starterSteps": ["Move slowly like a turtle", "Stretch arms long", "Sway or rock", "Begin bath, books, or bed"], "fallback": "Use just the turtle walk to the bathroom or bedroom.", "outdoorOption": "A tiny sunset look or porch pause can help some children settle.", "script": "Slow body now. Turtle slow.", "packBridge": "hard-day-fallbacks", "unitBridge": "evening-ease", "homeNote": null, "coopNote": null}], "relatedDailyPacks": ["morning-wake-pack", "transition-scripts-pack", "hard-day-fallbacks"], "relatedUnits": ["wake-reset", "smooth-transitions", "slow-settle"], "relatedPages": ["home-use", "safety-boundaries"], "relatedTools": ["body-weather", "choose-reset"], "modes": {"low-prep": "Use one picture, one script, and one repeated route through the room.", "one-child": "Follow-the-leader works better than direct correction.", "sibling": "Let one child be the leader while the other copies; switch roles later.", "mixed-age": "Keep the preschool move playful while older children add a stronger version.", "high-energy-day": "Use jumping, carrying, or animal travel before any calm cue.", "dysregulated-day": "Use the child’s most familiar picture and move without offering a big menu."}}, {"slug": "5-7-starter-pack", "ageId": "5-7", "title": "Ages 5–7 Starter Pack", "category": "Starter packs", "tagline": "A warm starter pack for first self-choice, body cues, and simple movement menus.", "summary": "This pack helps early elementary children learn the core rhythm of the track: notice a body clue, choose one simple movement, and return to the next task. It fits especially well with homeschool transitions and short daily routines.", "highlights": ["First self-choice", "Picture menu friendly", "Homeschool rhythm support", "Indoor or outdoor"], "filters": ["Starter packs", "Elementary", "Home", "Co-op", "Hard days"], "whyThisWorks": "This age can begin noticing body clues and using simple menus, but still benefits from strong routines, visuals, and adult coaching. The best routines are brief and repeatable enough to become habits.", "startAssets": [{"kind": "unit", "slug": "body-signals", "note": "Start here to teach body clues in child-friendly language"}, {"kind": "pack", "slug": "before-learning-pack", "note": "Best day-to-day bridge into homeschool work"}, {"kind": "pack", "slug": "five-minute-reset-cards", "note": "Turns the track into something children can choose"}], "moments": [{"slug": "morning", "title": "Morning", "cue": "Use to wake the body and reduce slow or scattered starts.", "starterTitle": "Wake-Up Path", "starterSteps": ["Check: sleepy, stiff, or ready?", "March or walk a short path", "Do wall pushes", "Walk to the first task"], "fallback": "If the day is tight, do only the wall pushes and move on.", "outdoorOption": "Take the path outside and return with one found object or noticing prompt.", "script": "Let’s wake your body and then begin.", "packBridge": "morning-wake-pack", "unitBridge": "body-signals", "homeNote": null, "coopNote": null}, {"slug": "before-learning", "title": "Before Learning", "cue": "Use before reading, math, handwriting, or table work.", "starterTitle": "Ready-for-Learning Reset", "starterSteps": ["Choose wake, steady, or calm", "Do one matching reset", "Set materials in order", "Begin the tiniest first step"], "fallback": "Skip the menu and use the known best reset before learning.", "outdoorOption": "Walk a short outdoor loop first if that helps attention.", "script": "What does your body need before we start?", "packBridge": "before-learning-pack", "unitBridge": "ready-to-learn-breaks", "homeNote": null, "coopNote": null}, {"slug": "transitions", "title": "Transitions", "cue": "Use between subjects, before co-op, or after outdoor play.", "starterTitle": "End-Then-Begin", "starterSteps": ["Name what is finished", "Do one movement cue", "Carry the next material", "Start"], "fallback": "Use the same one-line script every time for the hardest transition.", "outdoorOption": "Use the gate, door, or porch step as the body cue spot.", "script": "This part is finished. One move, then we begin the next part.", "packBridge": "transition-scripts-pack", "unitBridge": "smooth-transitions", "homeNote": null, "coopNote": null}, {"slug": "hard-moment", "title": "Hard Moment", "cue": "Use after tears, frustration, or sibling conflict.", "starterTitle": "Known Reset and Return", "starterSteps": ["Step aside safely", "Use one familiar reset", "Choose one tiny next step", "Return when possible"], "fallback": "Lower the work plan and keep only the most necessary piece.", "outdoorOption": "Take a short walk outside if the room feels too charged.", "script": "This is a hard-body moment. We’ll use the reset we know.", "packBridge": "hard-day-fallbacks", "unitBridge": "bounce-back", "homeNote": null, "coopNote": null}, {"slug": "outdoor", "title": "Outdoor", "cue": "Use for midday resets or when learning readiness is fading.", "starterTitle": "Leaf Path Reset", "starterSteps": ["Go outside", "Walk a balance or noticing path", "Carry or collect one item", "Return"], "fallback": "If energy is too big, switch to a brisk walk plus one carry job.", "outdoorOption": "This moment is already outdoors.", "script": "Pick one outdoor reset and bring the steadier body back in.", "packBridge": "nature-reset-cards", "unitBridge": "nature-reset", "homeNote": null, "coopNote": null}, {"slug": "evening", "title": "Evening", "cue": "Use to downshift into family quiet time or bedtime.", "starterTitle": "Slow Stretch and Settle", "starterSteps": ["Reach long", "Touch floor or knees", "Sway or stretch slowly", "Move into books or bed"], "fallback": "Do one slow sway and shorten the bedtime plan.", "outdoorOption": "Use a tiny sunset porch pause if it helps rather than excites.", "script": "We’re getting softer now.", "packBridge": "hard-day-fallbacks", "unitBridge": "evening-ease", "homeNote": null, "coopNote": null}], "relatedDailyPacks": ["before-learning-pack", "five-minute-reset-cards", "nature-reset-cards"], "relatedUnits": ["body-signals", "ready-to-learn-breaks", "nature-reset"], "relatedPages": ["home-use", "safety-boundaries"], "relatedTools": ["body-weather", "choose-reset"], "modes": {"low-prep": "Keep one cue card near the learning area and use the same reset for the same moment every day.", "one-child": "Let the child choose from two visible cards rather than an open-ended question.", "sibling": "Use turn-taking: one child chooses the reset, both do it, then switch later.", "mixed-age": "Use one shared moment but let the younger child use pictures while older children name the goal.", "high-energy-day": "Start with jumping, carrying, or marching before choosing the steadier move.", "dysregulated-day": "Shrink to the most familiar reset and reduce school expectations after it."}}, {"slug": "8-10-starter-pack", "ageId": "8-10", "title": "Ages 8–10 Starter Pack", "category": "Starter packs", "tagline": "A strategy-building starter pack for matching movement to focus, frustration, transitions, and confidence.", "summary": "This pack helps upper elementary learners move beyond adult-led prompts and begin using a short menu of regulation tools around schoolwork, chores, co-op, and social moments.", "highlights": ["Goal-based choices", "Independent use growing", "Great for between subjects", "Outdoor options"], "filters": ["Starter packs", "Elementary", "Home", "Co-op", "Outdoor", "Hard days"], "whyThisWorks": "This age can usually identify a simple goal—wake up, steady, calm down, recover—and begin matching a tool to it. The strongest routines are practical enough to use during real school days.", "startAssets": [{"kind": "pack", "slug": "five-minute-reset-cards", "note": "Best quick menu for growing independence"}, {"kind": "unit", "slug": "choose-your-tool", "note": "The clearest unit for matching need and strategy"}, {"kind": "pack", "slug": "nature-reset-cards", "note": "Outdoor resets work especially well at this age"}], "moments": [{"slug": "morning", "title": "Morning", "cue": "Use to shift from groggy or scattered into ready mode.", "starterTitle": "Ready Body Loop", "starterSteps": ["Rate your energy quickly", "Walk or march fast", "Do cross-body taps or wall pushes", "Head into the day"], "fallback": "Use just one lap and one push sequence if time is tight.", "outdoorOption": "Take the loop outside and come back with a clear start cue.", "script": "What kind of start does your body need today?", "packBridge": "morning-wake-pack", "unitBridge": "choose-your-tool", "homeNote": null, "coopNote": null}, {"slug": "before-learning", "title": "Before Learning", "cue": "Use before school blocks, reading, writing, or math.", "starterTitle": "Focus Loop", "starterSteps": ["Choose wake, steady, or calm", "Do the matching loop", "Set materials", "Begin immediately"], "fallback": "Default to the most reliable pre-learning reset instead of debating options.", "outdoorOption": "Take a brisk yard or hallway lap before the focus loop if needed.", "script": "Match the move to the task, then begin before momentum slips.", "packBridge": "before-learning-pack", "unitBridge": "ready-to-learn-breaks", "homeNote": null, "coopNote": null}, {"slug": "transitions", "title": "Transitions", "cue": "Use when time gets lost between activities.", "starterTitle": "Bridge the Gap", "starterSteps": ["Name the next destination", "Use one movement bridge", "Move there right away", "Start"], "fallback": "Use the same bridge for the same transition every day for a week.", "outdoorOption": "An outside-to-inside bridge can work well here.", "script": "Bridge the gap on purpose.", "packBridge": "transition-scripts-pack", "unitBridge": "smooth-transitions", "homeNote": null, "coopNote": null}, {"slug": "hard-moment", "title": "Hard Moment", "cue": "Use after frustration, conflict, or a rough block of school.", "starterTitle": "Recover Card", "starterSteps": ["Choose the recovery card", "Walk or shake out safely", "Return to one tiny step", "Leave bigger reflection for later"], "fallback": "Lower the work plan and use the known recovery card only.", "outdoorOption": "Take one outside loop if the room is too charged.", "script": "Use the recover card first. The rest can wait.", "packBridge": "hard-day-fallbacks", "unitBridge": "bounce-back", "homeNote": null, "coopNote": null}, {"slug": "outdoor", "title": "Outdoor", "cue": "Use for midmorning or midday resets that improve the rest of the day.", "starterTitle": "Outside and Back", "starterSteps": ["Pick one outdoor card", "Move with purpose", "Notice one thing", "Return and begin"], "fallback": "Make it one simple loop if the child is tempted to drift.", "outdoorOption": "This moment is already outdoors.", "script": "Do the outside reset and come back differently.", "packBridge": "nature-reset-cards", "unitBridge": "nature-reset", "homeNote": null, "coopNote": null}, {"slug": "evening", "title": "Evening", "cue": "Use to shift from busy body to family quiet or bedtime.", "starterTitle": "Slow Circuit Close", "starterSteps": ["Stretch or sway", "Balance or walk slowly", "Lower lights and noise", "Move into evening routines"], "fallback": "Use one stretch and a quieter room instead of a whole sequence.", "outdoorOption": "A tiny dusk walk can help if it softens rather than reactivates.", "script": "We’re bringing the energy down for the night.", "packBridge": "hard-day-fallbacks", "unitBridge": "evening-ease", "homeNote": null, "coopNote": null}], "relatedDailyPacks": ["five-minute-reset-cards", "nature-reset-cards", "before-learning-pack"], "relatedUnits": ["choose-your-tool", "ready-to-learn-breaks", "bounce-back"], "relatedPages": ["home-use", "safety-boundaries"], "relatedTools": ["body-weather", "choose-reset"], "modes": {"low-prep": "Post a three-choice menu: wake, steady, calm.", "one-child": "Use a self-check card and a timer instead of long discussion.", "sibling": "Partner roles like leader or mirror work better than sibling comparison.", "mixed-age": "Keep the same routine skeleton while varying speed, load, or language.", "high-energy-day": "Begin with carrying, jumping, or fast travel before any smaller movement.", "dysregulated-day": "Use one pre-chosen recovery routine and lower the work plan right after."}}, {"slug": "11-13-starter-pack", "ageId": "11-13", "title": "Ages 11–13 Starter Pack", "category": "Starter packs", "tagline": "A dignity-first starter pack for study blocks, co-op transitions, frustration recovery, and self-chosen routines.", "summary": "This pack helps middle years learners use movement in a way that feels respectful and practical. The routines are less playful, more purposeful, and designed to support autonomy, body changes, and real daily demands.", "highlights": ["Dignity-first", "Practical language", "Good for co-op", "Growing autonomy"], "filters": ["Starter packs", "Teens", "Home", "Co-op", "Outdoor", "Hard days"], "whyThisWorks": "Ages 11–13 often need body-based support without babyish framing. This pack gives them practical routines for releasing tension, starting work, shifting settings, and recovering from rough moments while protecting autonomy.", "startAssets": [{"kind": "unit", "slug": "choose-your-tool", "note": "Best first unit for self-matching routines"}, {"kind": "pack", "slug": "before-learning-pack", "note": "Use this around study blocks and co-op prep"}, {"kind": "pack", "slug": "hard-day-fallbacks", "note": "Essential for overloaded days"}], "moments": [{"slug": "morning", "title": "Morning", "cue": "Use for a low-drama body start before study or leaving the house.", "starterTitle": "Morning Mobility Reset", "starterSteps": ["Walk briskly for a minute", "Loosen tight shoulders, hips, or back", "Set up the first task", "Begin"], "fallback": "Use one mobility sequence only if the morning is short.", "outdoorOption": "Take the walk outside and return straight into the day.", "script": "Wake the body on purpose, then move into the day.", "packBridge": "morning-wake-pack", "unitBridge": "strong-and-steady", "homeNote": null, "coopNote": null}, {"slug": "before-learning", "title": "Before Learning", "cue": "Use before longer seated work, writing, or co-op classes.", "starterTitle": "Study Block Reset", "starterSteps": ["Step away from the work spot", "Use a brief movement loop", "Return with materials ready", "Start"], "fallback": "Use the pre-chosen default routine instead of negotiating what to do.", "outdoorOption": "An outdoor lap works well before re-entering focused work.", "script": "Use a short reset that helps you start, not a long delay routine.", "packBridge": "before-learning-pack", "unitBridge": "ready-to-learn-breaks", "homeNote": null, "coopNote": null}, {"slug": "transitions", "title": "Transitions", "cue": "Use for co-op arrival, subject changes, and device-to-work shifts.", "starterTitle": "Reset and Enter", "starterSteps": ["Close the previous block", "Use one physical cue", "Gather materials", "Enter the next block"], "fallback": "Shrink the verbal prompt and keep the same entry routine for a while.", "outdoorOption": "Use a walk to the doorway, classroom, or table as the bridge.", "script": "Reset the body, gather what you need, and enter.", "packBridge": "transition-scripts-pack", "unitBridge": "smooth-transitions", "homeNote": null, "coopNote": null}, {"slug": "hard-moment", "title": "Hard Moment", "cue": "Use after frustration, social stress, or shutdown-ish school moments.", "starterTitle": "Minimal Recovery Reset", "starterSteps": ["Step away briefly", "Use one known movement routine", "Lower the next demand", "Return quietly"], "fallback": "Use the hard-day protocol and postpone deeper reflection.", "outdoorOption": "Use a short outside lap when indoor tension is too high.", "script": "Use the known reset first; we can sort the rest later.", "packBridge": "hard-day-fallbacks", "unitBridge": "bounce-back", "homeNote": null, "coopNote": null}, {"slug": "outdoor", "title": "Outdoor", "cue": "Use for recovery, social decompression, or study fatigue.", "starterTitle": "Walk-It-Out Reset", "starterSteps": ["Go outside", "Walk with purpose", "Add one mobility or balance move", "Return before drifting"], "fallback": "If energy is very high, start with a faster first lap.", "outdoorOption": "This moment is already outdoors.", "script": "Go outside, move enough to reset, and come back cleaner.", "packBridge": "nature-reset-cards", "unitBridge": "nature-reset", "homeNote": null, "coopNote": null}, {"slug": "evening", "title": "Evening", "cue": "Use to release the day and reduce late-evening body tension.", "starterTitle": "Evening Unwind Loop", "starterSteps": ["Stretch or mobilize tight areas", "Walk slowly or breathe with movement", "Lower stimulation", "Move into the rest of the evening"], "fallback": "Choose just one stretch and one slower walk to keep it realistic.", "outdoorOption": "A quiet outside minute can help some learners downshift.", "script": "We’re letting the day go a little now.", "packBridge": "hard-day-fallbacks", "unitBridge": "evening-ease", "homeNote": null, "coopNote": null}], "relatedDailyPacks": ["before-learning-pack", "hard-day-fallbacks", "nature-reset-cards"], "relatedUnits": ["choose-your-tool", "bounce-back", "strong-and-steady"], "relatedPages": ["home-use", "safety-boundaries"], "relatedTools": ["body-weather", "choose-reset"], "modes": {"low-prep": "Create one go-to routine for study start, one for hard days, and stop there.", "one-child": "Checklist language often works better than enthusiastic prompting.", "sibling": "Use side-by-side routines so no one feels watched.", "mixed-age": "Invite leadership but allow opting out of the teaching role.", "high-energy-day": "Begin with brisk travel or stronger effort before quieter mobility.", "dysregulated-day": "Go to the smallest known routine and reduce the workload for the next block."}}, {"slug": "14-18-starter-pack", "ageId": "14-18", "title": "Ages 14–18 Starter Pack", "category": "Starter packs", "tagline": "A self-led starter pack for study on-ramps, outdoor recovery, evening downshift, and real-life habit building.", "summary": "This pack helps teens and young adults use compact movement routines to support focus, emotional steadiness, recovery, and evening regulation without turning the track into a big extra task.", "highlights": ["Self-led", "Habit-friendly", "Study support", "Respectful tone"], "filters": ["Starter packs", "Teens", "Home", "Co-op", "Outdoor", "Hard days"], "whyThisWorks": "Older teens benefit from routines that are private enough to own, short enough to repeat, and practical enough to pair with study, work, co-op, social life, and evening wind-down.", "startAssets": [{"kind": "unit", "slug": "choose-your-tool", "note": "Best entry point for building a personal reset menu"}, {"kind": "pack", "slug": "five-minute-reset-cards", "note": "Easy way to start with very short routines"}, {"kind": "pack", "slug": "nature-reset-cards", "note": "Outdoor recovery works especially well here"}], "moments": [{"slug": "morning", "title": "Morning", "cue": "Use as a friction-light start before study, work, or leaving the house.", "starterTitle": "Low-Friction Start", "starterSteps": ["Stand up and get vertical", "Move briskly for a few minutes", "Open the first task or gather what you need", "Begin"], "fallback": "Use only the smallest possible routine if the alternative is doing nothing.", "outdoorOption": "Get outside for light and a short walk if available.", "script": "Keep it simple: stand up, move, begin.", "packBridge": "morning-wake-pack", "unitBridge": "choose-your-tool", "homeNote": null, "coopNote": null}, {"slug": "before-learning", "title": "Before Learning", "cue": "Use before studying, online school, writing, or demanding mental work.", "starterTitle": "Start-Work Reset", "starterSteps": ["Step away from the desk", "Use one short movement loop", "Return with the first action chosen", "Start"], "fallback": "Treat the reset as part of task entry, not a separate wellness project.", "outdoorOption": "A brief outdoor lap can work well before re-entering focused work.", "script": "Use enough movement to enter the work—no more, no less.", "packBridge": "before-learning-pack", "unitBridge": "ready-to-learn-breaks", "homeNote": null, "coopNote": null}, {"slug": "transitions", "title": "Transitions", "cue": "Use to shift between study, work, social settings, and home routines.", "starterTitle": "Shift Modes", "starterSteps": ["Close the previous mode on purpose", "Move briefly", "Open the next mode", "Enter cleanly"], "fallback": "Use one default transition bridge for the most common shift in the day.", "outdoorOption": "A short outside walk between modes can help the shift land faster.", "script": "Close one mode, move, and enter the next mode cleanly.", "packBridge": "transition-scripts-pack", "unitBridge": "smooth-transitions", "homeNote": null, "coopNote": null}, {"slug": "hard-moment", "title": "Hard Moment", "cue": "Use when overloaded, frustrated, or too stretched for a big self-care routine.", "starterTitle": "Smallest Useful Reset", "starterSteps": ["Choose the shortest known routine", "Do it without expanding it", "Lower the next task to essential only", "Continue from there"], "fallback": "Use the hard-day protocol and save problem-solving for later.", "outdoorOption": "Step outside for air if that helps more than staying in the room.", "script": "Go to the smallest useful reset and lower the load from there.", "packBridge": "hard-day-fallbacks", "unitBridge": "bounce-back", "homeNote": null, "coopNote": null}, {"slug": "outdoor", "title": "Outdoor", "cue": "Use for recovery, perspective, light, or a clean return from mental overload.", "starterTitle": "Step-Out Reset", "starterSteps": ["Leave the room", "Walk or stand outside briefly", "Use one grounding or mobility move", "Return"], "fallback": "Keep it short enough that it still feels like part of the day.", "outdoorOption": "This moment is already outdoors.", "script": "Step out, let the outside help, and come back with the next action chosen.", "packBridge": "nature-reset-cards", "unitBridge": "nature-reset", "homeNote": null, "coopNote": null}, {"slug": "evening", "title": "Evening", "cue": "Use to unwind without making nighttime feel like another chore list.", "starterTitle": "Evening Unwind", "starterSteps": ["Move slowly", "Release the tightest body areas", "Lower lights or screens", "Head toward sleep or quieter evening time"], "fallback": "Choose one stretch and a slower walk if the full sequence feels like too much.", "outdoorOption": "A short dusk step-out can be enough; skip it if it wakes the body back up.", "script": "Let the day come down a notch.", "packBridge": "hard-day-fallbacks", "unitBridge": "evening-ease", "homeNote": null, "coopNote": null}], "relatedDailyPacks": ["five-minute-reset-cards", "nature-reset-cards", "hard-day-fallbacks"], "relatedUnits": ["choose-your-tool", "bounce-back", "evening-ease"], "relatedPages": ["home-use", "safety-boundaries"], "relatedTools": ["body-weather", "choose-reset"], "modes": {"low-prep": "Build one two-minute routine for morning, one for study entry, and one for overload days.", "one-child": "Private routines often work best; visibility is optional.", "sibling": "Use a shared start cue and separate versions after that.", "mixed-age": "Leadership can be invited without making the teen the family regulator.", "high-energy-day": "Use a short higher-output start before the steadier follow-up routine.", "dysregulated-day": "Keep the routine tiny and reduce the next responsibility instead of trying to force a full comeback."}}], "unitTitles": {"body-signals": "Body Signals", "slow-settle": "Slow & Settle", "wake-reset": "Wake & Reset", "smooth-transitions": "Smooth Transitions", "ready-to-learn-breaks": "Ready-to-Learn Breaks", "nature-reset": "Nature Reset", "evening-ease": "Evening Ease", "move-together": "Move Together", "big-feelings-safe-movement": "Big Feelings, Safe Movement", "choose-your-tool": "Choose Your Tool", "strong-and-steady": "Strong & Steady", "bounce-back": "Bounce Back"}, "unitLinks": {"body-signals": "movement-regulation-body-signals-linked.html", "slow-settle": "movement-regulation-slow-settle-linked.html", "wake-reset": "movement-regulation-wake-reset-linked.html", "smooth-transitions": "movement-regulation-smooth-transitions-linked.html", "ready-to-learn-breaks": "movement-regulation-ready-to-learn-breaks-linked.html", "nature-reset": "movement-regulation-nature-reset-linked.html", "evening-ease": "movement-regulation-evening-ease-linked.html", "move-together": "movement-regulation-move-together-linked.html", "big-feelings-safe-movement": "movement-regulation-big-feelings-safe-movement-linked.html", "choose-your-tool": "movement-regulation-choose-your-tool-linked.html", "strong-and-steady": "movement-regulation-strong-and-steady-linked.html", "bounce-back": "movement-regulation-bounce-back-linked.html"}, "pageTitles": {"landing": "Start Here", "home-use": "Use It at Home", "safety-boundaries": "Safety & Boundaries", "scope-sequence": "Scope & Sequence", "mixed-age-guide": "Mixed-Age Family Guide", "coop-classroom-guide": "Co-op & Classroom Guide"}, "pageLinks": {"landing": "movement-regulation-landing-linked.html", "home-use": "movement-regulation-home-use-linked.html", "safety-boundaries": "movement-regulation-safety-boundaries-linked.html", "scope-sequence": "movement-regulation-scope-sequence-linked.html", "mixed-age-guide": "movement-regulation-mixed-age-guide-linked.html", "coop-classroom-guide": "movement-regulation-coop-classroom-guide-linked.html"}, "toolTitles": {"body-weather": "Body Weather Check-In", "choose-reset": "Choose a Reset"}, "toolLinks": {"body-weather": "movement-regulation-body-weather-tool-linked.html", "choose-reset": "movement-regulation-choose-reset-tool-linked.html"}, "existingHubs": {"support": "movement-regulation-support-layer-hub-linked.html", "buildNow": "movement-regulation-build-now-hub-linked.html", "nextWave": "movement-regulation-next-wave-hub-linked.html"}, "hubHighlights": [{"title": "The practical day layer", "text": "This batch turns the curriculum into something families can actually use in the first week: morning starts, pre-learning resets, transitions, outdoor cards, high-energy plans, and hard-day fallbacks."}, {"title": "The age-based on-ramp", "text": "Each starter pack shows what a realistic day can look like for one age band, including morning, learning transitions, outdoor resets, hard moments, and evening downshift."}, {"title": "Bridges back into the unit library", "text": "Every pack points back to the deeper unit pages and support pages already built, so the website feels like one connected ecosystem."}], "coverageTiles": [{"title": "Morning wake-up rituals", "text": "Website-ready pack closes the gap for everyday starts.", "slug": "morning-wake-pack", "type": "pack"}, {"title": "Transition scripts", "text": "Script-plus-movement routines for the hardest daily shifts.", "slug": "transition-scripts-pack", "type": "pack"}, {"title": "Five-minute reset cards", "text": "Quick deck for wake, steady, calm, and recover.", "slug": "five-minute-reset-cards", "type": "pack"}, {"title": "Nature reset cards", "text": "Outdoor micro-routines for porches, yards, paths, and parks.", "slug": "nature-reset-cards", "type": "pack"}, {"title": "Age-based starter packs", "text": "Six age entry points from caregiver-led through self-led.", "slug": "5-7-starter-pack", "type": "starter"}], "deliveryNotes": [{"step": "1", "title": "Use the daily rhythm packs as the website front door", "text": "These pages are built for quick entry and everyday use, not just browsing."}, {"step": "2", "title": "Use the starter packs as age-based onboarding", "text": "Families can begin with one age page and still discover the broader unit library over time."}, {"step": "3", "title": "Keep linked pages and standalone review pages together", "text": "This batch includes both integration-style linked files and inline standalone review pages."}], "dailyPackLinks": {"morning-wake-pack": "movement-regulation-morning-wake-pack-linked.html", "before-learning-pack": "movement-regulation-before-learning-pack-linked.html", "transition-scripts-pack": "movement-regulation-transition-scripts-pack-linked.html", "five-minute-reset-cards": "movement-regulation-five-minute-reset-cards-linked.html", "nature-reset-cards": "movement-regulation-nature-reset-cards-linked.html", "high-energy-day-pack": "movement-regulation-high-energy-day-pack-linked.html", "hard-day-fallbacks": "movement-regulation-hard-day-fallbacks-linked.html"}, "starterPackLinks": {"0-2-starter-pack": "movement-regulation-0-2-starter-pack-linked.html", "2-4-starter-pack": "movement-regulation-2-4-starter-pack-linked.html", "5-7-starter-pack": "movement-regulation-5-7-starter-pack-linked.html", "8-10-starter-pack": "movement-regulation-8-10-starter-pack-linked.html", "11-13-starter-pack": "movement-regulation-11-13-starter-pack-linked.html", "14-18-starter-pack": "movement-regulation-14-18-starter-pack-linked.html"}};
+const modeLabels = {"low-prep": "Low-prep", "one-child": "One-child", "sibling": "Sibling", "mixed-age": "Mixed-age", "high-energy-day": "High-energy day", "dysregulated-day": "Dysregulated day"};
+
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+const dataset = movementRegulationRhythmStarterData;
+const packMap = Object.fromEntries(dataset.dailyPacks.map(item => [item.slug, item]));
+const starterMap = Object.fromEntries(dataset.starterPacks.map(item => [item.slug, item]));
+const ageMap = Object.fromEntries(dataset.ageBands.map(item => [item.id, item]));
+const ageStorageKey = "empathy-ready-body-rhythm-age";
+
+function getQueryParam(key) {
+  return new URLSearchParams(window.location.search).get(key);
+}
+
+function getHubPath() {
+  return document.body.dataset.hubPage || "movement-regulation-rhythm-starter-hub-linked.html";
+}
+
+function getDailyTemplatePath() {
+  return document.body.dataset.dailyTemplate || "movement-regulation-rhythm-pack-linked.html";
+}
+
+function getStarterTemplatePath() {
+  return document.body.dataset.starterTemplate || "movement-regulation-starter-pack-linked.html";
+}
+
+function getDailyLink(slug) {
+  return dataset.dailyPackLinks[slug] || `${getDailyTemplatePath()}?pack=${encodeURIComponent(slug)}`;
+}
+
+function getStarterLink(slug) {
+  return dataset.starterPackLinks[slug] || `${getStarterTemplatePath()}?starter=${encodeURIComponent(slug)}`;
+}
+
+function getUnitLink(slug) {
+  return dataset.unitLinks[slug] || "#";
+}
+
+function getUnitTitle(slug) {
+  return dataset.unitTitles[slug] || slug;
+}
+
+function getPageLink(slug) {
+  return dataset.pageLinks[slug] || "#";
+}
+
+function getPageTitle(slug) {
+  return dataset.pageTitles[slug] || slug;
+}
+
+function getToolLink(slug) {
+  return dataset.toolLinks[slug] || "#";
+}
+
+function getToolTitle(slug) {
+  return dataset.toolTitles[slug] || slug;
+}
+
+function getStoredAge(defaultAge = dataset.ageBands[2].id) {
+  const candidate = localStorage.getItem(ageStorageKey);
+  return ageMap[candidate] ? candidate : defaultAge;
+}
+
+function setStoredAge(ageId) {
+  if (ageMap[ageId]) localStorage.setItem(ageStorageKey, ageId);
+}
+
+function renderChips(items, klass = "chip") {
+  return (items || []).map(item => `<span class="${klass}">${item}</span>`).join("");
+}
+
+function renderSteps(items) {
+  return `<ol class="step-list">${(items || []).map(item => `<li>${item}</li>`).join("")}</ol>`;
+}
+
+function renderList(items, klass = "list") {
+  return `<ul class="${klass}">${(items || []).map(item => `<li>${item}</li>`).join("")}</ul>`;
+}
+
+function renderAssetLink(ref) {
+  if (!ref) return "";
+  if (ref.kind === "pack") {
+    const item = packMap[ref.slug];
+    if (!item) return "";
+    return `<a class="asset-item link-card" href="${getDailyLink(ref.slug)}"><strong>${item.title}</strong><span class="muted small">${ref.note || item.tagline}</span></a>`;
+  }
+  if (ref.kind === "starter") {
+    const item = starterMap[ref.slug];
+    if (!item) return "";
+    return `<a class="asset-item link-card" href="${getStarterLink(ref.slug)}"><strong>${item.title}</strong><span class="muted small">${ref.note || item.tagline}</span></a>`;
+  }
+  if (ref.kind === "unit") {
+    return `<a class="asset-item link-card" href="${getUnitLink(ref.slug)}"><strong>${getUnitTitle(ref.slug)}</strong><span class="muted small">${ref.note || "Open related unit"}</span></a>`;
+  }
+  if (ref.kind === "page") {
+    return `<a class="asset-item link-card" href="${getPageLink(ref.slug)}"><strong>${getPageTitle(ref.slug)}</strong><span class="muted small">${ref.note || "Open related guide"}</span></a>`;
+  }
+  if (ref.kind === "tool") {
+    return `<a class="asset-item link-card" href="${getToolLink(ref.slug)}"><strong>${getToolTitle(ref.slug)}</strong><span class="muted small">${ref.note || "Open related tool"}</span></a>`;
+  }
+  return "";
+}
+
+function renderLinkCards(slugs, type) {
+  if (!slugs || !slugs.length) return `<div class="empty">No related links yet.</div>`;
+  return slugs.map(slug => {
+    if (type === "unit") return `<a class="link-card" href="${getUnitLink(slug)}"><strong>${getUnitTitle(slug)}</strong><span class="muted small">Open related unit page</span></a>`;
+    if (type === "page") return `<a class="link-card" href="${getPageLink(slug)}"><strong>${getPageTitle(slug)}</strong><span class="muted small">Open related support page</span></a>`;
+    if (type === "tool") return `<a class="link-card" href="${getToolLink(slug)}"><strong>${getToolTitle(slug)}</strong><span class="muted small">Open related mini-tool</span></a>`;
+    if (type === "pack") {
+      const item = packMap[slug];
+      return item ? `<a class="link-card" href="${getDailyLink(slug)}"><strong>${item.title}</strong><span class="muted small">${item.tagline}</span></a>` : "";
+    }
+    if (type === "starter") {
+      const item = starterMap[slug];
+      return item ? `<a class="link-card" href="${getStarterLink(slug)}"><strong>${item.title}</strong><span class="muted small">${item.tagline}</span></a>` : "";
+    }
+    return "";
+  }).join("");
+}
+
+function attachCopyAndPrint() {
+  const copyBtn = $("#copy-link-btn");
+  const printBtn = $("#print-btn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.textContent = "Link copied";
+          setTimeout(() => copyBtn.textContent = "Copy link", 1600);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    });
+  }
+  if (printBtn) {
+    printBtn.addEventListener("click", () => window.print());
+  }
+}
+
+function fillHubSections() {
+  const coverageGrid = $("#coverage-grid");
+  const highlightGrid = $("#highlight-grid");
+  const delivery = $("#delivery-notes");
+  const library = $("#library-grid");
+
+  if (coverageGrid) {
+    coverageGrid.innerHTML = dataset.coverageTiles.map(item => {
+      const href = item.type === "starter" ? getStarterLink(item.slug) : getDailyLink(item.slug);
+      return `<a class="coverage-card" href="${href}">
+        <h3>${item.title}</h3>
+        <p class="muted">${item.text}</p>
+      </a>`;
+    }).join("");
+  }
+
+  if (highlightGrid) {
+    highlightGrid.innerHTML = dataset.hubHighlights.map(item => `
+      <article class="highlight-card">
+        <h3>${item.title}</h3>
+        <p class="muted">${item.text}</p>
+      </article>
+    `).join("");
+  }
+
+  if (delivery) {
+    delivery.innerHTML = dataset.deliveryNotes.map(item => `
+      <div class="number-card">
+        <div class="number">${item.step}</div>
+        <div class="stack">
+          <h3>${item.title}</h3>
+          <p class="muted">${item.text}</p>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  if (library) {
+    library.innerHTML = [
+      `<a class="library-card" href="${dataset.existingHubs.support}"><h3>Support-layer hub</h3><p class="muted">Open onboarding, safety, mixed-age, co-op, and mini-tools.</p></a>`,
+      `<a class="library-card" href="${dataset.existingHubs.buildNow}"><h3>Build-now unit library</h3><p class="muted">Open the first seven daily-use units already built.</p></a>`,
+      `<a class="library-card" href="${dataset.existingHubs.nextWave}"><h3>Next-wave unit library</h3><p class="muted">Open the five expansion units already built.</p></a>`,
+      `<a class="library-card" href="${getToolLink("body-weather")}"><h3>${getToolTitle("body-weather")}</h3><p class="muted">Quick state-based check-in mini-tool.</p></a>`,
+      `<a class="library-card" href="${getToolLink("choose-reset")}"><h3>${getToolTitle("choose-reset")}</h3><p class="muted">Need-and-context matching reset tool.</p></a>`
+    ].join("");
+  }
+}
+
+function renderHub() {
+  document.title = "Daily Rhythm Packs & Age Starter Packs — Movement & Regulation Mini-Track";
+  const grid = $("#hub-grid");
+  const filterRow = $("#hub-filters");
+  const summary = $("#filter-summary");
+
+  const cards = [
+    ...dataset.dailyPacks.map(item => ({...item, kind:"Daily pack", href:getDailyLink(item.slug)})),
+    ...dataset.starterPacks.map(item => ({...item, kind:"Starter pack", href:getStarterLink(item.slug)}))
+  ];
+
+  let activeFilter = getQueryParam("filter") || "All";
+  if (!dataset.filters.includes(activeFilter)) activeFilter = "All";
+
+  function updateFilterButtons() {
+    filterRow.innerHTML = dataset.filters.map(label => `
+      <button type="button" class="filter-chip ${label === activeFilter ? "active" : ""}" data-filter="${label}">
+        ${label}
+      </button>
+    `).join("");
+  }
+
+  function renderCards() {
+    const items = cards.filter(item => activeFilter === "All" || (item.category === activeFilter) || (item.filters || []).includes(activeFilter));
+    summary.innerHTML = items.length
+      ? `Showing <strong>${items.length}</strong> of <strong>${cards.length}</strong> pages in this batch.`
+      : "No pages match that filter yet.";
+    if (!items.length) {
+      grid.innerHTML = `<div class="empty">No pages match that filter.</div>`;
+      return;
+    }
+    grid.innerHTML = items.map(item => `
+      <article class="pack-card">
+        <div class="pill-row">
+          <span class="badge">${item.category}</span>
+          <span class="badge alt">${item.kind}</span>
+        </div>
+        <div class="stack">
+          <h3>${item.title}</h3>
+          <p class="kicker">${item.tagline}</p>
+          <p class="muted">${item.summary}</p>
+        </div>
+        <div class="inline-chip-row">${renderChips(item.highlights || [])}</div>
+        <div class="open-row">
+          <div class="small muted">${(item.bestMoments || []).slice(0,3).join(" · ") || ageMap[item.ageId].label}</div>
+          <a class="secondary-btn" href="${item.href}">Open page</a>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  filterRow.addEventListener("click", event => {
+    const chip = event.target.closest(".filter-chip");
+    if (!chip) return;
+    activeFilter = chip.dataset.filter;
+    updateFilterButtons();
+    renderCards();
+  });
+
+  fillHubSections();
+  updateFilterButtons();
+  renderCards();
+}
+
+function renderDailyPackHero(item) {
+  document.title = `${item.title} — Movement & Regulation Mini-Track`;
+  $("#content-title").textContent = item.title;
+  $("#content-tagline").textContent = item.tagline;
+  $("#content-summary").textContent = item.summary;
+  $("#content-highlights").innerHTML = renderChips(item.highlights || []);
+  $("#best-moments").innerHTML = renderChips(item.bestMoments || [], "coverage-chip");
+  $("#formula-list").innerHTML = renderList(item.formula || []);
+  $("#related-unit-links").innerHTML = renderLinkCards(item.relatedUnits, "unit");
+  $("#related-page-links").innerHTML = renderLinkCards(item.relatedPages, "page");
+  $("#related-tool-links").innerHTML = renderLinkCards(item.relatedTools, "tool");
+  const select = $("#content-select");
+  if (select) {
+    select.innerHTML = dataset.dailyPacks.map(entry => `<option value="${entry.slug}" ${entry.slug === item.slug ? "selected" : ""}>${entry.title}</option>`).join("");
+    select.addEventListener("change", () => {
+      window.location.href = getDailyLink(select.value);
+    });
+  }
+}
+
+function bindSettingButtons(initial = "home", callback) {
+  let activeSetting = initial;
+  const row = $("#setting-row");
+  if (!row) return activeSetting;
+  const buttons = $$("[data-setting]", row);
+  function updateButtons() {
+    buttons.forEach(btn => {
+      const active = btn.dataset.setting === activeSetting;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+  }
+  row.addEventListener("click", event => {
+    const btn = event.target.closest("[data-setting]");
+    if (!btn) return;
+    activeSetting = btn.dataset.setting;
+    updateButtons();
+    callback(activeSetting);
+  });
+  updateButtons();
+  return activeSetting;
+}
+
+function renderDailyAgePanel(item, ageId, setting) {
+  const age = ageMap[ageId];
+  const plan = item.ages[ageId];
+  if (!plan) return `<div class="empty">No age panel found.</div>`;
+  return `
+    <div class="callout">
+      <div class="moment-title-row">
+        <div class="stack">
+          <h3>${age.label}</h3>
+          <p class="muted">${age.focus}</p>
+        </div>
+        <div class="note-strip">${plan.cue}</div>
+      </div>
+    </div>
+
+    <div class="panel-grid" style="margin-top:16px;">
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">5-minute reset</div>
+        <h3>${plan.fiveTitle}</h3>
+        ${renderSteps(plan.fiveSteps)}
+      </article>
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">15-minute movement lesson</div>
+        <h3>${plan.fifteenTitle}</h3>
+        ${renderSteps(plan.fifteenFlow)}
+      </article>
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">30-minute healthy-activity session</div>
+        <h3>${plan.thirtyTitle}</h3>
+        ${renderSteps(plan.thirtyFlow)}
+      </article>
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">Outdoor version</div>
+        <h3>${plan.outdoorTitle}</h3>
+        <p class="muted">${plan.outdoorIdea}</p>
+      </article>
+    </div>
+
+    <section class="section" style="padding:18px; margin-top:16px;">
+      <div class="section-head" style="margin-bottom:14px;">
+        <div class="section-label">Use notes</div>
+        <h3>${setting === "home" ? "Home use note" : "Co-op / classroom note"}</h3>
+      </div>
+      <p class="muted">${setting === "home" ? plan.homeNote : plan.coopNote}</p>
+    </section>
+
+    <div class="detail-grid" style="margin-top:16px;">
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">One-child</div>
+        <p class="muted">${plan.oneChild}</p>
+      </article>
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">Sibling</div>
+        <p class="muted">${plan.sibling}</p>
+      </article>
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">Mixed-age</div>
+        <p class="muted">${plan.mixedAge}</p>
+      </article>
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">High-energy day</div>
+        <p class="muted">${plan.highEnergyDay}</p>
+      </article>
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">Dysregulated day</div>
+        <p class="muted">${plan.dysregulatedDay}</p>
+      </article>
+      <article class="script-box">
+        <div class="section-label" style="font-size:.78rem;">Language prompt</div>
+        <p>${plan.script}</p>
+      </article>
+    </div>
+  `;
+}
+
+function renderDailyPack() {
+  const slug = document.body.dataset.pack || getQueryParam("pack") || dataset.dailyPacks[0].slug;
+  const item = packMap[slug] || dataset.dailyPacks[0];
+  renderDailyPackHero(item);
+  const crumbHubEls = ["#crumb-hub","#crumb-hub-2","#open-hub-btn"];
+  crumbHubEls.forEach(selector => {
+    const el = $(selector);
+    if (el) el.setAttribute("href", getHubPath());
+  });
+  const prevBtn = $("#prev-link");
+  const nextBtn = $("#next-link");
+  const items = dataset.dailyPacks;
+  const index = items.findIndex(entry => entry.slug === item.slug);
+  if (prevBtn) {
+    const prev = items[(index - 1 + items.length) % items.length];
+    prevBtn.href = getDailyLink(prev.slug);
+    prevBtn.textContent = `← ${prev.title}`;
+  }
+  if (nextBtn) {
+    const next = items[(index + 1) % items.length];
+    nextBtn.href = getDailyLink(next.slug);
+    nextBtn.textContent = `${next.title} →`;
+  }
+
+  let currentAge = item.ages[getStoredAge()] ? getStoredAge() : Object.keys(item.ages)[0];
+  let currentSetting = "home";
+
+  const tabRow = $("#age-tabs");
+  const panel = $("#age-panel");
+
+  function updateTabs() {
+    tabRow.innerHTML = Object.keys(item.ages).map(ageId => `
+      <button type="button" class="tab-btn ${ageId === currentAge ? "active" : ""}" data-age="${ageId}">
+        ${ageMap[ageId].label}
+      </button>
+    `).join("");
+  }
+
+  function renderPanel() {
+    panel.innerHTML = renderDailyAgePanel(item, currentAge, currentSetting);
+  }
+
+  tabRow.addEventListener("click", event => {
+    const btn = event.target.closest("[data-age]");
+    if (!btn) return;
+    currentAge = btn.dataset.age;
+    setStoredAge(currentAge);
+    updateTabs();
+    renderPanel();
+  });
+
+  currentSetting = bindSettingButtons("home", setting => {
+    currentSetting = setting;
+    renderPanel();
+  }) || "home";
+
+  updateTabs();
+  renderPanel();
+
+  const deck = $("#deck-grid");
+  if (deck) {
+    deck.innerHTML = (item.cards || []).map(entry => `
+      <details class="routine-detail">
+        <summary>
+          <div class="moment-title-row">
+            <div class="stack" style="gap:6px;">
+              <h3>${entry.title}</h3>
+              <p class="muted">${entry.purpose}</p>
+            </div>
+            <span class="badge alt">${entry.bestFor}</span>
+          </div>
+        </summary>
+        <div class="detail-body">
+          ${renderSteps(entry.steps)}
+          ${entry.note ? `<div class="note-strip">${entry.note}</div>` : ""}
+        </div>
+      </details>
+    `).join("");
+  }
+}
+
+function renderStarterHero(item) {
+  const age = ageMap[item.ageId];
+  document.title = `${item.title} — Movement & Regulation Mini-Track`;
+  $("#content-title").textContent = item.title;
+  $("#content-tagline").textContent = item.tagline;
+  $("#content-summary").textContent = item.summary;
+  $("#content-highlights").innerHTML = renderChips(item.highlights || []);
+  $("#age-badge").innerHTML = renderChips([age.label, age.adultRole], "chip");
+  $("#why-this-works").textContent = item.whyThisWorks;
+  $("#start-assets").innerHTML = (item.startAssets || []).map(renderAssetLink).join("");
+  $("#related-daily-links").innerHTML = renderLinkCards(item.relatedDailyPacks, "pack");
+  $("#related-unit-links").innerHTML = renderLinkCards(item.relatedUnits, "unit");
+  $("#related-page-links").innerHTML = renderLinkCards(item.relatedPages, "page");
+  $("#related-tool-links").innerHTML = renderLinkCards(item.relatedTools, "tool");
+
+  const select = $("#content-select");
+  if (select) {
+    select.innerHTML = dataset.starterPacks.map(entry => `<option value="${entry.slug}" ${entry.slug === item.slug ? "selected" : ""}>${entry.title}</option>`).join("");
+    select.addEventListener("change", () => {
+      window.location.href = getStarterLink(select.value);
+    });
+  }
+}
+
+function renderStarterMomentPanel(item, momentItem, setting, modeKey) {
+  const age = ageMap[item.ageId];
+  const settingText = setting === "home"
+    ? (momentItem.homeNote || age.homeDefault)
+    : (momentItem.coopNote || age.coopDefault);
+  const modeText = item.modes[modeKey] || "";
+  const packBridgeHtml = momentItem.packBridge ? renderLinkCards([momentItem.packBridge], "pack") : "";
+  const unitBridgeHtml = momentItem.unitBridge ? renderLinkCards([momentItem.unitBridge], "unit") : "";
+
+  return `
+    <div class="callout">
+      <div class="moment-title-row">
+        <div class="stack">
+          <h3>${momentItem.title}</h3>
+          <p class="muted">${momentItem.cue}</p>
+        </div>
+        <div class="note-strip">${age.label}</div>
+      </div>
+    </div>
+
+    <div class="panel-grid" style="margin-top:16px;">
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">Starter routine</div>
+        <h3>${momentItem.starterTitle}</h3>
+        ${renderSteps(momentItem.starterSteps)}
+      </article>
+      <article class="script-box">
+        <div class="section-label" style="font-size:.78rem;">Language prompt</div>
+        <p>${momentItem.script}</p>
+      </article>
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">Fallback option</div>
+        <p class="muted">${momentItem.fallback}</p>
+      </article>
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">Outdoor variation</div>
+        <p class="muted">${momentItem.outdoorOption}</p>
+      </article>
+    </div>
+
+    <div class="detail-grid" style="margin-top:16px;">
+      <article class="detail-card">
+        <div class="section-label" style="font-size:.78rem;">${setting === "home" ? "Home use note" : "Co-op / classroom note"}</div>
+        <p class="muted">${settingText}</p>
+      </article>
+      <article class="detail-card mode-panel">
+        <div class="section-label" style="font-size:.78rem;">${modeLabels[modeKey] || "Adaptation"}</div>
+        <p class="muted">${modeText}</p>
+      </article>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="stack">
+        <div class="section-label">Bridge into a daily pack</div>
+        ${packBridgeHtml || `<div class="empty">No linked daily pack for this moment yet.</div>`}
+      </div>
+      <div class="stack">
+        <div class="section-label">Bridge into a unit page</div>
+        ${unitBridgeHtml || `<div class="empty">No linked unit for this moment yet.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+function renderStarterPack() {
+  const slug = document.body.dataset.starter || getQueryParam("starter") || dataset.starterPacks[0].slug;
+  const item = starterMap[slug] || dataset.starterPacks[0];
+  renderStarterHero(item);
+  ["#crumb-hub","#crumb-hub-2","#open-hub-btn"].forEach(selector => {
+    const el = $(selector);
+    if (el) el.setAttribute("href", getHubPath());
+  });
+
+  const items = dataset.starterPacks;
+  const index = items.findIndex(entry => entry.slug === item.slug);
+  const prevBtn = $("#prev-link");
+  const nextBtn = $("#next-link");
+  if (prevBtn) {
+    const prev = items[(index - 1 + items.length) % items.length];
+    prevBtn.href = getStarterLink(prev.slug);
+    prevBtn.textContent = `← ${prev.title}`;
+  }
+  if (nextBtn) {
+    const next = items[(index + 1) % items.length];
+    nextBtn.href = getStarterLink(next.slug);
+    nextBtn.textContent = `${next.title} →`;
+  }
+
+  let currentSetting = "home";
+  let currentMode = "low-prep";
+  let currentMoment = item.moments[0].slug;
+
+  const momentRow = $("#moment-tabs");
+  const modeRow = $("#mode-row");
+  const panel = $("#moment-panel");
+
+  function updateMomentTabs() {
+    momentRow.innerHTML = item.moments.map(entry => `
+      <button type="button" class="tab-btn ${entry.slug === currentMoment ? "active" : ""}" data-moment="${entry.slug}">
+        ${entry.title}
+      </button>
+    `).join("");
+  }
+
+  function updateModeButtons() {
+    modeRow.innerHTML = Object.keys(item.modes).map(key => `
+      <button type="button" class="mode-btn ${key === currentMode ? "active" : ""}" data-mode="${key}">
+        ${modeLabels[key] || key}
+      </button>
+    `).join("");
+  }
+
+  function renderPanel() {
+    const momentItem = item.moments.find(entry => entry.slug === currentMoment) || item.moments[0];
+    panel.innerHTML = renderStarterMomentPanel(item, momentItem, currentSetting, currentMode);
+  }
+
+  momentRow.addEventListener("click", event => {
+    const btn = event.target.closest("[data-moment]");
+    if (!btn) return;
+    currentMoment = btn.dataset.moment;
+    updateMomentTabs();
+    renderPanel();
+  });
+
+  modeRow.addEventListener("click", event => {
+    const btn = event.target.closest("[data-mode]");
+    if (!btn) return;
+    currentMode = btn.dataset.mode;
+    updateModeButtons();
+    renderPanel();
+  });
+
+  currentSetting = bindSettingButtons("home", setting => {
+    currentSetting = setting;
+    renderPanel();
+  }) || "home";
+
+  updateMomentTabs();
+  updateModeButtons();
+  renderPanel();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  attachCopyAndPrint();
+  const view = document.body.dataset.view;
+  if (view === "hub") renderHub();
+  if (view === "daily-pack") renderDailyPack();
+  if (view === "starter-pack") renderStarterPack();
+});
+
+  </script>
+</body>
+</html>

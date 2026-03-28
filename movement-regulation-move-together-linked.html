@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Move Together — Movement &amp; Regulation Mini-Track</title>
+  <meta name="description" content="Interactive HTML unit page for the Movement &amp; Regulation Mini-Track." />
+  <link rel="stylesheet" href="movement-regulation-next-wave.css" />
+</head>
+<body data-page="unit" data-unit="move-together" data-unit-page="movement-regulation-next-wave-unit-linked.html" data-hub-page="movement-regulation-next-wave-hub-linked.html">
+  <div class="page">
+    <header class="hero">
+      <div class="breadcrumbs">
+        <a id="crumb-hub" href="movement-regulation-next-wave-hub-linked.html">Next-Wave Unit Library</a>
+        <span>→</span>
+        <span>Unit page</span>
+      </div>
+
+      <div class="hero-select">
+        <div class="field" style="min-width:280px; flex:1 1 340px;">
+          <label for="unit-select">Jump to another unit</label>
+          <select id="unit-select"></select>
+        </div>
+        <div class="hero-actions" style="margin-top:0;">
+          <button type="button" class="secondary-btn" id="copy-link-btn">Copy link</button>
+          <button type="button" class="ghost-btn" id="print-btn">Print page</button>
+        </div>
+      </div>
+
+      <div class="hero-grid" style="margin-top:10px;">
+        <div class="hero-meta">
+          <div class="eyebrow">Detailed curriculum page · interactive age tabs</div>
+          <div>
+            <h1 id="unit-title">Unit title</h1>
+            <p class="lede" id="unit-tagline" style="margin-top:12px;">Unit tagline</p>
+          </div>
+          <p class="lede" id="unit-summary">Unit summary</p>
+          <div id="unit-outcomes" class="chip-row"></div>
+        </div>
+
+        <div class="info-grid" style="grid-template-columns:1fr;">
+          <div class="info-card">
+            <div class="section-label" style="font-size:.78rem;">Best moments</div>
+            <div id="best-moments"></div>
+          </div>
+          <div class="info-card">
+            <div class="section-label" style="font-size:.78rem;">Boundary note</div>
+            <p id="unit-boundary" class="muted"></p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout" style="margin-top:28px;">
+      <aside class="aside">
+        <div class="control-card">
+          <div class="section-label" style="font-size:.78rem;">Build first for this unit</div>
+          <div id="build-notes" class="asset-list"></div>
+        </div>
+        <div class="control-card">
+          <div class="section-label" style="font-size:.78rem;">Use setting</div>
+          <div id="setting-row" class="button-row" aria-label="Home or co-op setting">
+            <button type="button" class="setting-btn active" data-setting="home" aria-selected="true">Home</button>
+            <button type="button" class="setting-btn" data-setting="coop" aria-selected="false">Co-op / classroom</button>
+          </div>
+          <p class="footer-note">The lesson cards stay the same; the note panel changes to fit the setting.</p>
+        </div>
+        <div class="control-card">
+          <div class="section-label" style="font-size:.78rem;">Back to hub</div>
+          <p class="muted">Return to the library to switch between all five next-wave units.</p>
+          <div class="hero-actions" style="margin-top:14px;">
+            <a class="secondary-btn" id="crumb-hub-2" href="movement-regulation-next-wave-hub-linked.html">Open unit hub</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <section class="section" style="margin-top:0;">
+          <div class="section-head">
+            <div class="section-label">Age-by-age plans</div>
+            <h2>The same unit shifts in tone, language, and independence across ages.</h2>
+            <p class="muted">Every panel includes a 5-minute reset, a 15-minute movement lesson, a 30-minute healthy-activity session, an outdoor variation, and homeschool-friendly adaptations.</p>
+          </div>
+          <div id="age-tabs" class="tab-row" aria-label="Age band tabs"></div>
+          <div id="age-panel" style="margin-top:18px;"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div class="section-label">Related units</div>
+            <h2>These pages pair well with the current unit.</h2>
+            <p class="muted" id="boundary-note"></p>
+          </div>
+          <div id="related-grid" class="related-grid"></div>
+          <div class="hero-actions" style="margin-top:18px;">
+            <a class="ghost-btn" id="prev-unit" href="#">← Previous unit</a>
+            <a class="ghost-btn" id="next-unit" href="#">Next unit →</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="movement-regulation-next-wave.js"></script>
+</body>
+</html>
